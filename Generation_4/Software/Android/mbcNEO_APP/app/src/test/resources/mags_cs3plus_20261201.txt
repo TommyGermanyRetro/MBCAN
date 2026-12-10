@@ -1,0 +1,283 @@
+[magnetartikel]
+version
+ .minor=1
+artikel
+ .name=S 1
+ .id=20
+ .typ=y_weiche
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 10
+ .id=57
+ .typ=profi_vorsignal_HP01
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 11
+ .id=58
+ .typ=profi_vorsignal_HP012
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 12
+ .id=60
+ .typ=wartesignal
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 2
+ .id=30
+ .typ=formsignal_HP01
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 3
+ .id=31
+ .typ=formsignal_HP02
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 4
+ .id=32
+ .typ=formsignal_HP012
+ .stellung=10
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 5
+ .id=49
+ .typ=formsignal_HP012_SH01
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 6
+ .id=52
+ .typ=formsignal_SH01
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 7
+ .id=53
+ .typ=profi_formsignal_HP01
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 8
+ .id=54
+ .typ=profi_formsignal_HP012
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=S 9
+ .id=56
+ .typ=profi_formsignal_SH01
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 1
+ .id=18
+ .typ=urc_lichtsignal_HP012_SH01
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 2
+ .id=21
+ .typ=dreiwegweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 4
+ .id=23
+ .typ=entkupplungsgleis
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 5
+ .id=28
+ .typ=dkw_2antriebe
+ .stellung=3
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 6
+ .id=33
+ .typ=drehscheibe_mfx
+ .stellung=0
+ .schaltzeit=300
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=X 1
+ .id=24
+ .typ=hosentraeger
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m01
+ .id=1
+ .typ=linksweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m02
+ .id=2
+ .typ=rechtsweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m03
+ .id=3
+ .typ=rechtsweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m04
+ .id=4
+ .typ=linksweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m05
+ .id=5
+ .typ=lichtsignal_HP01
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m06
+ .id=6
+ .typ=lichtsignal_HP01
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m07
+ .id=7
+ .typ=lichtsignal_HP01
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m08
+ .id=8
+ .typ=lichtsignal_HP01
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m09
+ .id=9
+ .typ=rechtsweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m10
+ .id=10
+ .typ=dkw_1antrieb
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m11
+ .id=11
+ .typ=rechtsweiche
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m12
+ .id=12
+ .typ=rechtsweiche
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m13
+ .id=13
+ .typ=rechtsweiche
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m14
+ .id=14
+ .typ=rechtsweiche
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m15
+ .id=15
+ .typ=linksweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m16
+ .id=16
+ .typ=rechtsweiche
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=m17
+ .id=17
+ .typ=linksweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt

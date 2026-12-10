@@ -70,7 +70,16 @@ trotzdem vollständig an, nur später. Nur kompiliert, nicht auf Hardware getest
 er langsamer als der CS3-Datenstrom, und mit 4 KB RAM lässt sich der Strom nicht zwischenspeichern;
 große Konfigurationsdaten kommen nicht vollständig an. Der Sketch ist kompiliert (RAM 37 %), aber
 nicht auf Hardware getestet.
-Firmware-Versionen der Sketche damit: ESP32-C3 V1.0.3, ATmega644P V2.0.1, RP2040 Pico/Zero V1.0.1.
+Ab Mbc80Lib 1.2.1 / MBCANLib 1.2.1: Folgenachrichten einer Anfrage 0x40 aus dem WLAN (z. B. der
+Lokname bei `lokinfo` der MS2) gehen sofort auf den CS2-Bus statt in die Rückstellung; die
+Gegenstelle antwortet erst auf die vollständige Anfrage. Das Fenster beginnt mit jeder
+Folgenachricht neu, Wartezeit auf den Stromkopf 5 s, Höchstdauer 6,5 s (die MS2 antwortet bis zu
+3,5 s nach der letzten Folgenachricht). Die MS2-Lokliste kommt damit in rund 7 s statt 55–70 s. Die
+Sketche ESP32-C3 und RP2040 schalten mit `setRxRollover(true)` den Rollover ihrer MCP2515 ein
+(MBCANLib 1.2.1), damit beide Empfangspuffer genutzt werden, und melden einmal je Sekunde über
+`Serial`, wenn ein MCP2515-Empfangspuffer übergelaufen ist. Der ATmega644P-Sketch bleibt ohne
+Rollover. Hardwaregetestet mit dem mbc-80 ESP32-C3.
+Firmware-Versionen der Sketche damit: ESP32-C3 V1.0.4, ATmega644P V2.0.1, RP2040 Pico/Zero V1.0.2.
 
 **Wichtig:** Die exakten Pin-Zuordnungen und alle ANNAHME-Vermerke stehen im Kopfkommentar jedes
 Sketches — vor dem Verdrahten/Flashen dort nachsehen, nicht hier.

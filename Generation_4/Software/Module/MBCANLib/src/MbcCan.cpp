@@ -51,6 +51,8 @@
 //* V1.1.1 - 04.11.2026 - TWAI: optionaler Parameter nonBlockingTx (Versand ohne Warten,          *
 //*                       Sendewarteschlange 32)                                                  *
 //* V1.2.0 - 13.11.2026 - RP2040: Empfangswarteschlange, MCP2515 auf Kern 1 auslesen              *
+//* V1.2.1 - 17.11.2026 - MCP2515: Rollover RXB0 -> RXB1 (BUKT), zuschaltbar mit                  *
+//*                       setRxRollover() (Default aus); rxOverflow()                             *
 //*************************************************************************************************
 
 //###### Start Quellcode MbcCan.cpp ###############################################################
@@ -89,8 +91,13 @@
     static const uint8_t CAN_RXB0CTRL   = 0x60;
     static const uint8_t CAN_RXB1CTRL   = 0x70;
 
+    static const uint8_t CAN_EFLG       = 0x2D;
+
     static const uint8_t CAN_RXM1 = 6;
     static const uint8_t CAN_RXM0 = 5;
+    static const uint8_t CAN_BUKT = 2;
+
+    static const uint8_t CAN_EFLG_RXOVR = 0xC0;   // RX1OVR, RX0OVR
 
     static const uint16_t NC_IDE_NC = 0x0008;   // Extended-Identifier-Kenner (29-Bit-Header)
 
@@ -154,7 +161,7 @@
 
     MbcCan::MbcCan(uint8_t pinCs, MbcUtils &utils, SPIClass &spi, uint32_t spiClockHz)
         : _backend(MBC_CAN_BACKEND_MCP2515), _utils(&utils), _initialized(false), _nonBlockingTx(false),
-          _spiDevice(pinCs, spiClockHz, spi), _bothRx(false)
+          _spiDevice(pinCs, spiClockHz, spi), _bothRx(false), _rxRollover(false)
           #if defined(ESP32)
               , _pinTx(0), _pinRx(0)
           #endif
@@ -173,7 +180,7 @@
 
         MbcCan::MbcCan(uint8_t pinTx, uint8_t pinRx, MbcUtils &utils, bool nonBlockingTx)
             : _backend(MBC_CAN_BACKEND_TWAI), _utils(&utils), _initialized(false), _nonBlockingTx(nonBlockingTx),
-              _spiDevice(255), _bothRx(false),
+              _spiDevice(255), _bothRx(false), _rxRollover(false),
               _pinTx(pinTx), _pinRx(pinRx)
         {
         }
@@ -252,6 +259,36 @@
         #endif
 
         return receiveMcp2515(msg);
+    }
+
+    //*********************************************************************************************
+    //* Ueberlauf der Empfangspuffer abfragen und zuruecksetzen (nur MCP2515-Backend)             *
+    //*********************************************************************************************
+    //* Return: RX1OVR/RX0OVR (Bit 7/6 aus EFLG) seit der letzten Abfrage, 0 = kein Ueberlauf     *
+    //*********************************************************************************************
+
+    uint8_t MbcCan::rxOverflow()
+    {
+        #if defined(ESP32)
+            if (_backend == MBC_CAN_BACKEND_TWAI) return 0;
+        #endif
+
+        if (!_initialized) return 0;
+
+        uint8_t flags = readReg(CAN_EFLG) & CAN_EFLG_RXOVR;
+
+        if (flags != 0) writeReg(CAN_EFLG, 0);
+
+        return flags;
+    }
+
+    //*********************************************************************************************
+    //* Rollover RXB0 -> RXB1 ein-/ausschalten (nur MCP2515-Backend, wirkt bei begin())           *
+    //*********************************************************************************************
+
+    void MbcCan::setRxRollover(bool on)
+    {
+        _rxRollover = on;
     }
 
     #if defined(ARDUINO_ARCH_RP2040)
@@ -395,9 +432,16 @@
             writeReg(CAN_TXRTSCTRL, 0);
             writeReg(CAN_BFPCTRL, 0);
 
-            // Beide RX-Puffer: alle Nachrichten empfangen, kein Filter, kein Rollover
+            // Beide RX-Puffer: alle Nachrichten empfangen, kein Filter. Mit setRxRollover(true)
+            // rollt die naechste Nachricht nach RXB1 ueber, wenn RXB0 noch belegt ist (BUKT);
+            // ohne Rollover gibt es dann einen Ueberlauf RX0OVR (Datenblatt DS20001801K,
+            // Abschnitt 4.2.1 und Bild 4-2).
 
-            writeReg(CAN_RXB0CTRL, (uint8_t) ((1 << CAN_RXM1) | (1 << CAN_RXM0)));
+            uint8_t rxb0 = (uint8_t) ((1 << CAN_RXM1) | (1 << CAN_RXM0));
+
+            if (_rxRollover) rxb0 |= (uint8_t) (1 << CAN_BUKT);
+
+            writeReg(CAN_RXB0CTRL, rxb0);
             writeReg(CAN_RXB1CTRL, (uint8_t) ((1 << CAN_RXM1) | (1 << CAN_RXM0)));
 
             bool ok = (readReg(CAN_CNF1) == CAN_CNF1VALUE);

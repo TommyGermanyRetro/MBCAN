@@ -34,11 +34,12 @@
     static const uint8_t CAN_ID_STREAMING               = 0x42;
     static const uint8_t CAN_ID_STREAMING_REQUEST       = 0x40;
 
-    // Datenstrom am Stueck: Wartezeit auf den Stromkopf, Pause im Strom, Hoechstdauer (ms)
+    // Datenstrom am Stueck: Wartezeit auf den Stromkopf, Pause im Strom, Hoechstdauer (ms). Die
+    // MS2 beginnt ihre Antwort auf lokinfo bis zu 3,5 s nach der letzten Folgenachricht.
 
-    static const unsigned long STREAM_START_TIMEOUT_MS = 3000;
+    static const unsigned long STREAM_START_TIMEOUT_MS = 5000;
     static const unsigned long STREAM_GAP_TIMEOUT_MS   = 500;
-    static const unsigned long STREAM_MAX_MS           = 4500;
+    static const unsigned long STREAM_MAX_MS           = 6500;
 
     // Modulspezifischer EEPROM-Blockindex
 
@@ -563,8 +564,17 @@
 
                 if (_bridge->receivePending(msg))
                 {
-                    if (isStopGoHalt(msg)) handleWlan(msg);
-                    else                   defer(DEFER_WLAN, msg);
+                    // Folgenachrichten der Anfrage (0x40, z.B. Lokname bei lokinfo der MS2) sofort
+                    // auf den CS2-Bus - die Gegenstelle antwortet erst auf die vollstaendige Anfrage
+
+                    if (msg[MBC_CAN_ID] == CAN_ID_STREAMING_REQUEST)
+                    {
+                        _can->send(msg);
+                        start = millis();
+                        last  = start;
+                    }
+                    else if (isStopGoHalt(msg)) handleWlan(msg);
+                    else                        defer(DEFER_WLAN, msg);
                     continue;
                 }
 

@@ -1,0 +1,106 @@
+[magnetartikel]
+version
+ .minor=2
+artikel
+ .id=47
+artikel
+ .id=48
+artikel
+ .id=44
+ .ungerade=1
+artikel
+ .id=45
+artikel
+ .id=46
+artikel
+ .id=46
+ .ungerade=1
+artikel
+ .id=20
+ .stellung=1
+artikel
+ .id=57
+ .stellung=1
+artikel
+ .id=58
+artikel
+ .id=60
+ .stellung=1
+artikel
+ .id=30
+ .stellung=1
+artikel
+ .id=31
+ .stellung=1
+artikel
+ .id=32
+ .stellung=10
+artikel
+ .id=49
+artikel
+ .id=52
+ .stellung=1
+artikel
+ .id=53
+ .stellung=1
+artikel
+ .id=54
+artikel
+ .id=56
+ .stellung=1
+artikel
+ .id=18
+ .stellung=1
+artikel
+ .id=21
+artikel
+ .id=23
+artikel
+ .id=28
+ .stellung=3
+artikel
+ .id=33
+artikel
+ .id=24
+ .stellung=1
+artikel
+ .id=1
+artikel
+ .id=2
+artikel
+ .id=3
+artikel
+ .id=4
+artikel
+ .id=5
+ .stellung=1
+artikel
+ .id=6
+artikel
+ .id=7
+artikel
+ .id=8
+artikel
+ .id=9
+artikel
+ .id=10
+ .stellung=1
+artikel
+ .id=11
+ .stellung=1
+artikel
+ .id=12
+ .stellung=1
+artikel
+ .id=13
+ .stellung=1
+artikel
+ .id=14
+ .stellung=1
+artikel
+ .id=15
+artikel
+ .id=16
+ .stellung=1
+artikel
+ .id=17

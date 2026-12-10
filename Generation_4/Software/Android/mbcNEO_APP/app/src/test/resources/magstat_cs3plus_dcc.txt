@@ -1,0 +1,25 @@
+[magnetartikel]
+version
+ .minor=2
+artikel
+ .id=21
+ .stellung=3
+artikel
+ .id=1
+artikel
+ .id=5
+artikel
+ .id=6
+artikel
+ .id=7
+artikel
+ .id=25
+artikel
+ .id=2
+artikel
+ .id=3
+ .stellung=1
+artikel
+ .id=4
+artikel
+ .id=1

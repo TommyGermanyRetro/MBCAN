@@ -43,6 +43,7 @@
 //* V1.0.0 - 05.08.2026 - Nullversion                                                             *
 //* V1.0.1 - 13.11.2026 - Messungen ruhen im Datenstrom, Stopp/Go/Halt im Strom (Mbc80Lib 1.2.0)  *
 //*                       Dual Core: Kern 1 liest beide MCP2515 in Empfangswarteschlangen         *
+//* V1.0.2 - 10.12.2026 - MCP2515: Rollover RXB0 -> RXB1 ein, Ueberlaufmeldung (MBCANLib 1.2.1)   *
 //*************************************************************************************************
 
 #include <SPI.h>
@@ -118,10 +119,12 @@ void setup()
     Serial1.begin(125000);   // 8N1 - Gegenstelle: externes WLAN-Modul mit mbc_80_esp8266_1_05
     Serial.println("[Mbc80] WLAN-UART (Serial1) gestartet");
 
+    canCs2.setRxRollover(true);
     canCs2Ok = canCs2.begin();
     Serial.print("[Mbc80] CS2-Bus (MCP2515): ");
     Serial.println(canCs2Ok ? "OK" : "FEHLER - MCP2515 an GPIO21 nicht gefunden/antwortet nicht");
 
+    canMbcan.setRxRollover(true);
     canMbcanOk = canMbcan.begin();
     Serial.print("[Mbc80] MBCAN-Bus (MCP2515): ");
     Serial.println(canMbcanOk ? "OK" : "FEHLER - MCP2515 an GPIO20 nicht gefunden/antwortet nicht");
@@ -181,6 +184,25 @@ void loop()
 
         if (!canCs2Ok)   Serial.println("[Mbc80] FEHLER: CS2-Bus (MCP2515) weiterhin nicht gefunden!");
         if (!canMbcanOk) Serial.println("[Mbc80] FEHLER: MBCAN-Bus (MCP2515) weiterhin nicht gefunden!");
+
+        // Empfangsueberlauf eines MCP2515 = verlorene CAN-Nachricht(en) in dieser Sekunde
+
+        static uint32_t cs2Overflows   = 0;
+        static uint32_t mbcanOverflows = 0;
+
+        if (canCs2Ok && (canCs2.rxOverflow() != 0))
+        {
+            cs2Overflows++;
+            Serial.print("[Mbc80] CS2-Bus (MCP2515): Empfangsueberlauf, Sekunden mit Ueberlauf: ");
+            Serial.println(cs2Overflows);
+        }
+
+        if (canMbcanOk && (canMbcan.rxOverflow() != 0))
+        {
+            mbcanOverflows++;
+            Serial.print("[Mbc80] MBCAN-Bus (MCP2515): Empfangsueberlauf, Sekunden mit Ueberlauf: ");
+            Serial.println(mbcanOverflows);
+        }
     }
 
     com.bridge();

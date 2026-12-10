@@ -1,0 +1,83 @@
+[magnetartikel]
+version
+ .minor=1
+artikel
+ .name=S 1
+ .id=21
+ .typ=urc_lichtsignal_HP012_SH01
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=dcc
+ .decoder=ein_alt
+artikel
+ .name=W 1
+ .id=1
+ .typ=rechtsweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 14
+ .id=5
+ .typ=lichtsignal_HP01
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 15
+ .id=6
+ .typ=lichtsignal_HP01
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 16
+ .id=7
+ .typ=lichtsignal_HP01
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 17
+ .id=25
+ .typ=entkupplungsgleis
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 2
+ .id=2
+ .typ=linksweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 3
+ .id=3
+ .typ=rechtsweiche
+ .stellung=1
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=W 4
+ .id=4
+ .typ=linksweiche
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt
+artikel
+ .name=X 1
+ .id=5
+ .typ=lichtsignal_HP01
+ .stellung=0
+ .schaltzeit=200
+ .dectyp=mm2
+ .decoder=ein_alt

@@ -23,6 +23,8 @@
 //* V1.1.1 - 04.11.2026 - TWAI: optionaler Parameter nonBlockingTx (Versand ohne Warten,          *
 //*                       Sendewarteschlange 32)                                                  *
 //* V1.2.0 - 13.11.2026 - RP2040: Empfangswarteschlange, MCP2515 auf Kern 1 auslesen              *
+//* V1.2.1 - 17.11.2026 - MCP2515: Rollover RXB0 -> RXB1 (BUKT), zuschaltbar mit                  *
+//*                       setRxRollover() (Default aus); rxOverflow()                             *
 //*************************************************************************************************
 
 #pragma once
@@ -30,7 +32,7 @@
 //###### Start Quellcode MbcCan.h #################################################################
 
 #ifndef _MBCCAN_H_
-#define _MBCCAN_H_     "V1.2.0 - 13.11.2026"
+#define _MBCCAN_H_     "V1.2.1 - 17.11.2026"
 
 //------ Einbindung Bibliotheken ------------------------------------------------------------------
 
@@ -148,6 +150,25 @@
 
             bool receive(uint8_t msg[MBC_CAN_MSG_LEN]);
 
+            //*************************************************************************************
+            //* Ueberlauf der Empfangspuffer abfragen und zuruecksetzen (MCP2515-Backend; TWAI    *
+            //* liefert immer 0). Ein Ueberlauf bedeutet mindestens eine verlorene Nachricht.     *
+            //*************************************************************************************
+            //* Return: RX1OVR/RX0OVR (Bit 7/6) seit der letzten Abfrage, 0 = kein Ueberlauf      *
+            //*************************************************************************************
+
+            uint8_t rxOverflow();
+
+            //*************************************************************************************
+            //* Rollover RXB0 -> RXB1 einschalten (nur MCP2515-Backend, Aufruf vor begin()). Ist  *
+            //* RXB0 noch belegt, landet die naechste Nachricht in RXB1 statt verloren zu gehen.  *
+            //* Default aus: Empfang wie bis V1.2.0.                                              *
+            //*************************************************************************************
+            //* on: true -> Rollover ein                                                          *
+            //*************************************************************************************
+
+            void setRxRollover(bool on);
+
             #if defined(ARDUINO_ARCH_RP2040)
 
                 //*********************************************************************************
@@ -187,6 +208,7 @@
 
                 MbcSpiDevice _spiDevice;
                 bool         _bothRx;    // Quasi-FIFO-Umschaltung zwischen RX-Puffer 0 und 1
+                bool         _rxRollover;
 
                 bool    beginMcp2515();
                 bool    sendMcp2515(const uint8_t msg[MBC_CAN_MSG_LEN]);

@@ -125,6 +125,17 @@ enthaltenen Bibliotheken `WiFi`, `WebServer` und `Preferences` (für `MbcWifiBri
 
 ## Änderungen
 
+**V1.2.1**
+- `MbcCan` (MCP2515): neues `setRxRollover(true)` vor `begin()` schaltet den Rollover ein
+  (`RXB0CTRL.BUKT`). Ist der Empfangspuffer RXB0 noch belegt, landet die nächste Nachricht in RXB1;
+  ohne Rollover nutzt der MCP2515 faktisch nur einen Empfangsplatz, und Nachrichten gehen bei
+  dichter Folge verloren (Datenblatt DS20001801K, Abschnitt 4.2.1, Bild 4-2). Standard ist aus:
+  Module, die `setRxRollover()` nicht aufrufen, empfangen unverändert wie mit V1.2.0. Eingeschaltet
+  wird der Rollover nur in den mbc-80-Sketchen ESP32-C3 und RP2040 Pico/Zero.
+- `MbcCan`: neues `rxOverflow()` liefert die Überlauf-Flags RX1OVR/RX0OVR seit der letzten Abfrage
+  und setzt sie zurück (TWAI liefert immer 0).
+- Hardwaregetestet mit dem mbc-80 ESP32-C3 an MS2 und CS3 plus.
+
 **V1.2.0**
 - `MbcWifiBridge`: `send()` hängt jede Nachricht nur hinten an einen Sendepuffer je Client an
   (`MBC_WIFI_TX_BUFFER`, Default 32768 Byte, per `#define` vor dem Include änderbar); ist er voll,

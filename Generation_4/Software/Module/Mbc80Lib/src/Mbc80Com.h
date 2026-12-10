@@ -20,6 +20,7 @@
 //* V1.0.0 - 05.08.2026 - Nullversion                                                             *
 //* V1.0.1 - 29.08.2026 - RAM-Optimierung                                                         *
 //* V1.2.0 - 13.11.2026 - Datenstrom nach 0x40 am Stueck (ESP32), Stopp/Go/Halt im Strom          *
+//* V1.2.1 - 17.11.2026 - Folgenachrichten 0x40 sofort auf den CS2-Bus, Fenster 5 s / 6,5 s       *
 //*************************************************************************************************
 
 #pragma once
@@ -27,7 +28,7 @@
 //###### Start Quellcode Mbc80Com.h ###############################################################
 
 #ifndef _MBC80COM_H_
-#define _MBC80COM_H_     "V1.2.0 - 13.11.2026"
+#define _MBC80COM_H_     "V1.2.1 - 17.11.2026"
 
 //------ Einbindung Bibliotheken ------------------------------------------------------------------
 

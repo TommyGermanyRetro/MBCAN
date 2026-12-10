@@ -76,6 +76,7 @@
 //* V1.0.1 - 03.11.2026 - Bis zu 3 gleichzeitige TCP-Clients ueber MbcWifiBridge (MBCANLib 1.1.0) *
 //* V1.0.2 - 04.11.2026 - MBCAN-TWAI mit nonBlockingTx (MBCANLib 1.1.1)                           *
 //* V1.0.3 - 13.11.2026 - Datenstrom am Stueck, Stopp/Go/Halt im Strom, Messungen ruhen (1.2.0)   *
+//* V1.0.4 - 10.12.2026 - MCP2515: Rollover RXB0 -> RXB1 ein, Ueberlaufmeldung (MBCANLib 1.2.1)   *
 //*************************************************************************************************
 
 #include <SPI.h>
@@ -180,6 +181,7 @@ void setup()
 
     Serial.println("[Mbc80] MbcUtils initialisiert");
 
+    canCs2.setRxRollover(true);
     canCs2Ok = canCs2.begin();
     Serial.print("[Mbc80] CS2-Bus (MCP2515): ");
     Serial.println(canCs2Ok ? "OK" : "FEHLER - MCP2515 an GPIO7 nicht gefunden/antwortet nicht");
@@ -237,6 +239,17 @@ void loop()
 
         if (!canCs2Ok)   Serial.println("[Mbc80] FEHLER: CS2-Bus (MCP2515) weiterhin nicht gefunden!");
         if (!canMbcanOk) Serial.println("[Mbc80] FEHLER: MBCAN-Bus (TWAI) weiterhin nicht initialisiert!");
+
+        // Empfangsueberlauf des MCP2515 = verlorene CAN-Nachricht(en) in dieser Sekunde
+
+        static uint32_t cs2Overflows = 0;
+
+        if (canCs2Ok && (canCs2.rxOverflow() != 0))
+        {
+            cs2Overflows++;
+            Serial.print("[Mbc80] CS2-Bus (MCP2515): Empfangsueberlauf, Sekunden mit Ueberlauf: ");
+            Serial.println(cs2Overflows);
+        }
     }
 
     com.bridge();

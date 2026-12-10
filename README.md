@@ -38,11 +38,13 @@ In der nachfolgenden Tabelle sind die bereits portierten (Generation_4/Module) U
 | mbc-83              | HW:18-02-10<br>HW:24-03-23         |     |                     |
 | mbc-84              | HW:18-02-03<br>HW:24-01-06         |      |                     |
 | mbc-88              | HW:18-03-29<br>HW:24-01-06         |       |                     |
-| mbc-89              | HW:22-03-01         |                     | [mbc89-APP](Generation_4/Software/Android/mbc89_APP) |
+| mbc-89              | HW:22-03-01         |                     | [mbc89-APP](Generation_4/Software/Android/mbc89_APP)<br>[mbcNEO-APP](Generation_4/Software/Android/mbcNEO_APP) |
 | mbc-90              | HW:18-03-04<br>HW:23-11-25         |                     |                     |
 | mbc-91              | HW:16-10-02<br>HW:24-04-01         |                     |                     |
 | mbc-92              | HW:24-07-20         |                     |                     |
 | mbc-93              | HW:24-05-01         |                     |                     |
+
+Daneben gibt es mit der [mbcNEO-APP](Generation_4/Software/Android/mbcNEO_APP) ein Bediengerät für Android, das den Kern des mbc-89 mit einer eigenen Oberfläche verbindet: Fahren, Stellpult, Gleisbild der CS3 und Fahrstraßen mit einer Oberfläche im Stil von CS3 und MS2. Es meldet sich als MBCAN-Modul mit der Artikelnummer 8970.
 
 ## 3.  Parametrierungscenter und Tools
 
@@ -50,7 +52,7 @@ Die Module müssen grundsätzlich durch das <b>Parametriercenter</b> basisparame
 
 Als weiteres Tool steht ein TCP/CAN-Monitor zum Mitlesen auf dem CAN-Bus zur Verfügung.
 
-Beide Tools liegen als Projektmappen in Generation_4/Software/Tools zum Download bereit.
+Beide Tools liegen als Projektmappen in Generation_4/Software/Tools zum Download bereit. Das Parametriercenter gibt es dort zusätzlich als fertiges Installationspaket ([mbcan_parametriercenter_3_1_0_0.zip](Generation_4/Software/Tools/mbcan_parametriercenter_3_1_0_0.zip)); die Bedienungsanleitung liegt unter [Generation_4/Dokumente](Generation_4/Dokumente/mbc_verwalten_bd_parametriercenter.pdf).
 	
 ## 4.  Lizenz
 
@@ -67,6 +69,14 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 **Haftungsausschluss:** Alle Inhalte dieses Repositorys werden ohne Mängelgewähr ("wie besehen") und ohne jede Gewährleistung bereitgestellt. Nachbau, Anschluss und Nutzung der Hardware und Software erfolgen auf eigene Gefahr. Soweit gesetzlich zulässig, übernimmt der Autor keine Haftung für Schäden an Modellbahnanlagen, Zentralen, Decodern, Fahrzeugen, Rechnern, sonstigen Geräten oder Daten sowie für sonstige Verluste, die aus der Nutzung entstehen. Die Haftungsausschlüsse in [LICENSE.txt](LICENSE.txt) und [LICENSE-CERN-OHL-S-2.0.txt](LICENSE-CERN-OHL-S-2.0.txt) gelten uneingeschränkt.
 
 # Tagebuch
+
+## 10.12.2026
+
+Neu: **mbcNEO-APP** für Android (Version 1.0.1) unter Generation_4/Software/Android/mbcNEO_APP mit Quellcode, fertiger APK und Anleitung. Ein Bediengerät für Tablet oder Smartphone mit einer Oberfläche im Stil von CS3 und MS2: zwei Fahrpulte und ein Lokpult, Stellpult (MM und mit CS3 auch DCC), Gleisbild und Gleisraster der CS3 mit allen Bedienfunktionen, Fahrstraßen mit s88-Automatik. Die App verbindet sich per WLAN über einen mbc-80 (ESP32-C3) mit dem CAN-Bus und arbeitet an einer CS3/CS3 plus oder an einer MS2 mit Gleisbox. Symbole für Artikel und Lokfunktionen liest sie von der CS3, ohne CS3 nutzt sie einen eigenen Zeichensatz. Version 1.0.1 lädt beim ersten Verbinden die Daten der Zentrale selbst und zeigt die Dialoge auf dem Smartphone vollständig. Hardwaregetestet an einer CS3 plus mit Tablet und Smartphone.
+
+**Parametriercenter 3.1.0.0:** Unterstützt die mbcNEO-APP (Artikelnummer 897x); dort sind nur die Softwareversion und Mapping / Mapping & Direkt einstellbar, die übrigen Felder sind inaktiv. Die Bedienungsanleitung nennt als Kontakt info@mbcan.net und verweist für den Download auf dieses Repository. Neu als fertiges Installationspaket unter Generation_4/Software/Tools. Hardwaregetestet.
+
+**MBCANLib/Mbc80Lib 1.2.1:** Der MCP2515 kann jetzt beide Empfangspuffer nutzen (Rollover, zuschaltbar mit `MbcCan::setRxRollover()`); ohne Rollover hat er faktisch nur einen Empfangsplatz, und bei dichter Folge gehen Nachrichten verloren. Eingeschaltet ist der Rollover nur in den mbc-80-Sketchen ESP32-C3 und RP2040; alle anderen Module arbeiten unverändert wie mit 1.2.0. Neu `MbcCan::rxOverflow()`, die mbc-80-Sketche ESP32-C3 und RP2040 melden einen Empfangsüberlauf über die serielle Schnittstelle. Folgenachrichten einer Anfrage 0x40 aus dem WLAN (z. B. der Lokname bei `lokinfo` der MS2) gehen sofort auf den CS2-Bus; die MS2-Lokliste kommt damit in rund 7 s statt 55–70 s. Hardwaregetestet mit dem mbc-80 ESP32-C3 an MS2 und CS3 plus.
 
 ## 13.11.2026
 

@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Atmel Studio Solution File, Format Version 11.00
+VisualStudioVersion = 14.0.23107.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{54F91283-7BC4-4236-8FF9-10F437C3AD48}") = "mbc_88_24_01_06_1_00", "mbc_88_24_01_06_1_00\mbc_88_24_01_06_1_00.cproj", "{4FA19C69-065E-4031-9828-6F363665E04F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|AVR = Debug|AVR
+		Release|AVR = Release|AVR
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4FA19C69-065E-4031-9828-6F363665E04F}.Debug|AVR.ActiveCfg = Debug|AVR
+		{4FA19C69-065E-4031-9828-6F363665E04F}.Debug|AVR.Build.0 = Debug|AVR
+		{4FA19C69-065E-4031-9828-6F363665E04F}.Release|AVR.ActiveCfg = Release|AVR
+		{4FA19C69-065E-4031-9828-6F363665E04F}.Release|AVR.Build.0 = Release|AVR
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

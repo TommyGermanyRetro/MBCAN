@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Atmel Studio Solution File, Format Version 11.00
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{54F91283-7BC4-4236-8FF9-10F437C3AD48}") = "mbc_bootloader", "mbc_bootloader\mbc_bootloader.cproj", "{2CE3EEC0-4D42-446C-9C16-693A5795AE6F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|AVR = Debug|AVR
+		Release|AVR = Release|AVR
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2CE3EEC0-4D42-446C-9C16-693A5795AE6F}.Debug|AVR.ActiveCfg = Debug|AVR
+		{2CE3EEC0-4D42-446C-9C16-693A5795AE6F}.Debug|AVR.Build.0 = Debug|AVR
+		{2CE3EEC0-4D42-446C-9C16-693A5795AE6F}.Release|AVR.ActiveCfg = Release|AVR
+		{2CE3EEC0-4D42-446C-9C16-693A5795AE6F}.Release|AVR.Build.0 = Release|AVR
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

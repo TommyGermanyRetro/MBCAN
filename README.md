@@ -5,11 +5,7 @@
 
 Herzlich willkommen auf meinen GITHUB-Seiten zum Projekt "MBCAN". Bis Ende 2025 hatte ich noch eine Website mit allen Infos rund um das Projekt. Die Pflege war aber mehr als aufwändig, und so habe ich sie geschlossen. Außerdem war das Projekt zu diesem Zeitpunkt bereits 18 Jahre alt. Also Zeit, es abzuschließen und Neues auszuprobieren.
 
-Damit der letzte Stand der Unterlagen nicht verloren geht, habe ich:
-
-1) Alle Unterlagen inkl. Quellcodes an Jörg Seitz übergeben (https://www.jss-elektronik.de)
-
-2) Ein eigenes Git erstellt, auf dem die Downloads der ehemaligen Website abgelegt sind (<a href="https://github.com/TommyGermanyRetro/MBCAN/tree/main/Generation_3">Generation_3 hier im Git</a>)
+Damit der letzte Stand der Unterlagen nicht verloren geht, habe ich ein eigenes Git erstellt, auf dem die Downloads der ehemaligen Website und die Quellcodes der Firmware abgelegt sind (<a href="https://github.com/TommyGermanyRetro/MBCAN/tree/main/Generation_3">Generation_3 hier im Git</a>, Quellcodes unter [Generation_3/Software/Quellcode](Generation_3/Software/Quellcode)).
 
 Durch die Beschäftigung mit moderneren Prozessoren wie ESP32 und RP2040 habe ich neue Motivation für das Projekt gefunden und portiere gerade die 3. Generation Arduino IDE tauglich auf die Prozessoren ATMEGA644P (wie bei der 3. Generation), den ESP32-C3, den Waveshare RP2040 Zero und den RP RP2040 Pi Pico. Diese Versionen bezeichne ich als 4. Generation.
 
@@ -69,6 +65,10 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 **Haftungsausschluss:** Alle Inhalte dieses Repositorys werden ohne Mängelgewähr ("wie besehen") und ohne jede Gewährleistung bereitgestellt. Nachbau, Anschluss und Nutzung der Hardware und Software erfolgen auf eigene Gefahr. Soweit gesetzlich zulässig, übernimmt der Autor keine Haftung für Schäden an Modellbahnanlagen, Zentralen, Decodern, Fahrzeugen, Rechnern, sonstigen Geräten oder Daten sowie für sonstige Verluste, die aus der Nutzung entstehen. Die Haftungsausschlüsse in [LICENSE.txt](LICENSE.txt) und [LICENSE-CERN-OHL-S-2.0.txt](LICENSE-CERN-OHL-S-2.0.txt) gelten uneingeschränkt.
 
 # Tagebuch
+
+## 20.12.2026
+
+Neu: **Quellcodes der 3. Generation** unter Generation_3/Software/Quellcode. Zu jeder HEX-Datei unter Generation_3/Software liegt die Atmel-Studio-Projektmappe des Moduls, dazu die gemeinsame Bibliothek mbc_lib und die beiden CAN-Bootloader. Die Zuordnung der Projekte zu den HEX-Dateien und die Hinweise zum Übersetzen stehen im README des Ordners.
 
 ## 10.12.2026
 

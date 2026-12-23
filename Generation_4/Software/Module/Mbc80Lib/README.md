@@ -35,7 +35,7 @@ board-spezifischen Annahmen im Kopfkommentar:
 |---|---|---|
 | `Mbc80_ATmega644P_HW211001` | ATmega644P (MightyCore) | feste Pinbelegung (reale Hardware, keine freie Pinwahl) |
 | `Mbc80_RP2040_Pico` | Raspberry Pi Pico | freie Pinwahl, alles nativ (genug GPIOs) |
-| `Mbc80_RP2040_Zero` | Waveshare RP2040-Zero | freie Pinwahl, alles nativ (genug GPIOs) |
+| `Mbc80_RP2040_Zero_HW260805` | Waveshare RP2040-Zero | freie Pinwahl, alles nativ (genug GPIOs) |
 | `Mbc80_ESP32C3_HW260805` | ESP32-C3 | MBCAN-Bus über die interne TWAI, CS2-Bus weiterhin über externen MCP2515; LED/Plug ebenfalls über MCP23S17 |
 
 Alle vier nutzen `MbcWlanBridge` (UART zu einem externen WLAN-Modul) außer dem ESP32-C3-Sketch, der
@@ -80,6 +80,12 @@ Sketche ESP32-C3 und RP2040 schalten mit `setRxRollover(true)` den Rollover ihre
 `Serial`, wenn ein MCP2515-Empfangspuffer übergelaufen ist. Der ATmega644P-Sketch bleibt ohne
 Rollover. Hardwaregetestet mit dem mbc-80 ESP32-C3.
 Firmware-Versionen der Sketche damit: ESP32-C3 V1.0.4, ATmega644P V2.0.1, RP2040 Pico/Zero V1.0.2.
+Ab MBCANLib 1.2.2 (nur RP2040 Zero, Hardware 26.08.05): Auf dieser Platine hat nur der
+MBCAN-MCP2515 (GPIO10) einen Quarz (16 MHz); sein CLKOUT-Pin taktet den CS2-MCP2515 (GPIO11). Der
+Sketch schaltet CLKOUT mit `setClkOut(true)` ein und initialisiert den MBCAN-MCP2515 vor dem
+CS2-MCP2515. Ohne MBCANLib 1.2.2 kompiliert der Sketch nicht. Hardwaregetestet mit dem mbc-80
+RP2040 Zero (HW 26.08.05): CSx, MBCAN-Bus mit mbc92 und ParaCenter über ESP8266 1.06.
+Firmware-Version RP2040 Zero damit V1.0.3.
 
 **Wichtig:** Die exakten Pin-Zuordnungen und alle ANNAHME-Vermerke stehen im Kopfkommentar jedes
 Sketches — vor dem Verdrahten/Flashen dort nachsehen, nicht hier.

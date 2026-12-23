@@ -25,6 +25,8 @@
 //* V1.2.0 - 13.11.2026 - RP2040: Empfangswarteschlange, MCP2515 auf Kern 1 auslesen              *
 //* V1.2.1 - 17.11.2026 - MCP2515: Rollover RXB0 -> RXB1 (BUKT), zuschaltbar mit                  *
 //*                       setRxRollover() (Default aus); rxOverflow()                             *
+//* V1.2.2 - 23.12.2026 - MCP2515: CLKOUT-Pin zuschaltbar mit setClkOut() (Default aus),          *
+//*                       Takt 1:1 fuer einen zweiten MCP2515 ohne Quarz                          *
 //*************************************************************************************************
 
 #pragma once
@@ -32,7 +34,7 @@
 //###### Start Quellcode MbcCan.h #################################################################
 
 #ifndef _MBCCAN_H_
-#define _MBCCAN_H_     "V1.2.1 - 17.11.2026"
+#define _MBCCAN_H_     "V1.2.2 - 23.12.2026"
 
 //------ Einbindung Bibliotheken ------------------------------------------------------------------
 
@@ -169,6 +171,18 @@
 
             void setRxRollover(bool on);
 
+            //*************************************************************************************
+            //* CLKOUT-Pin einschalten (nur MCP2515-Backend, Aufruf vor begin()). Der MCP2515     *
+            //* gibt dann seinen Oszillatortakt ungeteilt (CLKPRE = 1:1) an CLKOUT aus, z. B. als *
+            //* Takt fuer einen zweiten MCP2515 ohne eigenen Quarz. Dieser zweite MCP2515 darf    *
+            //* erst danach mit begin() initialisiert werden. Default aus: CLKOUT abgeschaltet    *
+            //* wie bisher.                                                                       *
+            //*************************************************************************************
+            //* on: true -> CLKOUT ein                                                            *
+            //*************************************************************************************
+
+            void setClkOut(bool on);
+
             #if defined(ARDUINO_ARCH_RP2040)
 
                 //*********************************************************************************
@@ -209,6 +223,7 @@
                 MbcSpiDevice _spiDevice;
                 bool         _bothRx;    // Quasi-FIFO-Umschaltung zwischen RX-Puffer 0 und 1
                 bool         _rxRollover;
+                bool         _clkOut;
 
                 bool    beginMcp2515();
                 bool    sendMcp2515(const uint8_t msg[MBC_CAN_MSG_LEN]);

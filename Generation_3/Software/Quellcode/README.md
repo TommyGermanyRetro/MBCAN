@@ -8,8 +8,7 @@ Dieser Ordner enthält die Quellcodes der Firmware, die als HEX-Dateien unter [G
 | --- | --- |
 | `mbc_lib` | Gemeinsame Bibliothek aller Module (CAN über MCP2515, Kommunikation, EEPROM, ADC, 1-Wire DS18x20, I2C, Statusanzeige) |
 | `mbc_XX_<HW>_<FW>` | Atmel-Studio-Projektmappe je Modul, Hardwareversion und Firmwareversion |
-| `mbc_bootloader` | CAN-Bootloader aller Module außer mbc-91 |
-| `mbc_91_16_10_02_bootloader` | CAN-Bootloader des mbc-91 |
+| `mbc_bootloader` | CAN-Bootloader aller Module |
 
 Der Name eines Projekts setzt sich aus Modultyp, Hardwareversion (JJ_MM_TT) und Firmwareversion zusammen: `mbc_83_24_03_23_1_01` ist der mbc-83 für die Hardware 24.03.23 mit der Firmware 1.01.
 
@@ -33,33 +32,35 @@ Für eine eigene ISP-Datei werden das HEX der Firmware und das HEX des Bootloade
 
 ## Zuordnung zu den HEX-Dateien
 
-Jede HEX-Datei unter Generation_3/Software wurde mit dem Build des zugehörigen Projekts verglichen. „Identisch“ heißt, dass der Build Byte für Byte der veröffentlichten HEX-Datei entspricht.
+Alle HEX-Dateien unter Generation_3/Software wurden am 23.12.2026 aus den Quellen in diesem Ordner neu übersetzt (Atmel-Toolchain 3.6.2, Konfiguration `Debug`). Ein Build des jeweiligen Projekts ergibt die Firmware Byte für Byte.
 
-| HEX-Datei | Projekt | Abgleich |
-| --- | --- | --- |
-| mbc_80_18_02_03_2_16 | mbc_80_18_02_03_2_16 | identisch |
-| mbc_80_18_02_03_3_17 | mbc_80_18_02_03_3_17 | identisch |
-| mbc_80_21_10_01_1_17 | mbc_80_21_10_01_1_17 | identisch |
-| mbc_81_18_02_12_2_16 | mbc_81_18_02_12_2_16 | identisch |
-| mbc_81_24_01_06_1_00 | mbc_81_24_01_06_1_00 | identisch |
-| mbc_82_21_03_01_2_16 | mbc_82_21_03_01_2_16 | Modulquellen im Stand der Veröffentlichung; `mbc_lib` wurde danach weiterentwickelt, ein neuer Build ergibt deshalb kein byte-gleiches HEX |
-| mbc_83_18_02_10_2_17 | mbc_83_18_02_10_2_17 | identisch |
-| mbc_83_24_03_23_1_01 | mbc_83_24_03_23_1_01 | identisch |
-| mbc_84_18_02_03_2_16 | mbc_84_18_02_03_2_16 | identisch |
-| mbc_84_24_01_06_1_00 | mbc_84_24_01_06_1_00 | identisch |
-| mbc_85_22_07_31_1_00 | mbc_85_22_07_31_1_00 | identisch |
-| mbc_86_24_02_20_1_00 | mbc_86_24_02_20_1_00 | identisch |
-| mbc_87_19_11_17_3_00 | mbc_87_19_11_17_3_00 | identisch |
-| mbc_88_18_03_29_2_16 | mbc_88_18_03_29_2_16 | identisch |
-| mbc_88_24_01_06_1_00 | mbc_88_24_01_06_1_00 | identisch |
-| mbc_89_22_03_01_2_16 | mbc_89_22_03_01_2_16 | identisch |
-| mbc_90_18_03_04_2_16 | mbc_90_18_03_04_2_16 | identisch |
-| mbc_90_23_11_25_1_00 | mbc_90_23_11_25_1_00 | identisch |
-| mbc_91_24_04_01_1_01 | mbc_91_24_04_01_1_01 | identisch |
-| mbc_92_24_07_20_1_00 | mbc_92_24_07_20_1_00 | identisch |
-| mbc_93_24_05_01_1_01 | mbc_93_24_05_01_1_01 | identisch |
+| HEX-Datei | Projekt |
+| --- | --- |
+| mbc_80_18_02_03_2_16 | mbc_80_18_02_03_2_16 |
+| mbc_80_18_02_03_3_17 | mbc_80_18_02_03_3_17 |
+| mbc_80_21_10_01_1_17 | mbc_80_21_10_01_1_17 |
+| mbc_81_18_02_12_2_16 | mbc_81_18_02_12_2_16 |
+| mbc_81_24_01_06_1_00 | mbc_81_24_01_06_1_00 |
+| mbc_82_21_03_01_2_16 | mbc_82_21_03_01_2_16 |
+| mbc_83_18_02_10_2_17 | mbc_83_18_02_10_2_17 |
+| mbc_83_24_03_23_1_01 | mbc_83_24_03_23_1_01 |
+| mbc_84_18_02_03_2_16 | mbc_84_18_02_03_2_16 |
+| mbc_84_24_01_06_1_00 | mbc_84_24_01_06_1_00 |
+| mbc_85_22_07_31_1_00 | mbc_85_22_07_31_1_00 |
+| mbc_86_24_02_20_1_00 | mbc_86_24_02_20_1_00 |
+| mbc_87_19_11_17_3_00 | mbc_87_19_11_17_3_00 |
+| mbc_88_18_03_29_2_16 | mbc_88_18_03_29_2_16 |
+| mbc_88_24_01_06_1_00 | mbc_88_24_01_06_1_00 |
+| mbc_89_22_03_01_2_16 | mbc_89_22_03_01_2_16 |
+| mbc_90_18_03_04_2_16 | mbc_90_18_03_04_2_16 |
+| mbc_90_23_11_25_1_00 | mbc_90_23_11_25_1_00 |
+| mbc_91_24_04_01_1_01 | mbc_91_24_04_01_1_01 |
+| mbc_92_24_07_20_1_00 | mbc_92_24_07_20_1_00 |
+| mbc_93_24_05_01_1_01 | mbc_93_24_05_01_1_01 |
 
-Der Bootloader in den `*_isp.hex` entspricht bei allen Modulen dem Build von `mbc_bootloader`, beim mbc-91 dem Build von `mbc_91_16_10_02_bootloader`.
+Alle `*_isp.hex` enthalten denselben MBCAN-Bootloader aus `mbc_bootloader`, auch beim mbc-91.
+
+Der Bootloader wurde mit avr-gcc 4.9.2 (Atmel-Toolchain 3.5.4), Optimierung `-O1` und ATmega_DFP 1.1.130 übersetzt. Mit diesen Werkzeugen ergibt `mbc_bootloader` den Bootloader Byte für Byte, mit dem aktuellen avr-gcc 5.4.0 nicht.
 
 ## Lizenz und Fremdbestandteile
 

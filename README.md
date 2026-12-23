@@ -9,7 +9,7 @@ Damit der letzte Stand der Unterlagen nicht verloren geht, habe ich ein eigenes 
 
 Durch die Beschäftigung mit moderneren Prozessoren wie ESP32 und RP2040 habe ich neue Motivation für das Projekt gefunden und portiere gerade die 3. Generation Arduino IDE tauglich auf die Prozessoren ATMEGA644P (wie bei der 3. Generation), den ESP32-C3, den Waveshare RP2040 Zero und den RP RP2040 Pi Pico. Diese Versionen bezeichne ich als 4. Generation.
 
-Passend gibt es ein erweitertes Parametriercenter, welches auch das Firmwareupdate der neuen Prozessoren über den CAN-Bus ermöglicht. Dazu wird die OTA-Funktionalität genutzt. Eine reale Umsetzung werde ich für den mbc80 mit dem ESP32-C3 in Eagle erstellen und gleichfalls hier posten. Nur die Bedienungsanleitungen und Warenkörbe, die ich früher mal geschrieben habe, wird es nicht mehr geben.
+Passend gibt es ein erweitertes Parametriercenter, welches auch das Firmwareupdate der neuen Prozessoren über den CAN-Bus ermöglicht. Dazu wird die OTA-Funktionalität genutzt. Für den mbc80 gibt es neben der ATMEGA644P-Version die Eagle-Daten für den ESP32-C3 und den RP2040 Zero unter [Generation_4/Hardware](Generation_4/Hardware). Nur die Bedienungsanleitungen und Warenkörbe, die ich früher mal geschrieben habe, wird es nicht mehr geben.
 
 Solltet ihr Spaß an der Weiterentwicklung auf Basis dieser Sketche haben seid ihr gerne eingeladen, den Sourcecode fleißig zu nutzen und zu experimentieren.
 
@@ -24,21 +24,21 @@ Im folgenden Bild ist die Systemarchitektur von MBCAN abgebildet. Der CAN-Bus er
 
 ## 2.  Portierungshistorie
 
-In der nachfolgenden Tabelle sind die bereits portierten (Generation_4/Module) UND getesteten Hardwareversionen und Sketches gelistet. D.h. die für die anderen Prozessoren erstellten Sketches sind Vorschläge ohne echte Überprüfung an einer Hardware. Die Spalte Android nennt Module, die als App auf einem Android-Tablet oder -Smartphone nachgebildet sind (Generation_4/Software/Android).
+In der nachfolgenden Tabelle sind die bereits portierten (Generation_4/Module) UND getesteten Hardwareversionen und Sketches gelistet. D.h. die für die anderen Prozessoren erstellten Sketches sind Vorschläge ohne echte Überprüfung an einer Hardware. Die verlinkten Hardwareversionen führen zu Schaltplan, Platinenlayout (Eagle) und Bildern des Moduls. Bei mbc-88 und mbc-90 steht ac für Wechselstrom und dc für Gleichstrom. Die Spalte Android nennt Module, die als App auf einem Android-Tablet oder -Smartphone nachgebildet sind (Generation_4/Software/Android).
 
-| Modultyp            | ATMEGA644P          | ESP32C3             | Android             |
-| :-----------------: | :-----------------: | :-----------------: | :-----------------: |
-| mbc-80              | HW:21-10-01         | HW:26-08-05         |                     |
-| mbc-81              | HW:18-02-12<br>HW:24-01-06         |    |                     |
-| mbc-82              | HW:21-03-01         |                     |                     |
-| mbc-83              | HW:18-02-10<br>HW:24-03-23         |     |                     |
-| mbc-84              | HW:18-02-03<br>HW:24-01-06         |      |                     |
-| mbc-88              | HW:18-03-29<br>HW:24-01-06         |       |                     |
-| mbc-89              | HW:22-03-01         |                     | [mbc89-APP](Generation_4/Software/Android/mbc89_APP)<br>[mbcNEO-APP](Generation_4/Software/Android/mbcNEO_APP) |
-| mbc-90              | HW:18-03-04<br>HW:23-11-25         |                     |                     |
-| mbc-91              | HW:16-10-02<br>HW:24-04-01         |                     |                     |
-| mbc-92              | HW:24-07-20         |                     |                     |
-| mbc-93              | HW:24-05-01         |                     |                     |
+| Modultyp            | ATMEGA644P          | ESP32C3             | RP2040 Zero         | Android             |
+| :-----------------: | :-----------------: | :-----------------: | :-----------------: | :-----------------: |
+| mbc-80              | [HW:21-10-01](Generation_4/Hardware/mbc_80_ATMEGA644P_21_10_01) | [HW:26-08-05](Generation_4/Hardware/mbc_80_ESP32C3_26_08_05) | [HW:26-08-05](Generation_4/Hardware/mbc_80_RP2040ZERO_26_08_05) |                     |
+| mbc-81              | HW:18-02-12<br>[HW:24-01-06](Generation_4/Hardware/mbc_81_ATMEGA644P_24_01_06)         |    |                     |                     |
+| mbc-82              | [HW:21-03-01](Generation_4/Hardware/mbc_82_ATMEGA644P_21_03_01)         |                     |                     |                     |
+| mbc-83              | HW:18-02-10<br>[HW:24-03-23](Generation_4/Hardware/mbc_83_ATMEGA644P_24_03_23)         |     |                     |                     |
+| mbc-84              | HW:18-02-03<br>[HW:24-01-06](Generation_4/Hardware/mbc_84_ATMEGA644P_24_01_06)         |      |                     |                     |
+| mbc-88              | HW:18-03-29<br>HW:24-01-06 [ac](Generation_4/Hardware/mbc_88_ATMEGA644P_24_01_06_ac) [dc](Generation_4/Hardware/mbc_88_ATMEGA644P_24_01_06_dc)         |       |                     |                     |
+| mbc-89              | [HW:22-03-01](Generation_4/Hardware/mbc_89_ATMEGA644P_22_03_01)         |                     |                     | [mbc89-APP](Generation_4/Software/Android/mbc89_APP)<br>[mbcNEO-APP](Generation_4/Software/Android/mbcNEO_APP) |
+| mbc-90              | HW:18-03-04<br>HW:23-11-25 [ac](Generation_4/Hardware/mbc_90_ATMEGA644P_23_11_25_ac) [dc](Generation_4/Hardware/mbc_90_ATMEGA644P_23_11_25_dc)         |                     |                     |                     |
+| mbc-91              | HW:16-10-02<br>[HW:24-04-01](Generation_4/Hardware/mbc_91_ATMEGA644P_24_04_01)         |                     |                     |                     |
+| mbc-92              | [HW:24-07-20](Generation_4/Hardware/mbc_92_ATMEGA644P_24_07_20)         |                     |                     |                     |
+| mbc-93              | [HW:24-05-01](Generation_4/Hardware/mbc_93_ATMEGA644P_24_05_01)         |                     |                     |                     |
 
 Daneben gibt es mit der [mbcNEO-APP](Generation_4/Software/Android/mbcNEO_APP) ein Bediengerät für Android, das den Kern des mbc-89 mit einer eigenen Oberfläche verbindet: Fahren, Stellpult, Gleisbild der CS3 und Fahrstraßen mit einer Oberfläche im Stil von CS3 und MS2. Es meldet sich als MBCAN-Modul mit der Artikelnummer 8970.
 
@@ -65,6 +65,20 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 **Haftungsausschluss:** Alle Inhalte dieses Repositorys werden ohne Mängelgewähr ("wie besehen") und ohne jede Gewährleistung bereitgestellt. Nachbau, Anschluss und Nutzung der Hardware und Software erfolgen auf eigene Gefahr. Soweit gesetzlich zulässig, übernimmt der Autor keine Haftung für Schäden an Modellbahnanlagen, Zentralen, Decodern, Fahrzeugen, Rechnern, sonstigen Geräten oder Daten sowie für sonstige Verluste, die aus der Nutzung entstehen. Die Haftungsausschlüsse in [LICENSE.txt](LICENSE.txt) und [LICENSE-CERN-OHL-S-2.0.txt](LICENSE-CERN-OHL-S-2.0.txt) gelten uneingeschränkt.
 
 # Tagebuch
+
+## 23.12.2026
+
+Neu: **Hardware des mbc-80 RP2040 Zero** (Eagle-Schaltplan, Platinenlayout und Bilder) unter [Generation_4/Hardware/mbc_80_RP2040ZERO_26_08_05](Generation_4/Hardware/mbc_80_RP2040ZERO_26_08_05). Jeder Hardwareordner unter Generation_4/Hardware hat jetzt ein README mit den Bildern von Modul und Platine; die Hardwareversionen in der Tabelle verlinken dorthin.
+
+**mbc-80 RP2040 Zero (HW:26-08-05)** hardwaregetestet und in der Tabelle ergänzt: Anmeldung an der CSx, MBCAN-Bus mit einem mbc-92 und Parametriercenter über das ESP8266-WLAN-Modul. Auf dieser Platine hat nur der MCP2515 des MBCAN-Busses einen Quarz; sein CLKOUT-Pin taktet den MCP2515 des CS2-Busses. Der Sketch heißt jetzt Mbc80_RP2040_Zero_HW260805 (Firmware V1.0.3).
+
+**MBCANLib 1.2.2:** Neu `MbcCan::setClkOut()` schaltet den CLKOUT-Pin des MCP2515 ein (Takt 1:1), damit ein zweiter MCP2515 ohne eigenen Quarz getaktet werden kann. Standard ist aus; eingeschaltet ist CLKOUT nur im mbc-80-Sketch RP2040 Zero, alle anderen Module arbeiten unverändert wie mit 1.2.1.
+
+Neu: **ESP8266-Firmware 1.06** für das WLAN-Modul des mbc-80 (ATmega644P, RP2040 Pico/Zero) unter [Generation_4/Software/Module/Mbc80ESP8266](Generation_4/Software/Module/Mbc80ESP8266/mbc_80_esp8266_1_06). Sie hat jetzt den Funktionsumfang des mbc-80 ESP32-C3: bis zu 3 TCP-Clients gleichzeitig, nicht blockierendes Senden mit Sendepuffer je Client, Webportal auch bei bestehender Verbindung. Behoben ist ein Absturz im Webportal, wenn im EEPROM keine gültigen Zugangsdaten standen; mit 1.05 gespeicherte Zugangsdaten bleiben erhalten. Hardwaregetestet mit dem mbc-80 RP2040 Zero.
+
+Die **mbcNEO-APP** arbeitet auch mit dem mbc-80 RP2040 Zero und dem ESP8266-WLAN-Modul, hardwaregetestet an einer CS3 plus und an einer MS2 mit Gleisbox.
+
+**3. Generation neu übersetzt:** Alle HEX-Dateien unter Generation_3/Software sind aus den Quellen unter Generation_3/Software/Quellcode neu übersetzt (Atmel-Toolchain 3.6.2, Konfiguration Debug). Ein Build der Projekte ergibt sie jetzt Byte für Byte; bisher stammten einige HEX-Dateien aus älteren Ständen der mbc_lib. Alle ISP-Dateien enthalten denselben MBCAN-Bootloader aus mbc_bootloader, auch beim mbc-91; der eigene Bootloader des mbc-91 ist entfallen. Der Bootloader wird mit avr-gcc 4.9.2 übersetzt, Hinweise im README des Quellcode-Ordners. Nur kompiliert, nicht hardwaregetestet.
 
 ## 20.12.2026
 

@@ -125,6 +125,15 @@ enthaltenen Bibliotheken `WiFi`, `WebServer` und `Preferences` (für `MbcWifiBri
 
 ## Änderungen
 
+**V1.2.2**
+- `MbcCan` (MCP2515): neues `setClkOut(true)` vor `begin()` schaltet den CLKOUT-Pin ein
+  (`CANCTRL.CLKEN`, Takt 1:1). Damit taktet ein MCP2515 mit Quarz einen zweiten MCP2515 ohne
+  eigenen Quarz; dieser wird danach mit `begin()` initialisiert. Standard ist aus: Module, die
+  `setClkOut()` nicht aufrufen, arbeiten unverändert wie mit V1.2.1. Eingeschaltet wird CLKOUT nur
+  im mbc-80-Sketch RP2040 Zero (Hardware 26.08.05).
+- Hardwaregetestet mit dem mbc-80 RP2040 Zero (HW 26.08.05): CSx, MBCAN-Bus mit mbc92 und
+  ParaCenter über ESP8266 1.06. ESP32-C3 und ATmega644P nur kompiliert.
+
 **V1.2.1**
 - `MbcCan` (MCP2515): neues `setRxRollover(true)` vor `begin()` schaltet den Rollover ein
   (`RXB0CTRL.BUKT`). Ist der Empfangspuffer RXB0 noch belegt, landet die nächste Nachricht in RXB1;

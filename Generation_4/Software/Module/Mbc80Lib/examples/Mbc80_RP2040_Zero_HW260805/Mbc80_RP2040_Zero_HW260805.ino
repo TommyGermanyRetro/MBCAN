@@ -19,9 +19,12 @@
 //* LED/Steckernetzteil-Erkennung (jetzt nativ) und den CS-/OneWire-Pins (bleiben nativ) bleibt   *
 //* nur die zwingend native UART fuer die WLAN-Bruecke uebrig.                                    *
 //*                                                                                               *
-//* ANNAHME: generischer GPIO-Vorschlag fuer die Waveshare RP2040-Zero - vor dem Verdrahten gegen *
-//* deren Pinout-Diagramm pruefen (insb. GPIO16, dort sitzt bei diesem Board das                  *
-//* Onboard-WS2812-RGB-LED und wird deshalb gemieden).                                            *
+//* Pinbelegung geprueft gegen den Schaltplan mbc_80_26_08_05_RP2040ZERO (GPIO16 bleibt frei,     *
+//* dort sitzt bei diesem Board die Onboard-WS2812-RGB-LED).                                      *
+//*                                                                                               *
+//* Takt: Nur der MBCAN-MCP2515 (GPIO10) hat einen Quarz (16 MHz). Sein CLKOUT-Pin taktet den     *
+//* CS2-MCP2515 (GPIO11). Der Sketch schaltet CLKOUT deshalb mit setClkOut(true) ein und          *
+//* initialisiert den MBCAN-MCP2515 vor dem CS2-MCP2515.                                          *
 //*                                                                                               *
 //* | Funktion                        | GPIO                  |                                   *
 //* |---------------------------------|-----------------------|                                   *
@@ -58,7 +61,7 @@
 //* Konstruktor-Parameter (FLASH_W25Q64), siehe dessen Kopfkommentar fuer Details zur             *
 //* Sektor-Loesch-Strategie.                                                                      *
 //*************************************************************************************************
-//* Datei: Mbc80_RP2040_Zero.ino                                                                  *
+//* Datei: Mbc80_RP2040_Zero_HW260805.ino                                                         *
 //*************************************************************************************************
 //* MBCAN (c) 2007-2026 by Dr.-Ing. Thomas Wiesner                                                *
 //*************************************************************************************************
@@ -67,6 +70,8 @@
 //* V1.0.1 - 13.11.2026 - Messungen ruhen im Datenstrom, Stopp/Go/Halt im Strom (Mbc80Lib 1.2.0)  *
 //*                       Dual Core: Kern 1 liest beide MCP2515 in Empfangswarteschlangen         *
 //* V1.0.2 - 10.12.2026 - MCP2515: Rollover RXB0 -> RXB1 ein, Ueberlaufmeldung (MBCANLib 1.2.1)   *
+//* V1.0.3 - 23.12.2026 - MBCAN-MCP2515 taktet ueber CLKOUT den CS2-MCP2515, MBCAN-MCP2515        *
+//*                       zuerst initialisiert (MBCANLib 1.2.2)                                   *
 //*************************************************************************************************
 
 #include <SPI.h>
@@ -91,7 +96,7 @@
 //------ Modulidentitaet (ASCII-Ziffern) ----------------------------------------------------------
 
     const uint8_t ART_NR[4] = { '8', '0', '3', '1' };   // [2]=Prozessor: 0=ATmega644P/1=ESP32-C3/2=RP2040-Pico/3=RP2040-Zero
-    const uint8_t SW_VER[3] = { '1', '0', '1' };
+    const uint8_t SW_VER[3] = { '1', '0', '3' };
     const uint8_t HW_VER[6] = { '2', '6', '0', '8', '0', '5' };   // Hardware 26.08.05
 
 //------ Objekte ----------------------------------------------------------------------------------
@@ -151,15 +156,20 @@ void setup()
     Serial1.begin(125000);   // 8N1 - Gegenstelle: externes WLAN-Modul mit mbc_80_esp8266_1_05
     Serial.println("[Mbc80] WLAN-UART (Serial1) gestartet");
 
+    // Der MBCAN-MCP2515 (GPIO10) hat den 16-MHz-Quarz und taktet ueber seinen CLKOUT-Pin den
+    // CS2-MCP2515 (GPIO11). Deshalb zuerst den MBCAN-MCP2515 mit CLKOUT initialisieren, danach
+    // den CS2-MCP2515 - erst dann liegt dort der volle Takt an.
+
+    canMbcan.setRxRollover(true);
+    canMbcan.setClkOut(true);
+    canMbcanOk = canMbcan.begin();
+    Serial.print("[Mbc80] MBCAN-Bus (MCP2515): ");
+    Serial.println(canMbcanOk ? "OK" : "FEHLER - MCP2515 an GPIO10 nicht gefunden/antwortet nicht");
+
     canCs2.setRxRollover(true);
     canCs2Ok = canCs2.begin();
     Serial.print("[Mbc80] CS2-Bus (MCP2515): ");
     Serial.println(canCs2Ok ? "OK" : "FEHLER - MCP2515 an GPIO11 nicht gefunden/antwortet nicht");
-
-    canMbcan.setRxRollover(true);
-    canMbcanOk = canMbcan.begin();
-    Serial.print("[Mbc80] MBCAN-Bus (MCP2515): ");
-    Serial.println(canMbcanOk ? "OK" : "FEHLER - MCP2515 an GPIO10 nicht gefunden/antwortet nicht");
 
     bool bootStorageOk = bootStorage.begin();
     Serial.print("[Mbc80] W25Q64 (Boot-Speicher): ");

@@ -123,6 +123,9 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 - Systemarchitektur überarbeitet: Diagramm, Übersicht aller Module mit Abbildungen, Regeln für den Bus
 - [Hardware der 4. Generation](Generation_4/Hardware): Schaltpläne aller Module als PDF und Vorschaubilder ergänzt
 - Neuer Abschnitt: Meine neue "Programmiersprache"
+- Parametriercenter 3.1.0.0: Installationspaket mit aktualisierten Modulbildern und Bedienungsanleitung neu erstellt, Funktion unverändert
+- Parametriercenter 2.2.7.0 und 3.0.0.0 entfernt, aktuell ist die Version 3.1.0.0
+- Nicht mehr gültige E-Mail-Adressen aus Dokumenten und Bildern entfernt
 
 ## 27.12.2026
 

@@ -79,7 +79,30 @@ Als weiteres Tool steht ein TCP/CAN-Monitor zum Mitlesen auf dem CAN-Bus zur Ver
 
 Beide Tools liegen als Projektmappen in Generation_4/Software/Tools zum Download bereit. Das Parametriercenter gibt es dort zusätzlich als fertiges Installationspaket ([mbcan_parametriercenter_3_1_0_0.zip](Generation_4/Software/Tools/mbcan_parametriercenter_3_1_0_0.zip)); die Bedienungsanleitung liegt unter [Generation_4/Dokumente](Generation_4/Dokumente/mbc_verwalten_bd_parametriercenter.pdf).
 	
-## 4.  Lizenz
+## 4.  Meine neue "Programmiersprache"
+
+Seit 1983 programmiere ich, und die Werkzeuge haben sich dabei immer wieder geändert:
+
+| Jahr | Werkzeug |
+| :---: | --- |
+| 1983 | Z80-Assembler |
+| 1984 | MSX BASIC |
+| 1988 | Turbo Pascal auf dem Apple IIe |
+| 1996 | WATCOM C++ unter Windows 95 |
+| ab 1998 | Visual Basic, später VB.NET |
+| seit 2007 | ATMEL C++ |
+| seit 2021 | Arduino IDE |
+| seit 2026 | Konzepte und ToDo-Listen in Markdown, umgesetzt mit Claude Code |
+
+Mit der KI Claude von Anthropic habe ich sozusagen eine neue Programmiersprache entdeckt. Statt Quellcode schreibe ich Konzepte und ToDo-Listen in normalem Deutsch, und daraus entsteht das Programm. Die Zielsprache spielt dabei kaum noch eine Rolle: C++ für die Module, VB.NET für das Parametriercenter oder eine App für Android.
+
+Programmierkenntnisse und Konzeption ersetzt das nicht. Was ein Modul können soll, wie Hardware und Protokoll zusammenspielen und ob das Ergebnis an der echten Hardware stimmt, muss weiterhin ich wissen und entscheiden. Einfacher und kürzer wird der Weg zum lauffähigen Programm, egal in welcher Sprache und Entwicklungsumgebung.
+
+Außerdem wurde es dadurch einfacher, meine gesamten Werke zu MBCAN aufzuräumen, die sich seit 2007 angesammelt haben.
+
+Kurz gesagt: Das Know-how kommt von mir, die Programmierdienstleistung von Claude.
+
+## 5.  Lizenz
 
 Soweit nicht ausdrücklich anders angegeben, gelten für dieses Repository folgende Lizenzen (Einzelheiten in [LICENSE.txt](LICENSE.txt)):
 
@@ -99,6 +122,7 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 
 - Systemarchitektur überarbeitet: Diagramm, Übersicht aller Module mit Abbildungen, Regeln für den Bus
 - [Hardware der 4. Generation](Generation_4/Hardware): Schaltpläne aller Module als PDF und Vorschaubilder ergänzt
+- Neuer Abschnitt: Meine neue "Programmiersprache"
 
 ## 27.12.2026
 

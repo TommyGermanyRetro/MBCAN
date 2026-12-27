@@ -86,11 +86,11 @@ Seit 1983 programmiere ich, und die Werkzeuge haben sich dabei immer wieder geä
 | Jahr | Werkzeug |
 | :---: | --- |
 | 1983 | Z80-Assembler |
-| 1984 | MSX BASIC |
+| 1984 | MSX BASIC auf einem SVI 728 |
 | 1988 | Turbo Pascal auf dem Apple IIe |
-| 1996 | WATCOM C++ unter Windows 95 |
+| ab 1996 | Umstieg auf PCs, gestartet mit einem 486 DX4: WATCOM C++ unter Windows 95 |
 | ab 1998 | Visual Basic, später VB.NET |
-| seit 2007 | ATMEL C++ |
+| seit 2007 | ATMEL C |
 | seit 2021 | Arduino IDE |
 | seit 2026 | Konzepte und ToDo-Listen in Markdown, umgesetzt mit Claude Code |
 

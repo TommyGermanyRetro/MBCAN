@@ -5,6 +5,8 @@ S88-Rückmeldedecoder mit 16 Kontakten und Stellungsanzeige. Prozessor ATmega644
 | Datei | Inhalt |
 | --- | --- |
 | [mbc_90_23_11_25_ac.sch](mbc_90_23_11_25_ac.sch) | Schaltplan (Eagle) |
+| [mbc_90_23_11_25_ac_blatt_1.pdf](mbc_90_23_11_25_ac_blatt_1.pdf) | Schaltplan Blatt 1 (PDF) |
+| [mbc_90_23_11_25_ac_blatt_2.pdf](mbc_90_23_11_25_ac_blatt_2.pdf) | Schaltplan Blatt 2 (PDF) |
 | [mbc_90_23_11_25_ac.brd](mbc_90_23_11_25_ac.brd) | Platinenlayout (Eagle) |
 
 Firmware: [Mbc90Lib](../../Software/Module/Mbc90Lib)
@@ -16,3 +18,9 @@ Firmware: [Mbc90Lib](../../Software/Module/Mbc90Lib)
 ## Platine
 
 ![mbc-90 ac Platine](img_mbc_90_ac_platine.jpg)
+
+## Schaltplan
+
+[![mbc-90 ac Schaltplan Blatt 1](img_mbc_90_ac_schaltplan_blatt_1.png)](mbc_90_23_11_25_ac_blatt_1.pdf)
+
+[![mbc-90 ac Schaltplan Blatt 2](img_mbc_90_ac_schaltplan_blatt_2.png)](mbc_90_23_11_25_ac_blatt_2.pdf)

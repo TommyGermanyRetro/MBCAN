@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 684" width="1120" height="684" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Systemarchitektur MBCAN">
+<rect width="1120" height="684" rx="12" fill="#ffffff"/>
+<polyline points="140,124 140,262 320,262" fill="none" stroke="#4b7f52" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="420,124 420,220" fill="none" stroke="#4b7f52" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="520,82 600,82" fill="none" stroke="#4b7f52" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="660,124 660,262 520,262" fill="none" stroke="#c77700" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="420,304 420,352 140,352 140,400" fill="none" stroke="#2f5fa7" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="240,442 320,442" fill="none" stroke="#2f5fa7" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="520,442 600,442" fill="none" stroke="#2f5fa7" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="800,442 880,442" fill="none" stroke="#2f5fa7" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="700,484 700,560" fill="none" stroke="#2f5fa7" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="980,484 980,560" fill="none" stroke="#2f5fa7" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="750,124 750,400" fill="none" stroke="#b3261e" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="800,82 980,82 980,400" fill="none" stroke="#b3261e" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<rect x="119" y="179" width="42" height="22" rx="4" fill="#ffffff"/><text x="140" y="195" text-anchor="middle" font-size="14" font-weight="600" fill="#4b7f52">WLAN</text>
+<rect x="399" y="161" width="42" height="22" rx="4" fill="#ffffff"/><text x="420" y="177" text-anchor="middle" font-size="14" font-weight="600" fill="#4b7f52">WLAN</text>
+<rect x="573" y="251" width="35" height="22" rx="4" fill="#ffffff"/><text x="590" y="267" text-anchor="middle" font-size="14" font-weight="600" fill="#c77700">CAN</text>
+<rect x="240" y="341" width="80" height="22" rx="4" fill="#ffffff"/><text x="280" y="357" text-anchor="middle" font-size="14" font-weight="600" fill="#2f5fa7">MBCAN-Bus</text>
+<rect x="725" y="251" width="50" height="22" rx="4" fill="#ffffff"/><text x="750" y="267" text-anchor="middle" font-size="14" font-weight="600" fill="#b3261e">TRACK</text>
+<rect x="913" y="251" width="134" height="22" rx="4" fill="#ffffff"/><text x="980" y="267" text-anchor="middle" font-size="14" font-weight="600" fill="#b3261e">TRACK alternativ</text>
+<text x="560" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="#4b7f52">LAN</text><text x="560" y="102" text-anchor="middle" font-size="12" fill="#4b7f52">CS2/CS3</text>
+<rect x="40" y="40" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#4b7f52" stroke-width="2"/><path d="M40,74 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#4b7f52"/>
+<text x="140" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Android</text><text x="140" y="104" text-anchor="middle" font-size="14" fill="#24292f">mbc89-APP, mbcNEO-APP</text>
+<rect x="320" y="40" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#4b7f52" stroke-width="2"/><path d="M320,74 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#4b7f52"/>
+<text x="420" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Parametriercenter</text><text x="420" y="104" text-anchor="middle" font-size="14" fill="#24292f">PC, auch CAN-Monitor</text>
+<rect x="600" y="40" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#c77700" stroke-width="2"/><path d="M600,74 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#c77700"/>
+<text x="700" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Zentrale</text><text x="700" y="104" text-anchor="middle" font-size="14" fill="#24292f">CS2 / CS3 / MS2</text>
+<rect x="320" y="220" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/><path d="M320,254 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#2f5fa7"/>
+<text x="420" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">mbc-80</text><text x="420" y="284" text-anchor="middle" font-size="14" fill="#24292f">Gateway</text>
+<rect x="40" y="400" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/><path d="M40,434 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#2f5fa7"/>
+<text x="140" y="423" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Modul 1</text><text x="140" y="464" text-anchor="middle" font-size="14" fill="#24292f">z. B. mbc-83</text>
+<rect x="320" y="400" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/><path d="M320,434 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#2f5fa7"/>
+<text x="420" y="423" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Modul 2</text><text x="420" y="464" text-anchor="middle" font-size="14" fill="#24292f">z. B. mbc-88</text>
+<rect x="600" y="400" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/><path d="M600,434 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#2f5fa7"/>
+<text x="700" y="423" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">mbc-95</text><text x="700" y="464" text-anchor="middle" font-size="14" fill="#24292f">Hub</text>
+<rect x="880" y="400" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#b3261e" stroke-width="2"/><path d="M880,434 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#b3261e"/>
+<text x="980" y="423" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">mbc-93</text><text x="980" y="464" text-anchor="middle" font-size="14" fill="#24292f">Booster, bis zu 4 Stränge</text>
+<rect x="600" y="560" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/><path d="M600,594 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#2f5fa7"/>
+<text x="700" y="583" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">weitere Module</text><text x="700" y="624" text-anchor="middle" font-size="14" fill="#24292f">Schalten, Melden, …</text>
+<rect x="880" y="560" width="200" height="84" rx="9" fill="#f7f9fc" stroke="#b3261e" stroke-width="2"/><path d="M880,594 v-25 a9,9 0 0 1 9,-9 h182 a9,9 0 0 1 9,9 v25 z" fill="#b3261e"/>
+<text x="980" y="583" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">weitere mbc-93</text><text x="980" y="624" text-anchor="middle" font-size="14" fill="#24292f">Booster</text>
+<polyline points="40,580 84,580" fill="none" stroke="#2f5fa7" stroke-width="5" stroke-linejoin="round"/>
+<text x="96" y="585" font-size="13" fill="#5b6470">MBCAN-Bus (Daten und 18 V)</text>
+<polyline points="40,606 84,606" fill="none" stroke="#c77700" stroke-width="3" stroke-linejoin="round"/>
+<text x="96" y="611" font-size="13" fill="#5b6470">CAN-Bus der Zentrale</text>
+<polyline points="40,632 84,632" fill="none" stroke="#4b7f52" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="96" y="637" font-size="13" fill="#5b6470">WLAN</text>
+<polyline points="320,580 364,580" fill="none" stroke="#4b7f52" stroke-width="3" stroke-linejoin="round"/>
+<text x="376" y="585" font-size="13" fill="#5b6470">LAN</text>
+<polyline points="320,606 364,606" fill="none" stroke="#b3261e" stroke-width="4" stroke-linejoin="round"/>
+<text x="376" y="611" font-size="13" fill="#5b6470">TRACK (Gleissignal) über Hub</text>
+<polyline points="320,632 364,632" fill="none" stroke="#b3261e" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<text x="376" y="637" font-size="13" fill="#5b6470">TRACK direkt am mbc-93</text>
+</svg>

@@ -16,11 +16,40 @@ Solltet ihr Spaß an der Weiterentwicklung auf Basis dieser Sketche haben seid i
 Bleibt gesund,<br>
 Thomas
 
-## 1.  Systemarchitekur
+## 1.  Systemarchitektur
 
-Im folgenden Bild ist die Systemarchitektur von MBCAN abgebildet. Der CAN-Bus erfordert eine strikte Linienstruktur. Für Verzweigungen ist ein Hub notwendig zur Sicherstellung der Terminierung des Busses zur Vermeidung von ungewolltem Verhalten.
+MBCAN verbindet Schalt-, Melde- und Boostermodule über einen eigenen CAN-Bus mit einer Märklin CS2, CS3 oder MS2. Das mbc-80 ist die Schnittstelle: Es koppelt den MBCAN-Bus galvanisch getrennt an den CAN-Bus der Zentrale und bindet PC und Android-Geräte über WLAN ein. Das Parametriercenter auf dem PC erreicht die Module wahlweise über das mbc-80 oder über die CS2/CS3.
 
-![MBCAN](https://github.com/TommyGermanyRetro/MBCAN/blob/main/Bilder/img_mbc_systemarchitektur.png)
+![Systemarchitektur MBCAN](Bilder/img_mbc_systemarchitektur.svg)
+
+| &nbsp;&nbsp;Modul&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Abbildung&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Aufgabe | Beschreibung | Generation |
+| :---: | :---: | --- | --- | :---: |
+| mbc-80 | <img src="Bilder/img_mbc_80_label.png" alt="mbc-80 Label" width="160"> | Verbinden | Schnittstelle von der Zentrale zum MBCAN | 3 und 4 |
+| mbc-81 | <img src="Bilder/img_mbc_81_label.png" alt="mbc-81 Label" width="160"> | Bedienen | Keyboard mit 16 Schalterpaaren inkl. Stellungsmeldung | 3 und 4 |
+| mbc-82 | <img src="Bilder/img_mbc_82_label.png" alt="mbc-82 Label" width="160"> | Fahrstrom | Boosteradapter mit mfx-Ergänzung für die Märklin-Booster 6017 | 3 und 4 |
+| mbc-83 | <img src="Bilder/img_mbc_83_label.png" alt="mbc-83 Label" width="160"> | Schalten | 4-fach-Decoder für Spulenantriebe/Wechselkontakte/StartUp mit Rückmeldung | 3 und 4 |
+| mbc-84 | <img src="Bilder/img_mbc_84_label.png" alt="mbc-84 Label" width="160"> | Schalten | 4-fach-Decoder für Servos mit Rückmeldung | 3 und 4 |
+| mbc-85 | <img src="Bilder/img_mbc_85_label.png" alt="mbc-85 Label" width="160"> | Bewegen | Drehscheibendecoder für die Märklin-Drehscheibe 7186 | 3 |
+| mbc-86 | <img src="Bilder/img_mbc_86_label.png" alt="mbc-86 Label" width="160"> | Bewegen | Schiebebühnendecoder für die Märklin-Schiebebühne 7294/72941 | 3 |
+| mbc-87 | <img src="Bilder/img_mbc_87_label.png" alt="mbc-87 Label" width="160"> | Bewegen | Krandecoder für den Märklin-Kran 7051 | 3 |
+| mbc-88 | <img src="Bilder/img_mbc_88_label.png" alt="mbc-88 Label" width="160"> | Melden | 8-fach-Rückmeldeeinheit für Massekontakt inkl. Diodentrick oder Stromsensorik | 3 und 4 |
+| mbc-89 | <img src="Bilder/img_mbc_89_label.png" alt="mbc-89 Label" width="160"> | Bedienen | MM2-Sniffer und Märklin-Connect-6021-Derivat | 3 und 4 |
+| mbc-90 | <img src="Bilder/img_mbc_90_label.png" alt="mbc-90 Label" width="160"> | Melden | 16-fach-Rückmeldeeinheit für Massekontakt inkl. Diodentrick oder Stromsensorik | 3 und 4 |
+| mbc-91 | <img src="Bilder/img_mbc_91_label.png" alt="mbc-91 Label" width="160"> | Schalten | 4-fach-Decoder für Spulenantriebe/Wechselkontakte mit Rückmeldung | 3 und 4 |
+| mbc-92 | <img src="Bilder/img_mbc_92_label.png" alt="mbc-92 Label" width="160"> | Schalten | 4-fach-Decoder für Spulenantriebe/Wechselkontakte mit Rückmeldung für AC-Anwendungen | 3 und 4 |
+| mbc-93 | <img src="Bilder/img_mbc_93_label.png" alt="mbc-93 Label" width="160"> | Fahrstrom | Booster mit integrierter mfx-Rückmeldung | 3 und 4 |
+| mbc-94 | <img src="Bilder/img_mbc_94_platine.png" alt="mbc-94 Platine" width="110"> | Bedienen | Keyboard mit 8 Tasten und LCD zur Vor-Ort-Steuerung der Drehscheibe, Anschluss per I2C am mbc-85 (ohne Prozessor) | unabhängig |
+| mbc-95 | <img src="Bilder/img_mbc_95_label.png" alt="mbc-95 Label" width="160"> | Verbinden | Booster-/CAN-Hub (ohne Prozessor) | unabhängig |
+| mbc-98 | <img src="Bilder/img_mbc_98_platine.png" alt="mbc-98 Platine" width="110"> | Fahrstrom | mfx-Sniffer für Märklin-Booster 6017 (ohne Prozessor) | unabhängig |
+
+**Regeln für den Bus**
+
+- Die Module werden in einer Linie verbunden, jeweils von OUT nach IN. Das mbc-80 bildet den Anfang.
+- Stern- und Stichleitungen sind nicht zulässig. Verzweigt wird nur über den Hub mbc-95.
+- Am letzten Modul bleibt OUT frei, der Abschlusswiderstand ist dann automatisch aktiv.
+- Das Buskabel führt neben den Daten auch die 18-V-Versorgung. Die meisten Module haben zusätzlich eine Buchse für ein eigenes Netzteil.
+- Der Booster mbc-93 braucht einen eigenen Trafo.
+- Das Gleissignal (TRACK) der Zentrale wird am Hub mbc-95 eingespeist und über das Buskabel an die Booster mbc-93 weitergegeben. Alternativ wird es direkt am mbc-93 eingespeist.
 
 ## 2.  Portierungshistorie
 
@@ -65,6 +94,11 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 **Haftungsausschluss:** Alle Inhalte dieses Repositorys werden ohne Mängelgewähr ("wie besehen") und ohne jede Gewährleistung bereitgestellt. Nachbau, Anschluss und Nutzung der Hardware und Software erfolgen auf eigene Gefahr. Soweit gesetzlich zulässig, übernimmt der Autor keine Haftung für Schäden an Modellbahnanlagen, Zentralen, Decodern, Fahrzeugen, Rechnern, sonstigen Geräten oder Daten sowie für sonstige Verluste, die aus der Nutzung entstehen. Die Haftungsausschlüsse in [LICENSE.txt](LICENSE.txt) und [LICENSE-CERN-OHL-S-2.0.txt](LICENSE-CERN-OHL-S-2.0.txt) gelten uneingeschränkt.
 
 # Tagebuch
+
+## 28.12.2026
+
+- Systemarchitektur überarbeitet: Diagramm, Übersicht aller Module mit Abbildungen, Regeln für den Bus
+- [Hardware der 4. Generation](Generation_4/Hardware): Schaltpläne aller Module als PDF und Vorschaubilder ergänzt
 
 ## 27.12.2026
 
@@ -130,7 +164,7 @@ Erste Bedienungsanleitungen zum neuen Parametriercenter und der portierten Modul
 
 ## 13.08.2026
 
-Systemarchitekur ergänzt, Parametriercenter-ZIP unter 3. Generation ergänzt
+Systemarchitektur ergänzt, Parametriercenter-ZIP unter 3. Generation ergänzt
 
 ## 09.08.2026
 

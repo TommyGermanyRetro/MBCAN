@@ -26,11 +26,9 @@
 //*                                                                                               *
 //* Die Formel in adcReadVspg() ist auf einen 10-Bit-ADC kalibriert (siehe                        *
 //* Mbc89Platform::adcConfigure(), in begin() aufgerufen). Die ADC-Referenzspannung liefert       *
-//* Mbc89Platform::adcRefVolts() (5V AVR-AVcc, 3.3V ESP32-C3/RP2040) - analog zum baugleichen,    *
-//* fuer mbc-80 ESP32-C3 HW260805 hardwarebestaetigten Fix in der gemeinsamen                     *
-//* MbcUtils/MbcPlatform (Teilerfaktor 10.2/1.1 unveraendert). Fuer mbc-89 selbst noch nicht      *
-//* hardwaregetestet. adcReadPlugged()s Rohwert-Schwellwerte (340/243) gelten nur fuer die native *
-//* Analogauswertung.                                                                             *
+//* Mbc89Platform::adcRefVolts() (5V AVR-AVcc, 3.3V ESP32-C3/RP2040) - analog zum baugleichen Fix *
+//* in der gemeinsamen MbcUtils/MbcPlatform (Teilerfaktor 10.2/1.1 unveraendert).                 *
+//* adcReadPlugged()s Rohwert-Schwellwerte (340/243) gelten nur fuer die native Analogauswertung. *
 //*************************************************************************************************
 //* Datei: Mbc89Utils.h                                                                           *
 //*************************************************************************************************

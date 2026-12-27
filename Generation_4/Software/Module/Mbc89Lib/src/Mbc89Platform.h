@@ -82,8 +82,7 @@
             //* 10.2/1.1, unveraendert auf allen drei Zielen) korrekt, unabhaengig von der        *
             //* tatsaechlichen ADC-Bezugsspannung: ATmega644P wandelt gegen die 5V-AVcc-Referenz  *
             //* (kein analogReference()-Aufruf im Projekt), ESP32-C3/RP2040 wandeln gegen ihre    *
-            //* 3.3V-Versorgung. Fuer mbc-80 ESP32-C3 HW260805 hardwarebestaetigt (baugleicher    *
-            //* Fix in der gemeinsamen MbcPlatform, siehe dort) - fuer mbc-89 noch nicht.         *
+            //* 3.3V-Versorgung. Baugleich mit der gemeinsamen MbcPlatform, siehe dort.           *
             //*************************************************************************************
             //* Return: ADC-Vollausschlagsspannung in Volt                                        *
             //*************************************************************************************

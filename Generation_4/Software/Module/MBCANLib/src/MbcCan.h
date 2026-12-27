@@ -27,6 +27,8 @@
 //*                       setRxRollover() (Default aus); rxOverflow()                             *
 //* V1.2.2 - 23.12.2026 - MCP2515: CLKOUT-Pin zuschaltbar mit setClkOut() (Default aus),          *
 //*                       Takt 1:1 fuer einen zweiten MCP2515 ohne Quarz                          *
+//* V1.2.3 - 27.12.2026 - MCP2515: setTxFastFail() (Default aus), kurzes Warten beim Senden ohne  *
+//*                       Gegenstelle                                                             *
 //*************************************************************************************************
 
 #pragma once
@@ -34,7 +36,7 @@
 //###### Start Quellcode MbcCan.h #################################################################
 
 #ifndef _MBCCAN_H_
-#define _MBCCAN_H_     "V1.2.2 - 23.12.2026"
+#define _MBCCAN_H_     "V1.2.3 - 27.12.2026"
 
 //------ Einbindung Bibliotheken ------------------------------------------------------------------
 
@@ -183,6 +185,18 @@
 
             void setClkOut(bool on);
 
+            //*************************************************************************************
+            //* Kurzes Warten beim Senden ohne Gegenstelle einschalten (nur MCP2515-Backend).     *
+            //* Laeuft send() in den Timeout und ist der MCP2515 dabei fehlerpassiv oder Bus-Off  *
+            //* (niemand quittiert), fragen weitere Aufrufe den TX-Puffer nur noch einmal ab, bis *
+            //* er wieder frei ist. Bei einem nur ausgelasteten Bus bleibt es beim normalen       *
+            //* Warten. Default aus: jeder Aufruf wartet bis zum Timeout.                         *
+            //*************************************************************************************
+            //* on: true -> kurzes Warten ein                                                     *
+            //*************************************************************************************
+
+            void setTxFastFail(bool on);
+
             #if defined(ARDUINO_ARCH_RP2040)
 
                 //*********************************************************************************
@@ -224,6 +238,8 @@
                 bool         _bothRx;    // Quasi-FIFO-Umschaltung zwischen RX-Puffer 0 und 1
                 bool         _rxRollover;
                 bool         _clkOut;
+                bool         _txFastFail;
+                bool         _txBlocked;    // letzter Sendeversuch: Timeout ohne Gegenstelle
 
                 bool    beginMcp2515();
                 bool    sendMcp2515(const uint8_t msg[MBC_CAN_MSG_LEN]);

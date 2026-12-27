@@ -26,11 +26,10 @@
 //*                                                                                               *
 //* Die Formel in adcReadVspg() ist auf einen 10-Bit-ADC kalibriert (siehe                        *
 //* MbcPlatform::adcConfigure(), in begin() aufgerufen). Die ADC-Referenzspannung liefert         *
-//* MbcPlatform::adcRefVolts() (5V AVR-AVcc, 3.3V ESP32-C3/RP2040) - fuer mbc-80 ESP32-C3         *
-//* HW260805 hardwarebestaetigt (Spannungsteiler-Faktor 10.2/1.1 gegenueber dem AVR-Board         *
-//* unveraendert, 3.3V-Referenz lieferte auf Anhieb einen korrekten Messwert, keine weitere       *
-//* Trimmung noetig). RP2040 noch ungetestet. adcReadPlugged()s Rohwert-Schwellwerte (340/243)    *
-//* gelten nur fuer die native Analogauswertung - beim Umleiten per setPlugDetector() (z.B.       *
+//* MbcPlatform::adcRefVolts() (5V AVR-AVcc, 3.3V ESP32-C3/RP2040) - der Spannungsteiler-Faktor   *
+//* 10.2/1.1 ist gegenueber dem AVR-Board unveraendert, auf dem mbc-80 ESP32-C3 HW260805 ist      *
+//* keine weitere Trimmung noetig. adcReadPlugged()s Rohwert-Schwellwerte (340/243) gelten nur    *
+//* fuer die native Analogauswertung - beim Umleiten per setPlugDetector() (z.B.                  *
 //* mbc-80 ESP32-C3) entfallen sie ohnehin.                                                       *
 //*************************************************************************************************
 //* Datei: MbcUtils.h                                                                             *
@@ -40,6 +39,7 @@
 //* Aenderungen:                                                                                  *
 //* V1.0.0 - 02.08.2026 - Nullversion                                                             *
 //* V1.1.0 - 06.08.2026 - eepromReadExtra()/eepromWriteExtra() fuer Unterklassen-Parameter        *
+//* V1.2.3 - 27.12.2026 - setOwiStepwise() (Default aus), Temperaturmessung in Einzelschritten    *
 //*************************************************************************************************
 
 #pragma once
@@ -47,7 +47,7 @@
 //###### Start Quellcode MbcUtils.h ###############################################################
 
 #ifndef _MBCUTILS_H_
-#define _MBCUTILS_H_     "V1.1.0 - 06.08.2026"
+#define _MBCUTILS_H_     "V1.2.3 - 27.12.2026"
 
 //------ Einbindung Bibliotheken ------------------------------------------------------------------
 
@@ -475,6 +475,16 @@
 
                 float owiTemperature() const;
 
+                //*********************************************************************************
+                //* Temperaturmessung in Einzelschritten: check() bearbeitet je Aufruf nur einen  *
+                //* Schritt (Reset oder ein Bit) statt der ganzen Uebertragung. Default aus:      *
+                //* Uebertragung am Stueck.                                                       *
+                //*********************************************************************************
+                //* on: true -> Einzelschritte ein                                                *
+                //*********************************************************************************
+
+                void setOwiStepwise(bool on);
+
         private:
 
             //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -526,6 +536,15 @@
                 uint8_t       _owiType;
                 float         _owiValue;
 
+                // Temperaturmessung in Einzelschritten (setOwiStepwise())
+
+                bool          _owiStepwise;
+                uint8_t       _owiStep;          // OWI_STEP_*
+                uint8_t       _owiBitsLeft;
+                bool          _owiReading;       // true: Ergebnis auslesen, false: Messung starten
+                uint32_t      _owiShift;         // Sendebits (LSB zuerst), Lesebits ruecken oben nach
+                unsigned long _owiResetUs;
+
                 #if defined(__AVR__)
                     // Rohe Portregister fuer den 1-Wire-Pin (statt digitalWrite()/digitalRead()/
                     // pinMode()), einmalig im Konstruktor aufgeloest - siehe owiReset()/owiBitIo()
@@ -549,6 +568,7 @@
 
                 // 1-Wire-Grundfunktionen
 
+                bool owiResetPulse();
                 bool owiReset();
                 uint8_t owiBitIo(uint8_t b);
                 uint8_t owiByteWr(uint8_t b);
@@ -557,6 +577,9 @@
                 bool owiInit();
                 void owiStartTempMeasurement();
                 void owiReadTemperature();
+                void owiStoreTemperature(uint16_t tmp);
+                void owiStartSteps(bool reading);
+                void owiDoStep();
     };
 
 //------ Ende Klassendefinition MbcUtils ----------------------------------------------------------

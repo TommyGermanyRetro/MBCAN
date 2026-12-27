@@ -62,6 +62,9 @@
 //* Aenderungen:                                                                                  *
 //* V2.0.0 - 05.08.2026 - Nullversion                                                             *
 //* V2.0.1 - 13.11.2026 - Messungen ruhen im Datenstrom, Stopp/Go/Halt im Strom (Mbc80Lib 1.2.0)  *
+//* V2.0.2 - 27.12.2026 - WLAN-Sendewarteschlange fuer 96 Nachrichten, MCP2515 mit Rollover,      *
+//*                       Temperaturmessung in Einzelschritten, kurzes Warten beim Senden ohne    *
+//*                       Gegenstelle                                                             *
 //*************************************************************************************************
 
 #include <SPI.h>
@@ -83,7 +86,7 @@
 //------ Modulidentitaet (ASCII-Ziffern) ----------------------------------------------------------
 
     const uint8_t ART_NR[4] = { '8', '0', '0', '2' };   // [2]=Prozessor: 0=ATmega644P/1=ESP32-C3/2=RP2040-Pico/3=RP2040-Zero
-    const uint8_t SW_VER[3] = { '2', '0', '1' };
+    const uint8_t SW_VER[3] = { '2', '0', '2' };
     const uint8_t HW_VER[6] = { '2', '1', '1', '0', '0', '1' };   // Hardware 21.10.01
 
 //------ Objekte ----------------------------------------------------------------------------------
@@ -93,25 +96,40 @@
 
     static uint8_t sysArray[MBC_SYSARRAY_SIZE(11)];
 
+    // Sendewarteschlange zum WLAN-Modul: 96 Nachrichten zu 13 Byte = 1248 Byte RAM
+
+    const uint8_t  WLAN_QUEUE_DEPTH = 96;
+    static uint8_t wlanQueue[WLAN_QUEUE_DEPTH * MBC_CAN_MSG_LEN];
+
     MbcUtils       utils(sysArray, 11, PIN_ADC_VSPG, PIN_ADC_PLUG, PIN_LED_GRUEN, PIN_LED_ROT,
                           PIN_ONEWIRE, 2);
     MbcCan         canCs2(PIN_CS_CAN_CS2, utils);
     MbcCan         canMbcan(PIN_CS_CAN_MBCAN, utils);
     MbcBootStorage bootStorage(PIN_CS_BOOT_EEPROM);
-    MbcWlanBridge  wlan(Serial);
+    MbcWlanBridge  wlan(Serial, wlanQueue, WLAN_QUEUE_DEPTH);
     Mbc80Com       com(utils, canCs2, canMbcan, bootStorage, wlan, PIN_RESET);
 
 //------ setup()/loop() ---------------------------------------------------------------------------
 
 void setup()
 {
-    Serial.begin(125000);   // 8N1 - Gegenstelle: externes WLAN-Modul mit mbc_80_esp8266_1_05
+    Serial.begin(125000);   // 8N1 - Gegenstelle: externes WLAN-Modul mit mbc_80_esp8266_1_06
     SPI.begin();
 
     utils.begin(ART_NR, SW_VER, HW_VER);
+    utils.setOwiStepwise(true);
 
+    // Beide Empfangspuffer der MCP2515 nutzen; ohne Gegenstelle am Bus nicht bei jeder Nachricht
+    // bis zum Timeout warten
+
+    canCs2.setRxRollover(true);
+    canCs2.setTxFastFail(true);
     canCs2.begin();
+
+    canMbcan.setRxRollover(true);
+    canMbcan.setTxFastFail(true);
     canMbcan.begin();
+
     bootStorage.begin();
 
     com.begin();

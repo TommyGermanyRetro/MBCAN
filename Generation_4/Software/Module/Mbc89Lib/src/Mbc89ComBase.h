@@ -239,7 +239,7 @@
                 //* Mbc89Com::cs2IndexParameterExtern()). NUR bei einer tatsaechlichen Aenderung
                 //* aufrufen, NIE ungefragt bei jedem erfolgreichen Schreibzugriff - die CSx sendet
                 //* Konfigwerte auch als Echo/Polling erneut, nicht nur bei einer echten Aenderung
-                //* durch den Nutzer (hardwarebestaetigter Dauerreset-Bug bei der ersten,
+                //* durch den Nutzer (Dauerreset-Bug bei der ersten,
                 //* ungefilterten Version dieses Feature).
 
                 void triggerReset();

@@ -24,7 +24,7 @@ Im folgenden Bild ist die Systemarchitektur von MBCAN abgebildet. Der CAN-Bus er
 
 ## 2.  Portierungshistorie
 
-In der nachfolgenden Tabelle sind die bereits portierten (Generation_4/Module) UND getesteten Hardwareversionen und Sketches gelistet. D.h. die für die anderen Prozessoren erstellten Sketches sind Vorschläge ohne echte Überprüfung an einer Hardware. Die verlinkten Hardwareversionen führen zu Schaltplan, Platinenlayout (Eagle) und Bildern des Moduls. Bei mbc-88 und mbc-90 steht ac für Wechselstrom und dc für Gleichstrom. Die Spalte Android nennt Module, die als App auf einem Android-Tablet oder -Smartphone nachgebildet sind (Generation_4/Software/Android).
+In der nachfolgenden Tabelle sind die bereits portierten (Generation_4/Module) Hardwareversionen und Sketches gelistet. Die für die anderen Prozessoren erstellten Sketches sind Vorschläge. Die verlinkten Hardwareversionen führen zu Schaltplan, Platinenlayout (Eagle) und Bildern des Moduls. Bei mbc-88 und mbc-90 steht ac für Wechselstrom und dc für Gleichstrom. Die Spalte Android nennt Module, die als App auf einem Android-Tablet oder -Smartphone nachgebildet sind (Generation_4/Software/Android).
 
 | Modultyp            | ATMEGA644P          | ESP32C3             | RP2040 Zero         | Android             |
 | :-----------------: | :-----------------: | :-----------------: | :-----------------: | :-----------------: |
@@ -66,63 +66,55 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 
 # Tagebuch
 
+## 27.12.2026
+
+- mbc-80 mit ATmega644P: Firmware V2.0.2, zusammen mit der ESP8266-Firmware 1.06 für Apps und PC-Programme über WLAN geeignet
+- MBCANLib 1.2.3
+- mbcNEO-APP: Beschreibung um den Import von Rocrail-Gleisplänen ergänzt
+
 ## 23.12.2026
 
-Neu: **Hardware des mbc-80 RP2040 Zero** (Eagle-Schaltplan, Platinenlayout und Bilder) unter [Generation_4/Hardware/mbc_80_RP2040ZERO_26_08_05](Generation_4/Hardware/mbc_80_RP2040ZERO_26_08_05). Jeder Hardwareordner unter Generation_4/Hardware hat jetzt ein README mit den Bildern von Modul und Platine; die Hardwareversionen in der Tabelle verlinken dorthin.
-
-**mbc-80 RP2040 Zero (HW:26-08-05)** hardwaregetestet und in der Tabelle ergänzt: Anmeldung an der CSx, MBCAN-Bus mit einem mbc-92 und Parametriercenter über das ESP8266-WLAN-Modul. Auf dieser Platine hat nur der MCP2515 des MBCAN-Busses einen Quarz; sein CLKOUT-Pin taktet den MCP2515 des CS2-Busses. Der Sketch heißt jetzt Mbc80_RP2040_Zero_HW260805 (Firmware V1.0.3).
-
-**MBCANLib 1.2.2:** Neu `MbcCan::setClkOut()` schaltet den CLKOUT-Pin des MCP2515 ein (Takt 1:1), damit ein zweiter MCP2515 ohne eigenen Quarz getaktet werden kann. Standard ist aus; eingeschaltet ist CLKOUT nur im mbc-80-Sketch RP2040 Zero, alle anderen Module arbeiten unverändert wie mit 1.2.1.
-
-Neu: **ESP8266-Firmware 1.06** für das WLAN-Modul des mbc-80 (ATmega644P, RP2040 Pico/Zero) unter [Generation_4/Software/Module/Mbc80ESP8266](Generation_4/Software/Module/Mbc80ESP8266/mbc_80_esp8266_1_06). Sie hat jetzt den Funktionsumfang des mbc-80 ESP32-C3: bis zu 3 TCP-Clients gleichzeitig, nicht blockierendes Senden mit Sendepuffer je Client, Webportal auch bei bestehender Verbindung. Behoben ist ein Absturz im Webportal, wenn im EEPROM keine gültigen Zugangsdaten standen; mit 1.05 gespeicherte Zugangsdaten bleiben erhalten. Hardwaregetestet mit dem mbc-80 RP2040 Zero.
-
-Die **mbcNEO-APP** arbeitet auch mit dem mbc-80 RP2040 Zero und dem ESP8266-WLAN-Modul, hardwaregetestet an einer CS3 plus und an einer MS2 mit Gleisbox.
-
-**3. Generation neu übersetzt:** Alle HEX-Dateien unter Generation_3/Software sind aus den Quellen unter Generation_3/Software/Quellcode neu übersetzt (Atmel-Toolchain 3.6.2, Konfiguration Debug). Ein Build der Projekte ergibt sie jetzt Byte für Byte; bisher stammten einige HEX-Dateien aus älteren Ständen der mbc_lib. Alle ISP-Dateien enthalten denselben MBCAN-Bootloader aus mbc_bootloader, auch beim mbc-91; der eigene Bootloader des mbc-91 ist entfallen. Der Bootloader wird mit avr-gcc 4.9.2 übersetzt, Hinweise im README des Quellcode-Ordners. Nur kompiliert, nicht hardwaregetestet.
+- Neu: [Hardware des mbc-80 RP2040 Zero](Generation_4/Hardware/mbc_80_RP2040ZERO_26_08_05) (Schaltplan, Platinenlayout, Bilder) mit Firmware V1.0.3
+- Neu: [ESP8266-Firmware 1.06](Generation_4/Software/Module/Mbc80ESP8266/mbc_80_esp8266_1_06) für das WLAN-Modul des mbc-80 mit bis zu 3 gleichzeitigen Verbindungen
+- MBCANLib 1.2.2
+- Bilder zu allen Hardwareversionen der 4. Generation ergänzt
+- 3. Generation: alle HEX-Dateien neu übersetzt
 
 ## 20.12.2026
 
-Neu: **Quellcodes der 3. Generation** unter Generation_3/Software/Quellcode. Zu jeder HEX-Datei unter Generation_3/Software liegt die Atmel-Studio-Projektmappe des Moduls, dazu die gemeinsame Bibliothek mbc_lib und die beiden CAN-Bootloader. Die Zuordnung der Projekte zu den HEX-Dateien und die Hinweise zum Übersetzen stehen im README des Ordners.
+- Neu: [Quellcodes der 3. Generation](Generation_3/Software/Quellcode)
 
 ## 10.12.2026
 
-Neu: **mbcNEO-APP** für Android (Version 1.0.1) unter Generation_4/Software/Android/mbcNEO_APP mit Quellcode, fertiger APK und Anleitung. Ein Bediengerät für Tablet oder Smartphone mit einer Oberfläche im Stil von CS3 und MS2: zwei Fahrpulte und ein Lokpult, Stellpult (MM und mit CS3 auch DCC), Gleisbild und Gleisraster der CS3 mit allen Bedienfunktionen, Fahrstraßen mit s88-Automatik. Die App verbindet sich per WLAN über einen mbc-80 (ESP32-C3) mit dem CAN-Bus und arbeitet an einer CS3/CS3 plus oder an einer MS2 mit Gleisbox. Symbole für Artikel und Lokfunktionen liest sie von der CS3, ohne CS3 nutzt sie einen eigenen Zeichensatz. Version 1.0.1 lädt beim ersten Verbinden die Daten der Zentrale selbst und zeigt die Dialoge auf dem Smartphone vollständig. Hardwaregetestet an einer CS3 plus mit Tablet und Smartphone.
-
-**Parametriercenter 3.1.0.0:** Unterstützt die mbcNEO-APP (Artikelnummer 897x); dort sind nur die Softwareversion und Mapping / Mapping & Direkt einstellbar, die übrigen Felder sind inaktiv. Die Bedienungsanleitung nennt als Kontakt info@mbcan.net und verweist für den Download auf dieses Repository. Neu als fertiges Installationspaket unter Generation_4/Software/Tools. Hardwaregetestet.
-
-**MBCANLib/Mbc80Lib 1.2.1:** Der MCP2515 kann jetzt beide Empfangspuffer nutzen (Rollover, zuschaltbar mit `MbcCan::setRxRollover()`); ohne Rollover hat er faktisch nur einen Empfangsplatz, und bei dichter Folge gehen Nachrichten verloren. Eingeschaltet ist der Rollover nur in den mbc-80-Sketchen ESP32-C3 und RP2040; alle anderen Module arbeiten unverändert wie mit 1.2.0. Neu `MbcCan::rxOverflow()`, die mbc-80-Sketche ESP32-C3 und RP2040 melden einen Empfangsüberlauf über die serielle Schnittstelle. Folgenachrichten einer Anfrage 0x40 aus dem WLAN (z. B. der Lokname bei `lokinfo` der MS2) gehen sofort auf den CS2-Bus; die MS2-Lokliste kommt damit in rund 7 s statt 55–70 s. Hardwaregetestet mit dem mbc-80 ESP32-C3 an MS2 und CS3 plus.
+- Neu: [mbcNEO-APP 1.0.1](Generation_4/Software/Android/mbcNEO_APP), ein Bediengerät für Android-Tablets und -Smartphones mit Fahrpulten, Stellpult, Gleisbild und Fahrstraßen
+- Parametriercenter 3.1.0.0 mit Unterstützung der mbcNEO-APP
+- MBCANLib und Mbc80Lib 1.2.1: Lokliste der MS2 wird deutlich schneller geladen
 
 ## 13.11.2026
 
-**mbc89-APP 1.0.3** für Android: Wird die App aus der Liste der zuletzt benutzten Apps weggewischt, trennt sie die Verbindung zur mbc-80 und beendet sich; bisher lief die Verbindung im Hintergrund weiter. Hardwaregetestet.
-
-MBCANLib/Mbc80Lib 1.2.0: Der mbc-80 ESP32-C3 liest nach einer Anfrage 0x40 aus dem WLAN die Antwort und den kompletten Datenstrom der CS3/MS2 am Stück und reicht ihn über einen Sendepuffer je WLAN-Client weiter; andere Nachrichten werden solange zurückgestellt und danach in Reihenfolge bearbeitet. Vorher gingen bei großen Datenströmen der CS3 Pakete verloren. Stopp/Go/Halt gehen auch während eines Datenstroms sofort durch. Firmware mbc-80: ESP32-C3 V1.0.3, ATmega644P V2.0.1, RP2040 Pico/Zero V1.0.1. Hardwaregetestet mit dem mbc-80 ESP32-C3 an CS3 plus und MS2. Der RP2040 (Pico/Zero) liest die CAN-Busse jetzt auf seinem zweiten Kern in Warteschlangen, damit der Datenstrom trotz der langsameren UART zum ESP8266 vollständig ankommt (nur kompiliert). **Das mbc-80 mit ATmega644P ist keine Lösung mehr:** Seine UART zum ESP8266 ist langsamer als der Datenstrom der CS3, und mit 4 KB RAM lässt er sich nicht zwischenspeichern. Für Apps und PC-Programme über WLAN ist mindestens das mbc-80 auf ESP32-C3-Basis nötig.
-
-**mbc89-APP 1.0.2** für Android: An einer MS2 mit Gleisbox ohne CS3 folgt die App jetzt auch dem Einschalten der Anlage an der MS2. Die MS2 sendet dabei kein „Go“, das die App erreicht; die App wertet stattdessen die Quittung „Stopp/Go an alle“ der Gleisbox aus. Zusammen mit 1.0.1 sind ohne CS3 Anmeldung, Fahren, Zubehör, Stopp/Go und s88 mit Memory-Automatik hardwaregetestet.
-
-**mbc89-APP 1.0.1** für Android: Fahrbefehle anderer Geräte (CS3, MS2, andere Apps) erscheinen in der Anzeige der App, auch für Loks, die die CS3 der Connect6021 zugeordnet hat. Mit „Mapping & Direkt“ steuert die App MM-Loks direkt über die Adresse, auch an einer MS2 mit Gleisbox ohne CS3. Entfernt oder ändert die CS3 eine Lokzuordnung, gilt der frei gewordene Platz sofort wieder als MM-Adresse, ohne Neustart. Die Anleitung erklärt „Mapping“ und „Mapping & Direkt“ in einer Tabelle. Hardwaregetestet an einer CS3 plus und an einer MS2 mit Gleisbox.
+- mbc89-APP 1.0.3: Betrieb an einer MS2 mit Gleisbox ohne CS3, Anzeige der Fahrbefehle anderer Geräte
+- MBCANLib und Mbc80Lib 1.2.0: vollständige Übertragung großer Datenmengen der CS3 über WLAN
 
 ## 07.11.2026
 
-Neu: **mbc89-APP** für Android (Version 1.0.0) unter Generation_4/Software/Android/mbc89_APP mit Quellcode, fertiger APK und Anleitung. Die App bildet das mbc-89 mit Control Unit 6021, Control 80f, Keyboard 6040 und Memory 6043 auf Tablet oder Smartphone nach und verbindet sich per WLAN über einen mbc-80 (ESP32-C3) mit dem CAN-Bus. Hardwaregetestet an einer CS3, auch mit zwei Geräten gleichzeitig.
-
-MBCANLib 1.1.2 / Mbc89Lib 1.1.1: CAN-Hash nach CS2-Protokoll 2.0 (bisher bekamen Module derselben Art mit Modulnummer #0/#1 denselben Hash). `MbcWifiBridge` sendet nicht mehr blockierend und trennt einen Client, der nichts mehr annimmt, statt durch den Watchdog neu zu starten. Hardwaregetestet mit dem mbc-80 ESP32-C3.
+- Neu: [mbc89-APP 1.0.0](Generation_4/Software/Android/mbc89_APP), das mbc-89 mit Control Unit 6021, Control 80f, Keyboard 6040 und Memory 6043 als Android-App
+- MBCANLib 1.1.2 und Mbc89Lib 1.1.1: Fehlerbehebungen
 
 ## 04.11.2026
 
-MBCANLib/Mbc80Lib 1.1.1, mbc-80 ESP32-C3 V1.0.2: Nicht blockierender TWAI-Versand (`MbcCan`-Parameter `nonBlockingTx`, nur beim mbc-80 gesetzt). Damit meldet sich ein Android-Tablet-Modul über die CAN-TCP-Bridge des mbc-80 auch ohne MBCAN-Teilnehmer an der CS3 mit allen 76 Konfigkanälen an; vorher bremste der blockierende Versand die Bridge. Hardwaregetestet.
+- MBCANLib und Mbc80Lib 1.1.1: schnellere Anmeldung an der CS3 über WLAN
 
 ## 03.11.2026
 
-MBCANLib/Mbc80Lib 1.1.0, mbc-80 ESP32-C3 V1.0.1: `MbcWifiBridge` nimmt bis zu 3 TCP-Clients gleichzeitig an, z. B. Parametriercenter und Android-Tablet am selben mbc-80. WLAN-Setup-Webportal zentriert. Hardwaregetestet.
+- MBCANLib und Mbc80Lib 1.1.0: bis zu 3 gleichzeitige WLAN-Verbindungen am mbc-80 mit ESP32-C3
 
 ## 02.11.2026
 
-Haftungsausschluss im Abschnitt Lizenz ergänzt.
+- Haftungsausschluss ergänzt
 
 ## 22.09.2026
 
-mbc-80 ESP32-C3 (HW:26-08-05) hardwaregetestet und in der Tabelle ergänzt. Außerdem funktioniert das Firmwareupdate per OTA für den ESP32-C3 zuverlässig.
+- Neu: mbc-80 mit ESP32-C3 (HW:26-08-05), Firmwareupdate per OTA
 
 ## 31.08.2026
 

@@ -58,7 +58,7 @@ Alle HEX-Dateien unter Generation_3/Software wurden am 23.12.2026 aus den Quelle
 | mbc_92_24_07_20_1_00 | mbc_92_24_07_20_1_00 |
 | mbc_93_24_05_01_1_01 | mbc_93_24_05_01_1_01 |
 
-Alle `*_isp.hex` enthalten denselben MBCAN-Bootloader aus `mbc_bootloader`, auch beim mbc-91.
+Alle `*_isp.hex` enthalten denselben MBCAN-Bootloader aus `mbc_bootloader`.
 
 Der Bootloader wurde mit avr-gcc 4.9.2 (Atmel-Toolchain 3.5.4), Optimierung `-O1` und ATmega_DFP 1.1.130 übersetzt. Mit diesen Werkzeugen ergibt `mbc_bootloader` den Bootloader Byte für Byte, mit dem aktuellen avr-gcc 5.4.0 nicht.
 

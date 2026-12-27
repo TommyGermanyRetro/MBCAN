@@ -33,10 +33,9 @@
 //* OTA-Uebernahme aus dem Boot-Speicher (Mbc89Ota, siehe Mbc89ComBase::triggerReset()).          *
 //* Boot-Speicherchip: W25Q64-SPI-NOR-Flash (8 MByte), siehe Mbc89BootStorage-Kopfkommentar.      *
 //* CU-Bus/Gleisdecoder sind hier ueber eine selbstgeschriebene Software-I2C-Engine               *
-//* (Mbc89I2cSoft) bzw. die RMT-Peripherie umgesetzt (siehe Klassenkommentar in Mbc89Com.h/.cpp) -*
-//* NEUE, in diesem Projekt bisher ungetestete Technik. Vor Dauerbetrieb ausgiebig mit            *
-//* Logic-Analyzer/Oszilloskop verifizieren (siehe README, Abschnitt Verifikation), inkl. Pruefung*
-//* des MCP23S17-Praesenzergebnisses beim Start (siehe Serial-Ausgabe unten).                     *
+//* (Mbc89I2cSoft) bzw. die RMT-Peripherie umgesetzt (siehe Klassenkommentar in Mbc89Com.h/.cpp)  *
+//* - Hinweise dazu im README, Abschnitt Inbetriebnahme. Das MCP23S17-Praesenzergebnis wird beim  *
+//* Start ueber Serial ausgegeben (siehe unten).                                                  *
 //* | Funktion                                | GPIO    | Anmerkung                               *
 //* |------------------------------------------|---------|----------------------------------------*
 //* | SPI SCK / MISO / MOSI                   | 4/5/6   | fest, wie in allen ESP32-C3-Sketches    *

@@ -15,8 +15,7 @@
 //* mbc-92 hat KEIN I2C und KEINE Positionsanzeige-Hardware - stattdessen 4                       *
 //* direkte Stellungsanzeige-LEDs (eine je Doppelspulenantrieb, PORTA Bit 4-7) und ein EEPROM-    *
 //* persistiertes "Art der Aktoren"-Flag statt einer per Hardware ausgelesenen Bestueckung        *
-//* (siehe Mbc92Com-Klassenkommentar). LED-Polaritaet dieser neuen Hardware ist noch nicht        *
-//* verifiziert.                                                                                  *
+//* (siehe Mbc92Com-Klassenkommentar). Zur LED-Polaritaet siehe README.md.                        *
 //*                                                                                               *
 //* | Funktion                           | Port,Pin | Arduino-Pin |                               *
 //* |-------------------------------------|----------|-------------|                              *

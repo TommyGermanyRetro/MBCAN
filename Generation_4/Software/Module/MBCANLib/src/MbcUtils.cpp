@@ -8,6 +8,7 @@
 //* Aenderungen:                                                                                  *
 //* V1.0.0 - 02.08.2026 - Nullversion                                                             *
 //* V1.1.0 - 06.08.2026 - eepromReadExtra()/eepromWriteExtra() fuer Unterklassen-Parameter        *
+//* V1.2.3 - 27.12.2026 - setOwiStepwise() (Default aus), Temperaturmessung in Einzelschritten    *
 //*************************************************************************************************
 
 //###### Start Quellcode MbcUtils.cpp #############################################################
@@ -41,6 +42,17 @@
     static const uint8_t OWI_PRESENCE_ERR  = 0xFF;
     static const uint8_t OWI_DATA_ERR      = 0xFE;
     static const uint8_t OWI_LAST_DEVICE   = 0x00;
+
+    // Temperaturmessung in Einzelschritten: Zustaende, Bitfolgen (LSB zuerst), Busruhe nach dem
+    // Praesenzpuls
+
+    static const uint8_t  OWI_STEP_IDLE     = 0;
+    static const uint8_t  OWI_STEP_RESET    = 1;
+    static const uint8_t  OWI_STEP_RECOVERY = 2;
+    static const uint8_t  OWI_STEP_BITS     = 3;
+    static const uint32_t OWI_BITS_CONVERT  = 0x000044CCUL;   // SKIP_ROM, CONVERT_T
+    static const uint32_t OWI_BITS_READ     = 0xFFFFBECCUL;   // SKIP_ROM, READ, 2 Lesebytes
+    static const uint16_t OWI_RECOVERY_US   = 480 - 66;
 
     // Internes EEPROM: Byteadressen der vier Bloecke
 
@@ -107,7 +119,9 @@
               _ledTraffic(false), _ledBlinken(false), _ledBlinkenContinuous(false),
               _ledBlinkenNeustart(false), _ledBlinkenMuster(0),
               _spgHurdle(false),
-              _owiPresent(false), _owiType(MBC_OWI_DS18S20), _owiValue(0.0f)
+              _owiPresent(false), _owiType(MBC_OWI_DS18S20), _owiValue(0.0f),
+              _owiStepwise(false), _owiStep(OWI_STEP_IDLE), _owiBitsLeft(0), _owiReading(false),
+              _owiShift(0), _owiResetUs(0)
         {
             _array    = systemArray;
             _arrayMax = MBC_S_GENPURP + genPurpSize;
@@ -242,6 +256,8 @@
 
         void MbcUtils::check()
         {
+            if (_owiStep != OWI_STEP_IDLE) owiDoStep();
+
             if (!_fReady) return;
 
             // Start Vspg-Wandlung/Lese Vspg und Starte Plug-Wandlung/Lese Plug lassen sich
@@ -252,7 +268,9 @@
             {
                 case 1:
 
-                    owiStartTempMeasurement();
+                    if (_owiStepwise) owiStartSteps(false);
+                    else              owiStartTempMeasurement();
+
                     adcReadVspg();
 
                     _fReady = false;
@@ -269,7 +287,8 @@
 
                 case 9:
 
-                    owiReadTemperature();
+                    if (_owiStepwise) owiStartSteps(true);
+                    else              owiReadTemperature();
 
                     _fReady = false;
 
@@ -967,15 +986,14 @@
         //* _owiPinReg in MbcUtils.h), auf ESP32 ueber ein permanent OUTPUT_OPEN_DRAIN|PULLUP     *
         //* gesetztes Pin (siehe owiInit()) ohne pinMode() im Ablauf - in beiden Faellen, weil    *
         //* deren Aufrufoverhead die engen 1-Wire-Zeitfenster (wenige Mikrosekunden) sprengen und *
-        //* den Sensor desynchronisieren wuerde. Beide Varianten hardwarebestaetigt (ATmega644P   *
-        //* bzw. mbc-80 ESP32-C3 HW260805).                                                       *
+        //* den Sensor desynchronisieren wuerde.                                                  *
         //*****************************************************************************************
         //* Return: true, wenn ein Praesenzpuls erkannt wurde (kein Fehler)                       *
         //*****************************************************************************************
 
         #if defined(__AVR__)
 
-            bool MbcUtils::owiReset()
+            bool MbcUtils::owiResetPulse()
             {
                 *_owiPort &= (uint8_t) ~_owiMask;
                 *_owiDdr  |= _owiMask;
@@ -989,10 +1007,6 @@
 
                 bool present = ((*_owiPinReg & _owiMask) == 0);
 
-                delayMicroseconds(480 - 66);
-
-                if ((*_owiPinReg & _owiMask) == 0) present = false;   // Kurzschluss
-
                 return present;
             }
 
@@ -1001,11 +1015,11 @@
             // Pin steht permanent auf OUTPUT_OPEN_DRAIN|PULLUP (siehe owiInit()) - im
             // zeitkritischen Pfad NIE pinMode() aufrufen (GPIO-Matrix-Rekonfiguration kostet auf
             // ESP32-C3 mehrere Mikrosekunden und sprengt die 1-Wire-Zeitfenster, exakt wie beim
-            // urspruenglich AVR-seitig hardwarebestaetigten Bug oben, siehe Klassenkommentar).
+            // urspruenglich AVR-seitigen Bug oben, siehe Klassenkommentar).
             // digitalWrite(HIGH) gibt im Open-Drain-Modus lediglich den Bus frei (Transistor aus,
             // PULLUP zieht hoch) - entspricht dem AVR-INPUT_PULLUP-Aequivalent.
 
-            bool MbcUtils::owiReset()
+            bool MbcUtils::owiResetPulse()
             {
                 digitalWrite(_pinOneWire, LOW);
 
@@ -1017,16 +1031,12 @@
 
                 bool present = (digitalRead(_pinOneWire) == 0);
 
-                delayMicroseconds(480 - 66);
-
-                if (digitalRead(_pinOneWire) == 0) present = false;   // Kurzschluss
-
                 return present;
             }
 
         #else
 
-            bool MbcUtils::owiReset()
+            bool MbcUtils::owiResetPulse()
             {
                 pinMode(_pinOneWire, OUTPUT);
                 digitalWrite(_pinOneWire, LOW);
@@ -1040,14 +1050,32 @@
 
                 bool present = (digitalRead(_pinOneWire) == 0);
 
-                delayMicroseconds(480 - 66);
-
-                if (digitalRead(_pinOneWire) == 0) present = false;   // Kurzschluss
-
                 return present;
             }
 
         #endif
+
+        //*****************************************************************************************
+        //* Vollstaendiger 1-Wire-Reset: Impuls und Praesenzpuls, danach Busruhe mit Pruefung auf *
+        //* Kurzschluss                                                                           *
+        //*****************************************************************************************
+        //* Return: true, wenn ein Praesenzpuls erkannt wurde (kein Fehler)                       *
+        //*****************************************************************************************
+
+        bool MbcUtils::owiReset()
+        {
+            bool present = owiResetPulse();
+
+            delayMicroseconds(OWI_RECOVERY_US);
+
+            #if defined(__AVR__)
+                if ((*_owiPinReg & _owiMask) == 0) present = false;   // Kurzschluss
+            #else
+                if (digitalRead(_pinOneWire) == 0) present = false;   // Kurzschluss
+            #endif
+
+            return present;
+        }
 
         //*****************************************************************************************
         //* Kommunikationsschicht BIT auf dem 1-Wire-Bus (siehe owiReset() zum Hintergrund der    *
@@ -1262,6 +1290,17 @@
             uint16_t tmp = (uint16_t) owiByteRd();
             tmp |= ((uint16_t) owiByteRd()) << 8;
 
+            owiStoreTemperature(tmp);
+        }
+
+        //*****************************************************************************************
+        //* Rechnet den Rohwert des Sensors um und traegt ihn formatiert im Systemarray ein       *
+        //*****************************************************************************************
+        //* tmp: Rohwert (Scratchpad Byte 0/1)                                                    *
+        //*****************************************************************************************
+
+        void MbcUtils::owiStoreTemperature(uint16_t tmp)
+        {
             float dtmp = ((float) tmp) * 0.5f;
 
             if (_owiType == MBC_OWI_DS18B20) dtmp /= 8.0f;
@@ -1274,6 +1313,77 @@
             _array[MBC_S_PARA + 4] = stmp[0];
             _array[MBC_S_PARA + 5] = stmp[1];
             _array[MBC_S_PARA + 6] = stmp[3];
+        }
+
+        //*****************************************************************************************
+        //* Temperaturmessung in Einzelschritten ein-/ausschalten                                 *
+        //*****************************************************************************************
+        //* on: true -> Einzelschritte ein                                                        *
+        //*****************************************************************************************
+
+        void MbcUtils::setOwiStepwise(bool on)
+        {
+            _owiStepwise = on;
+        }
+
+        //*****************************************************************************************
+        //* Uebertragung in Einzelschritten beginnen, check() arbeitet sie ab                     *
+        //*****************************************************************************************
+        //* reading: true -> Messergebnis auslesen, false -> Messung starten                      *
+        //*****************************************************************************************
+
+        void MbcUtils::owiStartSteps(bool reading)
+        {
+            _owiReading  = reading;
+            _owiShift    = reading ? OWI_BITS_READ : OWI_BITS_CONVERT;
+            _owiBitsLeft = reading ? 32 : 16;
+            _owiStep     = OWI_STEP_RESET;
+        }
+
+        //*****************************************************************************************
+        //* Einen Schritt der 1-Wire-Uebertragung ausfuehren. Zwischen den Schritten ruht der Bus *
+        //* auf HIGH; die Pause zwischen zwei Bits darf beliebig lang sein. Ohne Praesenzpuls     *
+        //* bricht die Uebertragung ab, der letzte Messwert bleibt stehen.                        *
+        //*****************************************************************************************
+
+        void MbcUtils::owiDoStep()
+        {
+            if (_owiStep == OWI_STEP_RESET)
+            {
+                if (!owiResetPulse())
+                {
+                    _owiStep = OWI_STEP_IDLE;
+                    return;
+                }
+
+                _owiResetUs = micros();
+                _owiStep    = OWI_STEP_RECOVERY;
+            }
+            else if (_owiStep == OWI_STEP_RECOVERY)
+            {
+                if ((unsigned long) (micros() - _owiResetUs) >= OWI_RECOVERY_US) _owiStep = OWI_STEP_BITS;
+            }
+            else
+            {
+                // Bitfenster (rund 60 us) ohne Interrupts, sonst verschiebt die UART den Abtastpunkt
+
+                noInterrupts();
+                uint8_t bit = owiBitIo((uint8_t) (_owiShift & 1));
+                interrupts();
+
+                _owiShift >>= 1;
+
+                if (bit) _owiShift |= 0x80000000UL;
+
+                _owiBitsLeft--;
+
+                if (_owiBitsLeft == 0)
+                {
+                    _owiStep = OWI_STEP_IDLE;
+
+                    if (_owiReading) owiStoreTemperature((uint16_t) (_owiShift >> 16));
+                }
+            }
         }
 
         //*****************************************************************************************

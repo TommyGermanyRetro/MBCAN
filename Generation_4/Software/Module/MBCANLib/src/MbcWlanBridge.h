@@ -16,6 +16,8 @@
 //*************************************************************************************************
 //* Aenderungen:                                                                                  *
 //* V1.0.0 - 05.08.2026 - Nullversion                                                             *
+//* V1.2.3 - 27.12.2026 - Konstruktor mit Sendewarteschlange, send() wartet damit nicht auf die   *
+//*                       UART                                                                    *
 //*************************************************************************************************
 
 #pragma once
@@ -23,7 +25,7 @@
 //###### Start Quellcode MbcWlanBridge.h ##########################################################
 
 #ifndef _MBCWLANBRIDGE_H_
-#define _MBCWLANBRIDGE_H_     "V1.0.0 - 05.08.2026"
+#define _MBCWLANBRIDGE_H_     "V1.2.3 - 27.12.2026"
 
 //------ Einbindung Bibliotheken ------------------------------------------------------------------
 
@@ -48,6 +50,21 @@
             //*************************************************************************************
 
             explicit MbcWlanBridge(Stream &serial);
+
+            //*************************************************************************************
+            //* Konstruktor mit Sendewarteschlange: send() wartet nicht auf die UART.             *
+            //* Nachrichten, fuer die der UART-Sendepuffer gerade keinen Platz hat, kommen als    *
+            //* Rohbytes in die Warteschlange; send() und check() geben sie in                    *
+            //* Eingangsreihenfolge weiter. Ist sie voll, wird die neue Nachricht verworfen. Der  *
+            //* UART-Sendepuffer muss mindestens einen Rahmen (28 Byte) fassen und                *
+            //* availableForWrite() unterstuetzen.                                                *
+            //*************************************************************************************
+            //* serial:   bereits initialisierte Stream-Schnittstelle                             *
+            //* txQueue:  Puffer mit txDepth * MBC_CAN_MSG_LEN Byte, gehoert dem Sketch           *
+            //* txDepth:  Anzahl Nachrichten (1...255)                                            *
+            //*************************************************************************************
+
+            MbcWlanBridge(Stream &serial, uint8_t *txQueue, uint8_t txDepth);
 
             //*************************************************************************************
             //* Nachricht als ASCII-Hex-Rahmen kodieren und senden                                *
@@ -76,6 +93,14 @@
 
             uint8_t _rxFrame[FRAME_LEN];
             uint8_t _rxIndex;
+
+            uint8_t *_txQueue;    // nullptr: ohne Warteschlange, send() schreibt direkt
+            uint8_t  _txDepth;
+            uint8_t  _txHead;
+            uint8_t  _txCount;
+
+            void writeFrame(const uint8_t msg[MBC_CAN_MSG_LEN]);
+            void pumpTxQueue();
     };
 
 //------ Ende Klassendefinition MbcWlanBridge -----------------------------------------------------

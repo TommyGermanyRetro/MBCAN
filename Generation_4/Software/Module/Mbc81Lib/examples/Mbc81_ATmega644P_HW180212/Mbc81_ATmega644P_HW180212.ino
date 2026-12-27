@@ -25,8 +25,8 @@
 //* | L03..L08                                      | PC7...PC2| D23...D18                |       *
 //* | L09..L16                                      | PD0...PD7| D8...D15                 |       *
 //*                                                                                               *
-//* Spare/unbenutzt: D2, D28, D29 - beim Testen zu verifizieren, ob diese Pins tatsaechlich frei  *
-//* liegen (Board moeglicherweise dicht geroutet, nicht zwingend 100% belegt).                    *
+//* Spare/unbenutzt: D2, D28, D29 - bei der Inbetriebnahme pruefen, ob diese Pins tatsaechlich    *
+//* frei liegen (Board moeglicherweise dicht geroutet, nicht zwingend 100% belegt).               *
 //*************************************************************************************************
 //* Bootloader-Vorbereitung (MightyCore, ATmega644P via ISP) - Dateien/Volltext siehe Ordner      *
 //* Bootloaderinfos_MightyCore/ (README.txt, boards.txt, bootloaders/mbcan/mbcanboot.hex),        *

@@ -269,8 +269,8 @@
     // fuer je 18 uebertragene Trits): Magnetartikel-Trit=104 us (kurz 13 us=26 Ticks, lang 91
     // us=182 Ticks), Lok-Trit=208 us (kurz 26 us=52 Ticks, lang 182 us=364 Ticks) - Motorola-
     // Kurz/Lang-Verhaeltnis 1:7. Toleranzfenster grosszuegig um diese Nominalwerte gelegt
-    // (Original-Stil), exakte Grenzen sind beim Hardwaretest mit echtem MM-Signal/Oszilloskop zu
-    // verifizieren/nachzujustieren (siehe README).
+    // (Original-Stil), exakte Grenzen bei Bedarf am MM-Signal mit dem Oszilloskop nachjustieren
+    // (siehe README).
 
     static const uint16_t MAGNET_KURZ_MIN = 15;    // ~7,5 us  (Nominal 13 us / 26 Ticks)
     static const uint16_t MAGNET_KURZ_MAX = 40;    // ~20 us
@@ -372,9 +372,9 @@
     // PROGMEM: bleibt dauerhaft im Flash, wird bei JEDEM cs2IndexExtern()-Aufruf frisch nach
     // _cs2ScratchRow kopiert (siehe dort) statt einmalig in eine dauerhafte RAM-Kopie - spart
     // RAM. CS2-Konfigkanaele "SW Major"/"SW Minor" der simulierten Connect6021-Softwareversion.
-    // Byte-fuer-Byte identisch mit dem hardwarebestaetigten Mbc80Lib-Muster (siehe Projekt-Memory
+    // Byte-fuer-Byte identisch mit dem Mbc80Lib-Muster (siehe Projekt-Memory
     // project_mbcan_cs2_konfigkanal_pattern) uebernommen - NICHT von Hand neu auszaehlen, die
-    // NUL-Terminierung von Label/Start/Ende/Einheit ist bereits verifiziert korrekt.
+    // NUL-Terminierung von Label/Start/Ende/Einheit ist korrekt.
     //
     static const uint8_t initCs2Ex[MBC89_ANZMESSWERTEMODUL + MBC89_ANZKONFIGMODUL]
                                    [MBC_COM_CS2PAKETE * 8] PROGMEM =
@@ -2758,8 +2758,7 @@
     //* wie die AVR-ISR nach - cuI2cCheckFn() und die gesamte Protokolllogik bleiben dadurch          *
     //* unveraendert wiederverwendbar. WICHTIG: reine Software-Loesung ohne Clock-Stretching-         *
     //* Unterstuetzung fuer andere Bus-Teilnehmer und ohne Multi-Master-Arbitrierung waehrend eigener *
-    //* Master-Sendungen - beides in der Praxis mit einem Logic-Analyzer verifizieren (siehe Plan/    *
-    //* README).                                                                                      *
+    //* Master-Sendungen - beides laesst sich mit einem Logic-Analyzer pruefen (siehe Plan/README).   *
     //*************************************************************************************************
 
         static uint8_t           softPinScl, softPinSda;

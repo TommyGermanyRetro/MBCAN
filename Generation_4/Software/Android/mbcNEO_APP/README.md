@@ -3,7 +3,8 @@
 Android-App zum Fahren und Stellen an Märklin-Anlagen am CAN-Bus, mit einer Touch-Oberfläche im
 Stil von CS3 und MS2. Sie läuft auf Tablet oder Smartphone: Loks fahren, Magnetartikel schalten,
 Gleisbild und Gleisraster der CS3 bedienen und Fahrstraßen mit s88-Automatik speichern. Die App
-verbindet sich per WLAN mit einer **mbc-80** (ESP32-C3, oder RP2040 Zero mit ESP8266-WLAN-Modul).
+verbindet sich per WLAN mit einer **mbc-80** (ESP32-C3, oder RP2040 Zero bzw. ATmega644P mit
+ESP8266-WLAN-Modul).
 Gegenüber der Zentrale tritt sie als Connect6021 auf, gegenüber dem Parametriercenter als
 MBCAN-Modul mit der Artikelnummer 8970.
 
@@ -18,6 +19,12 @@ MBCAN-Modul mit der Artikelnummer 8970.
 - Gleisbild und Gleisraster der CS3 mit allen Bedienfunktionen: schalten, mehrbegriffige Artikel,
   Verweise auf andere Seiten, s88-Belegtmelder. Ohne CS3 aus einem Gleisplan-Ordner (gespeicherte
   CS3-Stände oder Rocrail-Pläne).
+- **Import von Rocrail-Gleisplänen:** Die Plandatei von Rocrail (`plan.xml`, der Name ist beliebig,
+  die Endung muss `.xml` sein) in den Gleisplan-Ordner kopieren und im Gleisbild über **Stand: … ▾**
+  auswählen. Jede Ebene des Plans wird eine Seite im Gleisraster. Übernommen werden Gleise, Bögen,
+  Prellböcke, Weichen, Kreuzungen und Doppelkreuzungsweichen, Lichtsignale und Bahnübergänge mit
+  Adresse, Protokoll (MM oder DCC) und Rocrail-Kennung; die Artikel lassen sich direkt schalten.
+  Wählbar ist der Plan an einer MS2 oder wenn die CS3 nicht über das Netz erreichbar ist.
 - Fahrstraßen: vier Gruppen mit je 24 Fahrstraßen und bis zu 20 Schritten, Verriegelung kreuzender
   Fahrstraßen und s88-Automatik. Sie liegen in der App, nicht in der Zentrale.
 - Anmeldung an der CS3 (Konfigurationskanäle) und am Parametriercenter (Systemarray). Einstellbar sind
@@ -114,13 +121,11 @@ zugeordnet.
 - mbc-80 mit ESP32-C3 als WLAN-Bridge, Firmware mit **MBCANLib/Mbc80Lib 1.2.1** (siehe
   [MBCANLib](../../Module/MBCANLib) und [Mbc80Lib](../../Module/Mbc80Lib)), oder mbc-80 mit RP2040 Zero
   (HW 26.08.05) und ESP8266-WLAN-Modul, Firmware mit **MBCANLib 1.2.2** und ESP8266-Firmware **1.06**
-  (siehe [Mbc80ESP8266](../../Module/Mbc80ESP8266)).
+  (siehe [Mbc80ESP8266](../../Module/Mbc80ESP8266)), oder mbc-80 mit ATmega644P (HW 21.10.01) ab
+  Firmware **V2.0.2** mit **MBCANLib 1.2.3** und ESP8266-Firmware **1.06**.
 - Zentrale: CS3 oder CS3 plus oder MS2 mit Gleisbox. Eine CS2 wird nicht unterstützt.
 - Android 8.0 oder neuer, Tablet oder Smartphone, Querformat.
 - Für das Parametriercenter: Version 3.1.0.0 oder neuer (siehe [Tools](../../Tools)).
-- Getestet mit Samsung Galaxy Tab S6 Lite (SM-P620) und Galaxy S23 (SM-S911B) an einer CS3 plus. Die
-  MS2-Lokliste ist an einer MS2 mit Gleisbox getestet. Mit der mbc-80 RP2040 Zero getestet an einer
-  CS3 plus und an einer MS2 mit Gleisbox.
 
 ## Fertige App installieren
 
@@ -182,17 +187,11 @@ an CS3 und Parametriercenter als neues Modul.
 
 **1.0.1** (10.12.2026)
 
-- Beim ersten Verbinden ohne gespeicherte Daten lädt die App Artikelliste und Lokliste der Zentrale
-  selbst; bisher blieben Stellpult und Lokliste leer, bis „Daten neu laden“ getippt wurde.
-- Dialoge halten oben und unten denselben Abstand zu den Systemleisten und haben oben rechts ein
-  festes „✕“; auf dem Smartphone im Querformat lag „Schließen“ bisher halb unter dem Bildschirmrand.
-- Die App heißt im Launcher „mbcNEO“.
-- Lokauswahl: Knopf „Bild …“ unter jeder Lok öffnet die Bildauswahl (bisher nur über langen Druck).
-- Hardwaregetestet auf Galaxy Tab S6 Lite (SM-P620) und Galaxy S23 (SM-S911B) an einer CS3 plus.
+- Artikelliste und Lokliste werden beim ersten Verbinden automatisch geladen.
+- Darstellung der Dialoge auf Smartphones verbessert.
+- Lokauswahl: Knopf „Bild …“ zum Zuordnen eines Lokbildes.
 
-**1.0.0** (10.12.2026) – erste veröffentlichte Fassung. Hardwaregetestet an einer CS3 plus: Verbindung,
-Daten laden, Fahren, Stellpult, Gleisbild, Fahrstraßen, Parametriercenter 3.1.0.0 und die
-Geräteseite der CS3.
+**1.0.0** (10.12.2026) – erste veröffentlichte Fassung.
 
 ## Lizenz
 

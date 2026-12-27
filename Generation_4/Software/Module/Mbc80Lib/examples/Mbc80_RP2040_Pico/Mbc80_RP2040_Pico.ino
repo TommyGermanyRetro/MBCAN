@@ -116,7 +116,7 @@ void setup()
     Serial.println("[Mbc80] MbcUtils initialisiert");
 
     Serial1.setFIFOSize(256);   // Empfangspuffer: WLAN-Befehle bleiben erhalten, waehrend Kern 0 sendet
-    Serial1.begin(125000);   // 8N1 - Gegenstelle: externes WLAN-Modul mit mbc_80_esp8266_1_05
+    Serial1.begin(125000);   // 8N1 - Gegenstelle: externes WLAN-Modul mit mbc_80_esp8266_1_06
     Serial.println("[Mbc80] WLAN-UART (Serial1) gestartet");
 
     canCs2.setRxRollover(true);
@@ -173,8 +173,7 @@ void loop()
     // zyklische Rueckmeldeaufforderung auf dem MBCAN-Bus abfragt (1x/s, siehe dortigen
     // Kopfkommentar). Wuerde hier zusaetzlich utils.eventSekunde() abgefragt, wird das Flag
     // vor bridge() verbraucht und die Rueckmeldeaufforderung feuert nie mehr - genau dieser
-    // Bug war hardwarebestaetigt vorhanden (siehe Mbc80_ESP32C3_HW260805.ino), bevor auf
-    // millis() umgestellt wurde.
+    // Bug war vorhanden (siehe Mbc80_ESP32C3_HW260805.ino), bevor auf millis() umgestellt wurde.
 
     static unsigned long lastErrorReminder = 0;
 

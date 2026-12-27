@@ -50,8 +50,7 @@ Reiter Verbindung mit Status und Geräteeinstellungen sowie die eingebaute Anlei
 - mbc-80 mit ESP32-C3 als WLAN-Bridge, Firmware ab **MBCANLib 1.1.2** (siehe
   [MBCANLib](../../Module/MBCANLib) und [Mbc80Lib](../../Module/Mbc80Lib)).
 - Android 8.0 oder neuer, Tablet oder Smartphone, Querformat.
-- Getestet mit Samsung Galaxy Tab S6 Lite (SM-P620) und Galaxy S23 (SM-S911B) an einer CS3 plus
-  sowie an einer MS2 mit Gleisbox.
+- Zentrale: CS3, CS3 plus oder MS2 mit Gleisbox.
 
 ## Fertige App installieren
 
@@ -112,23 +111,17 @@ an CS3 und Parametriercenter als neues Modul.
 
 **1.0.3** (13.11.2026)
 
-- Wird die App aus der Liste der zuletzt benutzten Apps weggewischt, trennt sie die Verbindung zur
-  mbc-80 und beendet sich. Bisher lief die Verbindung im Hintergrund weiter. Hardwaregetestet.
+- Die App trennt beim Schließen die Verbindung zur mbc-80.
 
 **1.0.2** (13.11.2026)
 
-- Stopp und Go an der MS2 mit Gleisbox (ohne CS3) erscheinen in der App: Die MS2 sendet beim
-  Einschalten kein „Go“, das die App erreicht; die App wertet dafür die Quittung „Stopp/Go an alle“
-  der Gleisbox aus. Hardwaregetestet an MS2 mit Gleisbox.
+- Stopp und Go werden auch an einer MS2 mit Gleisbox ohne CS3 angezeigt.
 
 **1.0.1** (13.11.2026)
 
-- Fahrbefehle anderer Geräte (CS3, MS2, andere Apps) erscheinen in der Anzeige der App, auch für
-  Loks, die die CS3 der Connect6021 zugeordnet hat.
-- Betrieb an MS2 mit Gleisbox ohne CS3 über „Mapping & Direkt“.
-- Entfernt oder ändert die CS3 eine Lokzuordnung, wird der frei gewordene Platz sofort wieder zur
-  MM-Adresse (Fahrstufe 0, vorwärts, Funktionen aus); bisher erst nach einem Neustart.
-- Anleitung: neuer Abschnitt „Mapping und Mapping & Direkt“ mit Tabelle.
+- Fahrbefehle anderer Geräte (CS3, MS2, andere Apps) werden angezeigt.
+- Betrieb an einer MS2 mit Gleisbox ohne CS3 über „Mapping & Direkt“.
+- Änderungen der Lokzuordnung an der CS3 wirken sofort, ohne Neustart.
 
 **1.0.0** (07.11.2026) – erste veröffentlichte Fassung.
 

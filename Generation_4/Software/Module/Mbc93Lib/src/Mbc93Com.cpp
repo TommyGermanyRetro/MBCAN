@@ -38,8 +38,8 @@
     // DIREKT HINTER die Basis-Messwerte (Versorgungsspannung/Temperatur, Kanal 1/2) ein und
     // verschiebt die nachfolgenden Basis-Konfigkanaele (Seriennummer/GUiD/Firmware/Hardware)
     // entsprechend - die CSx zeigt sonst die ersten (Basis-Messwerte + anzMesswerteModul)
-    // Kanaele als Messwerte an, unabhaengig von deren eigener Kennung (hardwarebestaetigter
-    // Fund: ohne diese Einsortierung erschien die Seriennummer faelschlich als Messwert).
+    // Kanaele als Messwerte an, unabhaengig von deren eigener Kennung (ohne diese Einsortierung
+    // erschien die Seriennummer faelschlich als Messwert).
     // Deklarationsreihenfolge = Zeilenreihenfolge in initCs2Ex[] unten
 
     static const uint8_t KANAL_ON_TRACK    = MBC_COM_ANZMESSWERTE + 1;                     // 3

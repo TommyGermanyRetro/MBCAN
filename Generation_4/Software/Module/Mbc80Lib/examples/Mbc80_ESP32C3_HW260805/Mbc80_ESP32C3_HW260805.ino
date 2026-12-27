@@ -229,7 +229,7 @@ void loop()
     // zyklische Rueckmeldeaufforderung auf dem MBCAN-Bus abfragt (1x/s, siehe dortigen
     // Kopfkommentar). Wuerde hier zusaetzlich utils.eventSekunde() abgefragt, wird das Flag
     // vor bridge() verbraucht und die Rueckmeldeaufforderung feuert nie mehr - genau dieser
-    // Bug war hardwarebestaetigt vorhanden, bevor auf millis() umgestellt wurde.
+    // Bug war vorhanden, bevor auf millis() umgestellt wurde.
 
     static unsigned long lastErrorReminder = 0;
 

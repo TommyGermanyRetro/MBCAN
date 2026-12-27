@@ -135,7 +135,7 @@
         // IMMER die Fuellrunden (servoIsrValue dort bewusst MILLISEC_BASE_FINE+RAW_MAX_FINE, NICHT
         // SLOT_TICKS_FINE, aus demselben Grund) und in der Folge IMMER zuerst Servo 0 (Sv1), da
         // dessen Slot als einziger echter Pin-Slot unmittelbar auf die Fuellrundenkette folgt
-        // (Symptom: vereinzeltes Zucken nur bei Servo1, hardwarebestaetigt vor dem Timer1-Umzug).
+        // (Symptom: vereinzeltes Zucken nur bei Servo1 vor dem Timer1-Umzug).
 
         static const uint16_t SERVO_ISR_SLOT_TICKS_FINE =
             (uint16_t) (MILLISEC_BASE_FINE + RAW_MAX_FINE + SERVO_ISR_MARGIN_FINE);
@@ -1019,8 +1019,8 @@
     //* ueberhaupt ansetzt. Bei einem kleinen konfigurierten Stellbereich (z.B. RT-max=GN-max=7,  *
     //* Spanne nur 28 statt 125 Ticks) faellt diese Rundung besonders ins Gewicht - mehrere       *
     //* Design-Kurvenpunkte wuerden auf denselben groben Rohwert fallen und die Interpolation     *
-    //* wieder ruckelig machen (hardwarebestaetigt), genau das Problem, das der Timer1-Umzug      *
-    //* eigentlich beheben sollte.                                                                *
+    //* wieder ruckelig machen, genau das Problem, das der Timer1-Umzug eigentlich beheben        *
+    //* sollte.                                                                                   *
     //*********************************************************************************************
     //* servo: 0...3                                                                              *
     //* step:  0...2*SERVO_MAX_STEPS-1                                                            *

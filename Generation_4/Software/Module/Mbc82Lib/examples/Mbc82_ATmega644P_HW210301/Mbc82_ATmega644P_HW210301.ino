@@ -27,8 +27,9 @@
 //* weniger Pins belegt als bei den bisherigen Schalt-/Stellpult-Modulen dieses Projekts (kein    *
 //* Schaltdecoder). Frei: D2, D10, D12...D15, D16...D25, D28...D31.                               *
 //*************************************************************************************************
-//* Zu verifizieren beim Testen: dass D11 (PD3/INT1) unter dem Arduino-Core per attachInterrupt() *
-//* ansprechbar ist (INT1 ist auf ATmega644P hardwareseitig fest an PD3 gebunden).                *
+//* Bei der Inbetriebnahme pruefen: dass D11 (PD3/INT1) unter dem Arduino-Core per                *
+//* attachInterrupt() ansprechbar ist (INT1 ist auf ATmega644P hardwareseitig fest an PD3         *
+//* gebunden).                                                                                    *
 //*************************************************************************************************
 //* Bootloader-Vorbereitung (MightyCore, ATmega644P via ISP) - Dateien/Volltext siehe Ordner      *
 //* Bootloaderinfos_MightyCore/ (README.txt, boards.txt, bootloaders/mbcan/mbcanboot.hex),        *

@@ -202,11 +202,11 @@
         private:
 
             //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-            //+ Modulspezifische CSx-GUI-Parameter: 17 Konfigkanaele (S88-Modulnummer, zuerst     +
-            //+ einzeln hardwareverifiziert, danach die 16 Integrationszeiten K1..K16             +
-            //+ nachgeruestet). Die Kanaldefinition (initCs2Ex[], PROGMEM) bleibt komplett im     +
-            //+ Flash - cs2IndexExtern() baut die angeforderte Zeile bei jedem Aufruf frisch in   +
-            //+ _cs2ScratchRow zusammen statt 17 dauerhafte 40-Byte-Zeilen im RAM zu halten.       +
+            //+ Modulspezifische CSx-GUI-Parameter: 17 Konfigkanaele (S88-Modulnummer und 16      +
+            //+ Integrationszeiten K1..K16). Die Kanaldefinition (initCs2Ex[], PROGMEM) bleibt    +
+            //+ komplett im Flash - cs2IndexExtern() baut die angeforderte Zeile bei jedem Aufruf +
+            //+ frisch in _cs2ScratchRow zusammen statt 17 dauerhafte 40-Byte-Zeilen im RAM zu    +
+            //+ halten.                                                                           +
             //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
             #define MBC90_ANZMESSWERTEMODUL 0    // Anzahl der modulspez. Messwerte

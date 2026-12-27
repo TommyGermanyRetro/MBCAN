@@ -82,10 +82,10 @@
             //* 10.2/1.1, unveraendert auf allen drei Zielen) korrekt, unabhaengig von der        *
             //* tatsaechlichen ADC-Bezugsspannung: ATmega644P wandelt gegen die 5V-AVcc-Referenz  *
             //* (kein analogReference()-Aufruf im Projekt), ESP32-C3/RP2040 wandeln gegen ihre    *
-            //* 3.3V-Versorgung. Fuer mbc-80 ESP32-C3 HW260805 hardwarebestaetigt (korrekter      *
-            //* Messwert ohne weitere Trimmung). Die ESP32-Werkskalibrierung des ADCs ist         *
-            //* generell nicht perfekt linear - bei einer anderen Platine/Beschaltung im Zweifel  *
-            //* gegen ein Multimeter nachtrimmen.                                                 *
+            //* 3.3V-Versorgung. Auf dem mbc-80 ESP32-C3 HW260805 ist keine weitere Trimmung      *
+            //* noetig. Die ESP32-Werkskalibrierung des ADCs ist generell nicht perfekt linear -  *
+            //* bei einer anderen Platine/Beschaltung im Zweifel gegen ein Multimeter             *
+            //* nachtrimmen.                                                                      *
             //*************************************************************************************
             //* Return: ADC-Vollausschlagsspannung in Volt                                        *
             //*************************************************************************************

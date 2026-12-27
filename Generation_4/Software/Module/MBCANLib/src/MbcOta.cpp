@@ -84,13 +84,13 @@
             // einzigen Aufrufs von loop() laeuft:
             //  1) CPU0-Idle-Task-Watchdog - braucht echte Rechenzeit fuer den Idle-Task. Nur
             //     delay() (nicht yield()/vPortYield(), das nur zu einem bereits lauffaehigen Task
-            //     wechselt) erzwingt das zuverlaessig. Hardwarebestaetigt: ohne dieses delay(1)
-            //     stuerzte das Modul mitten in crc32Update() per Panic ab.
+            //     wechselt) erzwingt das zuverlaessig. Ohne dieses delay(1) stuerzte das Modul
+            //     mitten in crc32Update() per Panic ab.
             //  2) Der "loopTask"-eigene Watchdog-Eintrag - der wird laut arduino-esp32-Core
             //     (main.cpp) NUR ZWISCHEN zwei Aufrufen von loop() per esp_task_wdt_reset()
             //     zurueckgesetzt, niemals waehrenddessen - delay()/yield() fuettern ihn NICHT.
-            //     Hardwarebestaetigt: mit delay(1) allein stuerzte das Modul weiterhin ab
-            //     ("loopTask (CPU 0) did not reset the watchdog in time", Crash-PC in
+            //     Mit delay(1) allein stuerzte das Modul weiterhin ab ("loopTask (CPU 0) did not
+            //     reset the watchdog in time", Crash-PC in
             //     spi_flash_enable_interrupts_caches_and_other_cpu). Beide Mechanismen sind
             //     unabhaengig konfiguriert, beide werden deshalb explizit bedient.
 

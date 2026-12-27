@@ -7,6 +7,8 @@
 //*************************************************************************************************
 //* Aenderungen:                                                                                  *
 //* V1.0.0 - 05.08.2026 - Nullversion                                                             *
+//* V1.2.3 - 27.12.2026 - Konstruktor mit Sendewarteschlange, send() wartet damit nicht auf die   *
+//*                       UART                                                                    *
 //*************************************************************************************************
 
 //###### Start Quellcode MbcWlanBridge.cpp ########################################################
@@ -24,8 +26,71 @@
     //*********************************************************************************************
 
     MbcWlanBridge::MbcWlanBridge(Stream &serial)
-        : _serial(&serial), _rxIndex(0)
+        : _serial(&serial), _rxIndex(0), _txQueue(nullptr), _txDepth(0), _txHead(0), _txCount(0)
     {
+    }
+
+    //*********************************************************************************************
+    //* Konstruktor mit Sendewarteschlange                                                        *
+    //*********************************************************************************************
+    //* serial:  bereits initialisierte Stream-Schnittstelle                                      *
+    //* txQueue: Puffer mit txDepth * MBC_CAN_MSG_LEN Byte, gehoert dem Sketch                    *
+    //* txDepth: Anzahl Nachrichten (1...255)                                                     *
+    //*********************************************************************************************
+
+    MbcWlanBridge::MbcWlanBridge(Stream &serial, uint8_t *txQueue, uint8_t txDepth)
+        : _serial(&serial), _rxIndex(0), _txQueue(txQueue), _txDepth(txDepth), _txHead(0), _txCount(0)
+    {
+    }
+
+    //*********************************************************************************************
+    //* Nachricht senden: ohne Warteschlange direkt, sonst nicht-blockierend ueber die            *
+    //* Warteschlange                                                                             *
+    //*********************************************************************************************
+    //* msg: MBC_CAN_MSG_LEN Byte (siehe MbcCan MBC_CAN_*-Indexkonstanten)                        *
+    //*********************************************************************************************
+
+    void MbcWlanBridge::send(const uint8_t msg[MBC_CAN_MSG_LEN])
+    {
+        if (_txQueue == nullptr)
+        {
+            writeFrame(msg);
+            return;
+        }
+
+        pumpTxQueue();
+
+        if ((_txCount == 0) && (_serial->availableForWrite() >= FRAME_LEN))
+        {
+            writeFrame(msg);
+            return;
+        }
+
+        if (_txCount >= _txDepth) return;   // Warteschlange voll: Nachricht verworfen
+
+        uint16_t slot = (uint16_t) _txHead + _txCount;
+
+        if (slot >= _txDepth) slot -= _txDepth;
+
+        memcpy(&_txQueue[slot * MBC_CAN_MSG_LEN], msg, MBC_CAN_MSG_LEN);
+        _txCount++;
+    }
+
+    //*********************************************************************************************
+    //* Wartende Nachrichten ausgeben, solange der UART-Sendepuffer einen ganzen Rahmen aufnimmt  *
+    //*********************************************************************************************
+
+    void MbcWlanBridge::pumpTxQueue()
+    {
+        while ((_txCount > 0) && (_serial->availableForWrite() >= FRAME_LEN))
+        {
+            writeFrame(&_txQueue[(uint16_t) _txHead * MBC_CAN_MSG_LEN]);
+
+            _txHead++;
+            if (_txHead >= _txDepth) _txHead = 0;
+
+            _txCount--;
+        }
     }
 
     //*********************************************************************************************
@@ -34,7 +99,7 @@
     //* msg: MBC_CAN_MSG_LEN Byte (siehe MbcCan MBC_CAN_*-Indexkonstanten)                        *
     //*********************************************************************************************
 
-    void MbcWlanBridge::send(const uint8_t msg[MBC_CAN_MSG_LEN])
+    void MbcWlanBridge::writeFrame(const uint8_t msg[MBC_CAN_MSG_LEN])
     {
         uint8_t frame[FRAME_LEN];
 
@@ -60,6 +125,8 @@
 
     bool MbcWlanBridge::check(uint8_t msg[MBC_CAN_MSG_LEN])
     {
+        pumpTxQueue();
+
         while (_serial->available() > 0)
         {
             uint8_t incoming = (uint8_t) _serial->read();

@@ -55,6 +55,8 @@
 //*                       setRxRollover() (Default aus); rxOverflow()                             *
 //* V1.2.2 - 23.12.2026 - MCP2515: CLKOUT-Pin zuschaltbar mit setClkOut() (Default aus),          *
 //*                       Takt 1:1 fuer einen zweiten MCP2515 ohne Quarz                          *
+//* V1.2.3 - 27.12.2026 - MCP2515: setTxFastFail() (Default aus), kurzes Warten beim Senden ohne  *
+//*                       Gegenstelle                                                             *
 //*************************************************************************************************
 
 //###### Start Quellcode MbcCan.cpp ###############################################################
@@ -102,6 +104,7 @@
     static const uint8_t CAN_CLKEN = 2;   // CANCTRL: CLKOUT ein, CLKPRE1:0 = 00 -> Takt 1:1
 
     static const uint8_t CAN_EFLG_RXOVR = 0xC0;   // RX1OVR, RX0OVR
+    static const uint8_t CAN_EFLG_TXERR = 0x30;   // TXBO, TXEP
 
     static const uint16_t NC_IDE_NC = 0x0008;   // Extended-Identifier-Kenner (29-Bit-Header)
 
@@ -165,7 +168,8 @@
 
     MbcCan::MbcCan(uint8_t pinCs, MbcUtils &utils, SPIClass &spi, uint32_t spiClockHz)
         : _backend(MBC_CAN_BACKEND_MCP2515), _utils(&utils), _initialized(false), _nonBlockingTx(false),
-          _spiDevice(pinCs, spiClockHz, spi), _bothRx(false), _rxRollover(false), _clkOut(false)
+          _spiDevice(pinCs, spiClockHz, spi), _bothRx(false), _rxRollover(false), _clkOut(false),
+          _txFastFail(false), _txBlocked(false)
           #if defined(ESP32)
               , _pinTx(0), _pinRx(0)
           #endif
@@ -185,6 +189,7 @@
         MbcCan::MbcCan(uint8_t pinTx, uint8_t pinRx, MbcUtils &utils, bool nonBlockingTx)
             : _backend(MBC_CAN_BACKEND_TWAI), _utils(&utils), _initialized(false), _nonBlockingTx(nonBlockingTx),
               _spiDevice(255), _bothRx(false), _rxRollover(false), _clkOut(false),
+              _txFastFail(false), _txBlocked(false),
               _pinTx(pinTx), _pinRx(pinRx)
         {
         }
@@ -302,6 +307,15 @@
     void MbcCan::setClkOut(bool on)
     {
         _clkOut = on;
+    }
+
+    //*********************************************************************************************
+    //* Kurzes Warten beim Senden ohne Gegenstelle ein-/ausschalten (nur MCP2515-Backend)         *
+    //*********************************************************************************************
+
+    void MbcCan::setTxFastFail(bool on)
+    {
+        _txFastFail = on;
     }
 
     #if defined(ARDUINO_ARCH_RP2040)
@@ -481,6 +495,7 @@
             }
 
             _bothRx = false;
+            _txBlocked = false;
             _initialized = ok;
 
             return ok;
@@ -557,18 +572,27 @@
             if (!_initialized) return false;
 
             // Warten bis TX0-Puffer frei ist (nur TX0 wird genutzt). Ohne
-            // weiteren Busteilnehmer nach 300 Versuchen abbrechen.
+            // weiteren Busteilnehmer nach 300 Versuchen abbrechen, mit setTxFastFail(true) nach
+            // einem solchen Timeout schon nach dem ersten.
 
             uint8_t  status = 0xff;
             uint16_t overflow = 0;
+            uint16_t maxPolls = _txBlocked ? 1 : 300;
 
-            while (((status & (1 << 2)) != 0) && (overflow < 300))
+            while (((status & (1 << 2)) != 0) && (overflow < maxPolls))
             {
                 status = readStatus(CAN_READ_STATUS);
                 overflow++;
             }
 
-            if (overflow == 300) return false;
+            if ((status & (1 << 2)) != 0)
+            {
+                if (_txFastFail) _txBlocked = ((readReg(CAN_EFLG) & CAN_EFLG_TXERR) != 0);
+
+                return false;
+            }
+
+            _txBlocked = false;
 
             // CAN-Header gemaess Maerklin-Definition zusammensetzen
 

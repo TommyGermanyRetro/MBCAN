@@ -46,9 +46,9 @@
 //* | Stellpult 3 Rot/Gruen                | PC4/PC6  | D20/D22     |                             *
 //* | Stellpult 4 Rot/Gruen                | PC0/PC2  | D16/D18     |                             *
 //*************************************************************************************************
-//* Zu verifizieren beim Testen: ob die Relais tatsaechlich aktiv-HIGH sind (keine Hinweise auf   *
-//* eine Inversion) und ob PD7/OC2A unter dem Arduino-Core als PWM-Pin (analogWrite()) nutzbar    *
-//* ist (physisch ja, MightyCore sollte das unterstuetzen).                                       *
+//* Bei der Inbetriebnahme pruefen: ob die Relais tatsaechlich aktiv-HIGH sind (keine Hinweise    *
+//* auf eine Inversion) und ob PD7/OC2A unter dem Arduino-Core als PWM-Pin (analogWrite())        *
+//* nutzbar ist (physisch ja, MightyCore sollte das unterstuetzen).                               *
 //*************************************************************************************************
 //* Bootloader-Vorbereitung (MightyCore, ATmega644 via ISP) - Dateien/Volltext siehe Ordner       *
 //* Bootloaderinfos_MightyCore/ (README.txt, boards.txt, bootloaders/mbcan/mbcanboot.hex),        *

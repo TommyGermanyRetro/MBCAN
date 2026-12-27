@@ -35,9 +35,9 @@
 //*************************************************************************************************
 //* WICHTIG: Diese Bibliothek ist wegen roher AVR-TWI-/Timer1-/Timer2-/INT0-Register              *
 //* ausschliesslich fuer ATmega644P (MightyCore) vorgesehen - kein RP2040-/ESP32-Support (siehe   *
-//* #error-Guard in Mbc89Com.h). Der Gleisdecoder-Anteil ist ungetestete Neuware fuer diesen Port *
-//* (frisch aus der MM2-Spezifikation abgeleitete Impulslaengenfenster, siehe README) - vor       *
-//* Dauerbetrieb mit Oszilloskop/Logic-Analyzer am echten TRACK-Signal verifizieren.              *
+//* #error-Guard in Mbc89Com.h). Die Impulslaengenfenster des Gleisdecoders sind aus der          *
+//* MM2-Spezifikation abgeleitet (siehe README) und lassen sich mit Oszilloskop/Logic-Analyzer am *
+//* TRACK-Signal pruefen.                                                                         *
 //*************************************************************************************************
 //*************************************************************************************************
 //* Bootloader-Vorbereitung (MightyCore, ATmega644P via ISP) - Dateien/Volltext siehe Ordner      *

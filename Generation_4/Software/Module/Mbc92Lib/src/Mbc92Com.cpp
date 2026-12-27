@@ -332,7 +332,7 @@
     //*********************************************************************************************
     //* Aktuelle Aktorstellung (MBC_92_MM) auf die 4 direkten Stellungsanzeige-LEDs ausgeben.     *
     //* RESET/SET-Reihenfolge bewusst beibehalten statt nach "aktiv-High/Low" zu vereinfachen -   *
-    //* LED-Polaritaet dieser Hardware ist noch nicht hardwarebestaetigt, siehe README.md.        *
+    //* Zur LED-Polaritaet siehe README.md.                                                       *
     //*********************************************************************************************
 
     void Mbc92Com::stateDisplay()

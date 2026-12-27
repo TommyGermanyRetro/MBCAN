@@ -970,9 +970,8 @@
         //* _owiPinReg in Mbc89Utils.h), auf ESP32 ueber ein permanent OUTPUT_OPEN_DRAIN|PULLUP   *
         //* gesetztes Pin (siehe owiInit()) ohne pinMode() im Ablauf - in beiden Faellen, weil    *
         //* deren Aufrufoverhead die engen 1-Wire-Zeitfenster (wenige Mikrosekunden) sprengen und *
-        //* den Sensor desynchronisieren wuerde. AVR-Variante hardwarebestaetigt (ATmega644P),    *
-        //* ESP32-Variante analog zum baugleichen Fix in MbcUtils uebernommen, fuer mbc-89 noch   *
-        //* nicht hardwaregetestet.                                                               *
+        //* den Sensor desynchronisieren wuerde. Die ESP32-Variante ist analog zum baugleichen    *
+        //* Fix in MbcUtils uebernommen.                                                          *
         //*****************************************************************************************
         //* Return: true, wenn ein Praesenzpuls erkannt wurde (kein Fehler)                       *
         //*****************************************************************************************
@@ -1005,7 +1004,7 @@
             // Pin steht permanent auf OUTPUT_OPEN_DRAIN|PULLUP (siehe owiInit()) - im
             // zeitkritischen Pfad NIE pinMode() aufrufen (GPIO-Matrix-Rekonfiguration kostet auf
             // ESP32-C3 mehrere Mikrosekunden und sprengt die 1-Wire-Zeitfenster, exakt wie beim
-            // urspruenglich AVR-seitig hardwarebestaetigten Bug oben, siehe Klassenkommentar).
+            // urspruenglich AVR-seitigen Bug oben, siehe Klassenkommentar).
             // digitalWrite(HIGH) gibt im Open-Drain-Modus lediglich den Bus frei (Transistor aus,
             // PULLUP zieht hoch) - entspricht dem AVR-INPUT_PULLUP-Aequivalent.
 

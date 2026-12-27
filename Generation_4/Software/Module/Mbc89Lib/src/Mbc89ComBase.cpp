@@ -71,7 +71,7 @@
     // Pause zwischen den 5 CAN-Datenpaketen einer CS2-Konfigkanal-Zeile (checkCs2Connection(),
     // CAN_ID_KONFIG). Bei realer Bus-Last durch parallelen Lok-Traffic (MFX Seek) verliert die CSx
     // sonst bevorzugt das letzte der 5 Pakete einer Buerste - 2000us Pause geben ihr mehr
-    // Verarbeitungszeit je Paket. Noch NICHT hardwaregetestet.
+    // Verarbeitungszeit je Paket.
 
     static const uint16_t CS2_PAKET_DELAY_US = 2000;
 
@@ -1028,12 +1028,11 @@
                 // Streuung NICHT-BLOCKIEREND ueber poll() nachziehen lassen (statt hier per
                 // delayMicroseconds() zu warten) - ein blockierender Wartezeitraum wuerde JEDE
                 // andere Nachrichtenverarbeitung im selben loop() ausbremsen, u.a. die eng
-                // getaktete PC_UPGRADE_DATA-Chunk-Quittierung (checkPcConnection()) - so
-                // hardwarebestaetigt als Ursache eines Upgrade-Stillstands nach ca. 10
-                // Datenpaketen gefunden. Waehrend einer laufenden PC_ARRAY-/PC_UPGRADE-
-                // Uebertragung (_io.transfer) ohnehin sofort ohne Streuung antworten -
-                // Kollisionsvermeidung zwischen baugleichen Modulen ist dort nicht relevant
-                // (typischerweise nur ein Modul aktiv im Upgrade).
+                // getaktete PC_UPGRADE_DATA-Chunk-Quittierung (checkPcConnection()) - das war die
+                // Ursache eines Upgrade-Stillstands nach ca. 10 Datenpaketen. Waehrend einer
+                // laufenden PC_ARRAY-/PC_UPGRADE-Uebertragung (_io.transfer) ohnehin sofort ohne
+                // Streuung antworten - Kollisionsvermeidung zwischen baugleichen Modulen ist dort
+                // nicht relevant (typischerweise nur ein Modul aktiv im Upgrade).
 
                 if (_io.transfer)
                 {

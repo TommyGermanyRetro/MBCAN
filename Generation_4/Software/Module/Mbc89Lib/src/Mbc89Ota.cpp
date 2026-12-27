@@ -79,7 +79,7 @@
             // Zwei UNABHAENGIGE ESP32-Watchdog-Mechanismen muessen hier bedient werden, da diese
             // Schleife (bis zu tausende Durchlaeufe fuer ein grosses Image) komplett innerhalb
             // EINES einzigen Aufrufs von loop() laeuft - siehe MbcOta::apply() (MBCANLib) fuer die
-            // vollstaendige, hardwarebestaetigte Herleitung:
+            // vollstaendige Herleitung:
             //  1) CPU0-Idle-Task-Watchdog - braucht echte Rechenzeit fuer den Idle-Task. Nur
             //     delay() (nicht yield()/vPortYield()) erzwingt das zuverlaessig.
             //  2) Der "loopTask"-eigene Watchdog-Eintrag - wird laut arduino-esp32-Core (main.cpp)

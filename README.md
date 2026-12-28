@@ -26,7 +26,7 @@ MBCAN verbindet Schalt-, Melde- und Boostermodule über einen eigenen CAN-Bus mi
 | :---: | :---: | --- | --- | :---: |
 | mbc-80 | <img src="Bilder/img_mbc_80_label.png" alt="mbc-80 Label" width="160"> | Verbinden | Schnittstelle von der Zentrale zum MBCAN | 3 und 4 |
 | mbc-81 | <img src="Bilder/img_mbc_81_label.png" alt="mbc-81 Label" width="160"> | Bedienen | Keyboard mit 16 Schalterpaaren inkl. Stellungsmeldung | 3 und 4 |
-| mbc-82 | <img src="Bilder/img_mbc_82_label.png" alt="mbc-82 Label" width="160"> | Fahrstrom | Boosteradapter mit mfx-Ergänzung für die Märklin-Booster 6017 | 3 und 4 |
+| mbc-82 | <img src="Bilder/img_mbc_82_label.png" alt="mbc-82 Label" width="160"> | Fahrstrom | Boosteradapter mit mfx-Ergänzung für die Märklin-Booster 6017<br>Schaltungsprinzip der mfx-Rückmeldung: [persmodelrailroad.net](http://www.persmodelrailroad.net/mfx_boost.html) | 3 und 4 |
 | mbc-83 | <img src="Bilder/img_mbc_83_label.png" alt="mbc-83 Label" width="160"> | Schalten | 4-fach-Decoder für Spulenantriebe/Wechselkontakte/StartUp mit Rückmeldung | 3 und 4 |
 | mbc-84 | <img src="Bilder/img_mbc_84_label.png" alt="mbc-84 Label" width="160"> | Schalten | 4-fach-Decoder für Servos mit Rückmeldung | 3 und 4 |
 | mbc-85 | <img src="Bilder/img_mbc_85_label.png" alt="mbc-85 Label" width="160"> | Bewegen | Drehscheibendecoder für die Märklin-Drehscheibe 7186 | 3 |
@@ -40,7 +40,7 @@ MBCAN verbindet Schalt-, Melde- und Boostermodule über einen eigenen CAN-Bus mi
 | mbc-93 | <img src="Bilder/img_mbc_93_label.png" alt="mbc-93 Label" width="160"> | Fahrstrom | Booster mit integrierter mfx-Rückmeldung | 3 und 4 |
 | mbc-94 | <img src="Bilder/img_mbc_94_platine.png" alt="mbc-94 Platine" width="110"> | Bedienen | Keyboard mit 8 Tasten und LCD zur Vor-Ort-Steuerung der Drehscheibe, Anschluss per I2C am mbc-85 (ohne Prozessor) | unabhängig |
 | mbc-95 | <img src="Bilder/img_mbc_95_label.png" alt="mbc-95 Label" width="160"> | Verbinden | Booster-/CAN-Hub (ohne Prozessor) | unabhängig |
-| mbc-98 | <img src="Bilder/img_mbc_98_platine.png" alt="mbc-98 Platine" width="110"> | Fahrstrom | mfx-Sniffer für Märklin-Booster 6017 (ohne Prozessor) | unabhängig |
+| mbc-98 | <img src="Bilder/img_mbc_98_platine.png" alt="mbc-98 Platine" width="110"> | Fahrstrom | mfx-Sniffer für Märklin-Booster 6017 (ohne Prozessor)<br>Schaltungsprinzip der mfx-Rückmeldung: [persmodelrailroad.net](http://www.persmodelrailroad.net/mfx_boost.html) | unabhängig |
 
 **Regeln für den Bus**
 

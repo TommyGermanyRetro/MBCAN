@@ -8,6 +8,7 @@ import de.mbcneo.android.core.MemoryRouteCall
 import de.mbcneo.android.core.MemoryRouteView
 import de.mbcneo.android.core.AccessoryStates
 import de.mbcneo.android.core.S88States
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -115,6 +116,7 @@ sealed interface Dlg {
     data object LayoutFiles : Dlg
     data object SymbolPreview : Dlg
     data class LokPicture(val lok: Int) : Dlg
+    data class ArticleType(val address: Int, val dcc: Boolean) : Dlg
 }
 
 class DemoModel {
@@ -264,6 +266,41 @@ class DemoModel {
     var layoutShownModified = 0L
     var layoutRefresh by mutableIntStateOf(0)
     var layoutError by mutableStateOf("")
+
+    // File list of the Gleisplan-Ordner. Android can report a folder as empty for a while although its files are there
+    // (user 28.12.2026): an empty list after files were known is no result, the shown plan stays. False = read again.
+    fun layoutFolderRead(files: List<WebLayout.Entry>): Boolean {
+        if (files.isEmpty() && (layoutFiles.isNotEmpty() || layoutShown.isNotBlank())) {
+            layoutFolderFailed("Gleisplan-Ordner meldet keine Dateien")
+            return false
+        }
+        layoutKinds = files.associate { it.name to WebLayout.kind(it.name) }
+        layoutFiles = files
+        layoutError = ""
+        return true
+    }
+
+    // The known files stay; after a start the last shown file stands for them (its plan is the copy in the app).
+    fun layoutFolderFailed(reason: String) {
+        if (layoutFiles.isEmpty() && layoutShown.isNotBlank()) {
+            layoutKinds = mapOf(layoutShown to WebLayout.kind(layoutShown))
+            layoutFiles = listOf(WebLayout.Entry(layoutShown, layoutShownModified))
+        }
+        layoutError = "$reason – wird erneut versucht"
+    }
+
+    // Another folder: nothing of the old one is known any more.
+    fun chooseLayoutFolder(tree: String) {
+        if (tree != layoutTree) {
+            layoutFiles = emptyList()
+            layoutKinds = emptyMap()
+            layoutShown = ""
+            layoutShownModified = 0L
+            layoutError = ""
+        }
+        layoutTree = tree
+        layoutRefresh++
+    }
     var accessoryStates by mutableStateOf<Map<Int, Boolean>>(emptyMap())
     var articles by mutableStateOf<Map<Int, CsArticle>>(emptyMap())
     var accessoryActive by mutableStateOf<Set<Int>>(emptySet())
@@ -309,13 +346,81 @@ class DemoModel {
         showKeyboard(kb)
     }
 
-    // Article of the CS for this address (3.2); a multi-aspect signal also covers the following address.
+    // Own article types of the user by Loc-ID, only used at the MS2 (concept 5.4.1, ArticleTypes.kt)
+    var ownArticles by mutableStateOf<Map<Int, CsArticle>>(emptyMap())
+    var saveOwnArticles: (Map<Int, CsArticle>) -> Unit = {}
+
+    private val rocrailShown: Boolean get() = WebLayout.kind(layoutShown) == FILE_ROCRAIL
+
+    // CS3 state before own types, own types before the Rocrail plan
+    private val ms2Articles: Map<Int, CsArticle> by derivedStateOf {
+        when {
+            !chosenFileRead -> ownArticles
+            rocrailShown -> AccessoryList.merge(ownArticles, fileArticles)
+            else -> AccessoryList.merge(fileArticles, ownArticles)
+        }
+    }
+
+    // plans of the shown file; a Rocrail plan with the article types of the Stellpult
+    private val ms2Plans: List<LayoutPlan> by derivedStateOf {
+        if (rocrailShown) RocrailPlan.typed(webPlans, ms2Articles) else webPlans
+    }
+
+    // Article list in use: at a CS its own list, at the MS2 that of the shown file with the own types.
+    val shownArticles: Map<Int, CsArticle> get() = when {
+        cs3 -> articles
+        layoutSource == LayoutSource.MS2 -> ms2Articles
+        else -> emptyMap()
+    }
+
+    private fun fromCs3File(locId: Int): Boolean = chosenFileRead && !rocrailShown && locId in fileArticles
+
+    val typesEditable: Boolean get() = layoutSource == LayoutSource.MS2
+
+    // Long press on a Stellpult tile: type choice for its article, from a following address for the article it belongs to.
+    fun editArticle(i: Int) {
+        if (!typesEditable) return
+        val address = csArticle(accAddress(i))?.address ?: accAddress(i)
+        if (fromCs3File(AccessoryStates.locId(address, accDcc))) toast("Name und Typ kommen aus dem CS3-Stand")
+        else dialog = Dlg.ArticleType(address, accDcc)
+    }
+
+    // Articles beginning on or reaching into the addresses a new type would take, without the edited one.
+    fun ownArticleConflicts(address: Int, dcc: Boolean, typ: String): List<CsArticle> {
+        val first = AccessoryStates.locId(address, dcc)
+        val span = first until first + AccessoryList.addressCount(typ)
+        return shownArticles.filter { (id, a) -> id != first && AccessoryList.span(a).any { it in span } }.values.sortedBy { it.address }
+    }
+
+    // Reason why a type cannot be saved here, null if it can.
+    fun ownArticleBlocked(address: Int, dcc: Boolean, typ: String): String? {
+        val last = address + AccessoryList.addressCount(typ) - 1
+        if (last > MM_KEYBOARDS * KEYBOARD_KEYS) return "Adresse $last gibt es an der MS2 nicht"
+        return ownArticleConflicts(address, dcc, typ).firstOrNull { fromCs3File(AccessoryStates.locId(it.address, it.dcc)) }
+            ?.let { "Adresse ${it.address} gehört im CS3-Stand zu ${it.name}" }
+    }
+
+    fun setOwnArticle(address: Int, dcc: Boolean, typ: String, name: String): Boolean {
+        if (ownArticleBlocked(address, dcc, typ) != null) return false
+        val article = CsArticle(address, name.trim(), AccessoryList.typ(typ), dcc, typ)
+        val span = AccessoryList.span(article)
+        ownArticles = ownArticles.filterValues { a -> AccessoryList.span(a).none { it in span } } + (span.first to article)
+        saveOwnArticles(ownArticles)
+        return true
+    }
+
+    fun clearOwnArticle(address: Int, dcc: Boolean) {
+        ownArticles = ownArticles - AccessoryStates.locId(address, dcc)
+        saveOwnArticles(ownArticles)
+    }
+
+    // Article for this address (3.2); a multi-aspect signal also covers the following address.
     private fun csArticle(address: Int): CsArticle? {
-        if (!cs3) return null
+        val list = shownArticles
         val locId = AccessoryStates.locId(address, accDcc)
-        articles[locId]?.let { return it }
-        articles[locId - 1]?.takeIf { it.typ == ArtTyp.SIGM || twoAddresses(it.csTyp) }?.let { return it }
-        return articles[locId - 2]?.takeIf { it.csTyp == AccessoryList.FORM_SIGNAL_FOUR }
+        list[locId]?.let { return it }
+        list[locId - 1]?.takeIf { it.typ == ArtTyp.SIGM || twoAddresses(it.csTyp) }?.let { return it }
+        return list[locId - 2]?.takeIf { it.csTyp == AccessoryList.FORM_SIGNAL_FOUR }
     }
 
     fun accLocId(i: Int): Int = AccessoryStates.locId(accAddress(i), accDcc)
@@ -358,7 +463,7 @@ class DemoModel {
 
     // in the Gleisraster the article carries the raster type, so the CS3 type comes from the article list
     private fun singleCommandSignal3(typ: String, first: Int): Boolean =
-        AccessoryList.singleCommandThreeAspects(typ) || AccessoryList.singleCommandThreeAspects(articles[first]?.csTyp)
+        AccessoryList.singleCommandThreeAspects(typ) || AccessoryList.singleCommandThreeAspects(shownArticles[first]?.csTyp)
 
 
     // without connection no positions are shown (user 22.11.2026: nothing can be seen or switched then)
@@ -438,6 +543,16 @@ class DemoModel {
     var centralCs3 by mutableStateOf(false)
     // Web server layout (G3): only without a CS; a CS has priority (concept 5.5).
     var webPlans by mutableStateOf<List<LayoutPlan>>(emptyList())
+    // article list of the same file
+    var fileArticles by mutableStateOf<Map<Int, CsArticle>>(emptyMap())
+
+    fun showContent(content: WebLayout.Content) {
+        webPlans = content.plans
+        fileArticles = content.articles
+    }
+
+    // the file due for the current source is the one read
+    private val chosenFileRead: Boolean get() = chosenFile != null && layoutShown == chosenFile?.name
     // Source of the track layout tab (user 22.11.2026, table "Bereitstellung"):
     // no connection / central still searched -> nothing; CS3 reachable over the network -> its Gleisbild and
     // Gleisraster; CS3 not reachable -> newest stored CS3 state from the Gleisplan-Ordner, older states and Rocrail
@@ -475,7 +590,8 @@ class DemoModel {
     private val sourcePlans: List<LayoutPlan> get() = when (layoutSource) {
         LayoutSource.OFFLINE, LayoutSource.SEARCH, LayoutSource.CS2_UNSUPPORTED -> emptyList()
         LayoutSource.CS3_WEB -> layoutPlans
-        LayoutSource.CS3_FILE, LayoutSource.MS2 -> if (chosenFile != null && layoutShown == chosenFile?.name) webPlans else emptyList()
+        LayoutSource.CS3_FILE -> if (chosenFileRead) webPlans else emptyList()
+        LayoutSource.MS2 -> if (chosenFileRead) ms2Plans else emptyList()
     }
 
     // Gleisbild = the free plan of the CS3, Gleisraster = raster (CS3 "stellpult", CS2, Rocrail); "Stellpult" is only
@@ -775,19 +891,25 @@ class DemoModel {
 
     // multi-aspect signal: in the Gleisbild by its CS3 type, in the Gleisraster the raster symbol (user 23.11.2026: W 1)
     fun layoutSignal(a: LayoutArticle): Boolean =
-        a.states == 4 && (AccessoryList.typ(a.typ) == ArtTyp.SIGM || a.typ == RocrailPlan.CS3_SIGNAL_4 || layoutFormFour(a) ||
+        a.states == 4 && (AccessoryList.typ(a.typ) == ArtTyp.SIGM || a.typ == RocrailPlan.CS3_SIGNAL_4 || a.typ == RocrailPlan.SIGNAL_4 || layoutFormFour(a) ||
             a.typ == AccessoryList.PROFI_LAMP_FOUR)
 
-    fun layoutFormFour(a: LayoutArticle): Boolean = a.typ == AccessoryList.FORM_SIGNAL_FOUR || a.typ == RocrailPlan.CS3_SIGNAL_4F
+    fun layoutFormFour(a: LayoutArticle): Boolean = a.typ == AccessoryList.FORM_SIGNAL_FOUR || a.typ == RocrailPlan.CS3_SIGNAL_4F ||
+        a.typ == RocrailPlan.SIGNAL_4F
 
     // in the Gleisraster the article carries the raster type, so the CS3 type comes from the article list
     private fun layoutLightFour(a: LayoutArticle, first: Int): Boolean = a.typ == AccessoryList.LIGHT_SIGNAL_FOUR ||
-        (a.typ == RocrailPlan.CS3_SIGNAL_4 && articles[first]?.csTyp == AccessoryList.LIGHT_SIGNAL_FOUR)
+        ((a.typ == RocrailPlan.CS3_SIGNAL_4 || a.typ == RocrailPlan.SIGNAL_4) && shownArticles[first]?.csTyp == AccessoryList.LIGHT_SIGNAL_FOUR)
 
     fun layoutThreeWay(a: LayoutArticle): Boolean = a.typ == AccessoryList.THREE_WAY || a.typ == RocrailPlan.THREE_WAY
 
     fun layoutSignal3(a: LayoutArticle): Boolean =
-        a.states == 3 && (AccessoryList.threeAspects(a.typ) || a.typ == RocrailPlan.CS3_SIGNAL_3)
+        a.states == 3 && (AccessoryList.threeAspects(a.typ) || a.typ == RocrailPlan.CS3_SIGNAL_3 ||
+            (a.typ == RocrailPlan.SIGNAL_3 && AccessoryList.threeAspects(layoutCsTyp(a))))
+
+    // CS3 type of an article shown with a raster symbol, from the article list; else its own type
+    fun layoutCsTyp(a: LayoutArticle): String =
+        if (a.typ.startsWith("rr_")) shownArticles[AccessoryStates.locId(a.address, a.dcc)]?.csTyp ?: a.typ else a.typ
 
     // Sets a signal with three aspects as the CS3 does (CAN log 01.12.2026, S 4 on 32/33): Hp0 = first red; Hp1 = first
     // red, then second green; Hp2 = first green. One command per aspect (04.12.2026): Hp0 = first red, Hp1 = first
@@ -975,7 +1097,8 @@ class DemoModel {
         is MemoryCommand -> {
             val dcc = entry.address >= AccessoryStates.DCC_BASE
             val address = entry.address - (if (dcc) AccessoryStates.DCC_BASE else AccessoryStates.MM_BASE) + 1
-            val article = articles[entry.address] ?: articles[entry.address - 1]?.takeIf { it.typ == ArtTyp.SIGM }
+            val list = shownArticles.ifEmpty { articles }
+            val article = list[entry.address] ?: list[entry.address - 1]?.takeIf { it.typ == ArtTyp.SIGM }
             Step((article?.name?.let { "$it · " } ?: "") + (if (dcc) "DCC" else "MM") + " $address", entry.green, entry.presses)
         }
         is MemoryRouteCall -> Step("→ ${routeLabel(entry.localRoute)}", green = true, presses = 1, follow = true)

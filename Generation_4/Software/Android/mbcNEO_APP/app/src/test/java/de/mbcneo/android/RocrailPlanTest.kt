@@ -18,7 +18,7 @@ class RocrailPlanTest {
     fun readsFelixWelt() {
         val text = res("rocrail_felix_welt.xml")
         assertTrue(RocrailPlan.isRocrail(text))
-        val plan = WebLayout.plans(text).single()
+        val plan = WebLayout.content(text).plans.single()
         assertEquals("Felix Welt", plan.name)
         val byTyp = plan.articles.groupingBy { it.typ }.eachCount()
         assertEquals(4, byTyp[RocrailPlan.LEFT])

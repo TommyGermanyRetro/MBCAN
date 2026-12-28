@@ -14,8 +14,12 @@ MBCAN-Modul mit der Artikelnummer 8970.
   kommen von der Zentrale (CS3 oder MS2).
 - „Mapping“ und „Mapping & Direkt“: An der CS3 sind entweder nur die der Connect6021 zugeordneten
   Loks wählbar oder alle Loks der Lokliste; an der MS2 mit Gleisbox alle.
-- Stellpult mit 16 Artikeln je Seite, MM 1–320 und mit CS3 DCC 1–2048; Typ, Name und Stellung
-  kommen von der Zentrale.
+- Stellpult mit 16 Artikeln je Seite. Mit CS3 MM 1–320 und DCC 1–2048, umschaltbar in der App; Typ,
+  Name und Stellung kommen von der CS3. Mit MS2 Adressen 1–320 in dem Protokoll (MM oder DCC), das an
+  der MS2 für Magnetartikel eingestellt ist.
+- **Stellpult an der MS2 mit Namen und Symbolen:** aus einem gespeicherten CS3-Stand, aus einem
+  Rocrail-Plan oder selbst gewählt. Langes Drücken auf eine Kachel öffnet die Auswahl von Artikeltyp
+  und Name, auch für Dreiwegweichen und mehrbegriffige Signale mit mehreren Adressen.
 - Gleisbild und Gleisraster der CS3 mit allen Bedienfunktionen: schalten, mehrbegriffige Artikel,
   Verweise auf andere Seiten, s88-Belegtmelder. Ohne CS3 aus einem Gleisplan-Ordner (gespeicherte
   CS3-Stände oder Rocrail-Pläne).
@@ -84,11 +88,31 @@ liegen links und rechts neben dem Symbol und sind gut mit dem Daumen zu treffen.
 Auch ohne CS3 ist mbcNEO voll einsatzfähig. Diese Aufnahmen entstanden an einer MS2 mit Gleisbox.
 Alle Symbole stammen aus dem eigenen Zeichensatz der App, die Lokliste kommt von der Master-MS2.
 
-**Stellpult.** Die MS2 kennt keine Artikelliste, deshalb sind alle Adressen schaltbar, nur ohne
-Namen. Die Stellung zeigt die App als rote oder grüne Lampe, sobald ein Artikel geschaltet wurde,
-egal ob an der MS2 oder in der App.
+**Stellpult.** Die MS2 kennt keine Artikelliste, deshalb sind alle Adressen schaltbar. Ohne Gleisplan
+und eigene Auswahl erscheinen sie ohne Namen. Die Stellung zeigt die App als rote oder grüne Lampe, sobald ein Artikel geschaltet wurde,
+egal ob an der MS2 oder in der App. Ob MM oder DCC geschaltet wird, gibt die Einstellung der MS2 vor;
+die App erkennt sie am ersten Artikel, der nach dem Umstellen an der MS2 geschaltet wird.
 
 ![Stellpult ohne CS3](Bilder/11_ms2_stellpult.png)
+
+**Stellpult mit Rocrail-Plan.** Name und Typ der Artikel kommen aus der Plandatei. Dieses und die
+drei folgenden Bilder zeigen die App-Oberfläche mit Beispieldaten.
+
+![Stellpult mit Rocrail-Plan](Bilder/17_ms2_stellpult_rocrail.png)
+
+**Artikeltyp wählen.** Langes Drücken auf eine Kachel öffnet die Auswahl. Der Dialog zeigt, welche
+Adressen der Artikel belegt und was bei jeder Stellung geschaltet wird.
+
+![Artikeltyp wählen](Bilder/18_ms2_artikeltyp.png)
+
+**Gleisraster aus Rocrail.** Der importierte Plan mit den Stellungen aller Weichen und Signale. Der im
+Stellpult gewählte Typ gilt auch hier.
+
+![Gleisraster aus Rocrail](Bilder/19_ms2_gleisraster_rocrail.png)
+
+**Mehrbegriffiges Signal.** Ein Tipp auf das Signal im Plan öffnet die Auswahl der Signalbilder.
+
+![Signalbild wählen](Bilder/20_ms2_stellung.png)
 
 **Gleisbild.** Hier kommt der Plan aus dem Gleisplan-Ordner: Die App legt jedes Gleisbild der CS3
 dort selbst ab, und so steht der Plan auch dann zur Verfügung, wenn nur eine MS2 läuft. Gezeichnet
@@ -129,7 +153,7 @@ zugeordnet.
 
 ## Fertige App installieren
 
-1. [Release/mbcNEO-APP-1.0.1.apk](Release/mbcNEO-APP-1.0.1.apk) auf das Gerät laden. Eine
+1. [Release/mbcNEO-APP-1.0.2.apk](Release/mbcNEO-APP-1.0.2.apk) auf das Gerät laden. Eine
    installierte ältere Fassung wird dabei aktualisiert, Einstellungen und Seriennummer bleiben erhalten.
 2. Die Installation aus dieser Quelle erlauben (Android fragt beim Öffnen der Datei nach).
 3. App starten, über **⚙** bei **Bridge** die IP-Adresse der mbc-80 und den Port 15731 eintragen und
@@ -184,6 +208,13 @@ an CS3 und Parametriercenter als neues Modul.
 | `Bilder` | Bildschirmansichten für dieses README |
 
 ## Version
+
+**1.0.2** (28.12.2026)
+
+- Stellpult an der MS2: Namen, Typen und Symbole aus dem CS3-Stand oder dem Rocrail-Plan.
+- Artikeltyp und Name an der MS2 selbst wählbar, auch für Artikel mit mehreren Adressen.
+- Gleisplan-Ordner: Meldet Android den Ordner vorübergehend als leer, bleibt der Plan stehen.
+- Anleitung mit Bildern, Vorgabe von MM oder DCC durch die MS2 beschrieben.
 
 **1.0.1** (10.12.2026)
 

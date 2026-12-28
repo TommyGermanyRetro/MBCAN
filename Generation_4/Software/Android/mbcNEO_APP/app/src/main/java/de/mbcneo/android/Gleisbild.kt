@@ -184,14 +184,15 @@ fun LayoutThreeWayDialog(m: DemoModel, a: LayoutArticle) {
     val csTyp = when {
         double -> AccessoryList.DOUBLE_OUTPUT
         slip -> AccessoryList.SLIP_TWO_DRIVES
-        signal3 -> a.typ
+        signal3 -> m.layoutCsTyp(a)
         else -> AccessoryList.THREE_WAY
     }
-    val icon = if (signal3) a.icon else CsLayout.types[csTyp]?.icon.orEmpty()
+    val icon = (if (signal3) a.icon else "").ifEmpty { CsLayout.types[csTyp]?.icon.orEmpty() }
     val names = when {
         double -> listOf("aus", "links", "aus", "rechts")
         slip -> listOf("gerade /", "gerade \\", "rechts abbiegend", "links abbiegend")
-        signal3 && (a.typ.contains("vorsignal") || CsLayout.types.any { (t, v) -> t.contains("vorsignal") && v.icon == icon }) ->
+        signal3 && (csTyp.contains("vorsignal") ||
+            icon.isNotEmpty() && CsLayout.types.any { (t, v) -> t.contains("vorsignal") && v.icon == icon }) ->
             listOf("Vr0", "Vr1", "Vr2")
         signal3 -> listOf("Hp0", "Hp1", "Hp2")
         else -> listOf("links", "gerade", "rechts")
@@ -394,7 +395,7 @@ private fun emptyHint(m: DemoModel): String = when (m.layoutSource) {
     LayoutSource.SEARCH -> "Zentrale wird gesucht"
     LayoutSource.CS3_WEB -> "Die CS3 hat kein Gleisbild und kein Stellpult"
     LayoutSource.CS2_UNSUPPORTED -> CS2_HINT
-    LayoutSource.CS3_FILE, LayoutSource.MS2 -> "Kein Gleisplan / Gleisraster ausgewählt"
+    LayoutSource.CS3_FILE, LayoutSource.MS2 -> m.layoutError.ifEmpty { "Kein Gleisplan / Gleisraster ausgewählt" }
 }
 
 // Where the shown plans come from.

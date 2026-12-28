@@ -474,6 +474,7 @@ fun Stellpult(m: DemoModel, cols: Int, modifier: Modifier) {
                 }
             }
             T("Keyboard ${m.kb} · ${if (m.accDcc) "DCC" else "MM"} ${m.accAddress(0)}–${m.accAddress(KEYBOARD_KEYS - 1)}", 13.sp, p.muted)
+            if (cols > 4 && m.typesEditable) T("lange drücken: Artikeltyp", 13.sp, p.muted)
             Spacer(Modifier.weight(1f))
             SmallBtn("◀") { m.showKeyboard(m.kb - 1) }
             T("${m.kb}/${m.kbPages}", 13.sp, p.muted)
@@ -507,7 +508,9 @@ fun ArtTile(m: DemoModel, i: Int, modifier: Modifier, compact: Boolean = false) 
         }
     }
     val shell = modifier.clip(R12).background(p.surface).border(1.dp, p.line, R12)
-        .then(if (sent != null) Modifier.pendingBorder(p.accent) else Modifier).padding(if (compact) 4.dp else 6.dp)
+        .then(if (sent != null) Modifier.pendingBorder(p.accent) else Modifier)
+        .then(if (m.typesEditable) Modifier.combinedClickable(onLongClick = { m.editArticle(i) }) {} else Modifier)
+        .padding(if (compact) 4.dp else 6.dp)
     if (compact) {
         Row(shell, horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.width(24.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(3.dp)) { SideControls(m, i, left = true) }
@@ -853,6 +856,7 @@ fun Dialogs(m: DemoModel, d: Dlg) {
                     Dlg.LayoutFiles -> LayoutFilesDialog(m)
                     Dlg.SymbolPreview -> SymbolPreviewDialog(m)
                     is Dlg.LokPicture -> LokPictureDialog(m, d.lok)
+                    is Dlg.ArticleType -> ArticleTypeDialog(m, d)
                 }
             }
         }

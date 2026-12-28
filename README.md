@@ -120,6 +120,7 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 
 ## 28.12.2026
 
+- [mbcNEO-APP 1.0.2](Generation_4/Software/Android/mbcNEO_APP): Stellpult an der MS2 mit Namen und Symbolen aus CS3-Stand oder Rocrail-Plan, Artikeltyp selbst wählbar, Anleitung mit Bildern
 - Systemarchitektur überarbeitet: Diagramm, Übersicht aller Module mit Abbildungen, Regeln für den Bus
 - [Hardware der 4. Generation](Generation_4/Hardware): Schaltpläne aller Module als PDF und Vorschaubilder ergänzt
 - Neuer Abschnitt: Meine neue "Programmiersprache"

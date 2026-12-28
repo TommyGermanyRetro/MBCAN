@@ -169,7 +169,12 @@ fun ArtSymbol(typ: ArtTyp, state: Boolean?, pal: Pal, modifier: Modifier, aspect
         Cs3Icon(key, pal.text, modifier)
         return
     }
-    // without CS3 symbols the own ones (TODO 7.R1), same type and position as the CS3 key above
+    // without CS3 symbols the own one of the article's type; a multi-aspect signal without known aspect stays grey below
+    if (csTyp in OwnTypes.TABLE && typ != ArtTyp.SIGM2 && (typ != ArtTyp.SIGM || aspect != null)) {
+        Canvas(modifier) { drawOwnArticle(csTyp, position, size.width) }
+        return
+    }
+    // article without type: same type and position as the CS3 key above
     val own = when (typ) {
         ArtTyp.WL -> "linksweiche" to if (state == true) 1 else 0
         ArtTyp.WR -> "rechtsweiche" to if (state == true) 1 else 0

@@ -1,5 +1,8 @@
 package de.mbcneo.android
 
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,6 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -26,8 +31,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 
 // The user manual (assets/anleitung.md) with the Markdown subset it uses: headings #/##/###, bullets
-// "- ", numbered steps "1. ", tables ("| a | b |", header row above a "|---|" separator), paragraphs
-// and **bold**.
+// "- ", numbered steps "1. ", tables ("| a | b |", header row above a "|---|" separator), pictures
+// on a line of their own ("![text](bilder/name.png)", a file next to the manual), paragraphs and **bold**.
 @Composable
 fun ManualScreen() {
     val context = LocalContext.current
@@ -75,6 +80,10 @@ private fun ManualLine(line: String, tableHeader: Boolean) {
             style = typography.headlineSmall,
             modifier = Modifier.padding(bottom = 8.dp),
         )
+        PICTURE.matches(line) -> {
+            val (text, file) = PICTURE.find(line)!!.destructured
+            Picture(text, file)
+        }
         line.startsWith("- ") -> Marked("•", line.removePrefix("- "))
         NUMBERED.matches(line) -> {
             val (number, text) = NUMBERED.find(line)!!.destructured
@@ -82,6 +91,20 @@ private fun ManualLine(line: String, tableHeader: Boolean) {
         }
         else -> Text(inline(line), style = typography.bodyMedium, modifier = Modifier.padding(vertical = 4.dp))
     }
+}
+
+@Composable
+private fun Picture(text: String, file: String) {
+    val context = LocalContext.current
+    val image = remember(file) {
+        runCatching { context.assets.open(file).use(BitmapFactory::decodeStream) }.getOrNull()?.asImageBitmap()
+    } ?: return
+    Image(
+        image,
+        text,
+        modifier = Modifier.padding(vertical = 8.dp).fillMaxWidth().border(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        contentScale = ContentScale.FillWidth,
+    )
 }
 
 @Composable
@@ -117,6 +140,7 @@ private fun inline(text: String): AnnotatedString = buildAnnotatedString {
 }
 
 private const val MANUAL_ASSET = "anleitung.md"
+internal val PICTURE = Regex("""^!\[(.*)]\((.+)\)$""")
 private val NUMBERED = Regex("""^(\d+)\.\s+(.*)$""")
 private val TABLE_SEPARATOR = Regex("""^\|[\s:|-]+\|\s*$""")
 private val MANUAL_MAX_WIDTH = 900.dp

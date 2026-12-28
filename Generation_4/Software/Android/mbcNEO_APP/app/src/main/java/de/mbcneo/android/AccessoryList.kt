@@ -50,6 +50,23 @@ object AccessoryList {
     // red (red square); 1 = second red, first green (arrow left); 3 = first red, second green (arrow right)
     const val DOUBLE_OUTPUT = "k84_doppelausgang"
 
+    // number of consecutive addresses of a type
+    fun addressCount(csTyp: String): Int = when {
+        csTyp == FORM_SIGNAL_FOUR -> 3
+        typ(csTyp) == ArtTyp.SIGM || threeAspects(csTyp) -> 2
+        csTyp == THREE_WAY || csTyp == SLIP_TWO_DRIVES || csTyp == PROFI_LAMP_FOUR || csTyp == DOUBLE_OUTPUT -> 2
+        else -> 1
+    }
+
+    // Loc-IDs of an article with all its addresses
+    fun span(a: CsArticle): IntRange = AccessoryStates.locId(a.address, a.dcc).let { it until it + addressCount(a.csTyp) }
+
+    // Two lists in one: an article of the second list only where the first one leaves all its addresses free.
+    fun merge(first: Map<Int, CsArticle>, second: Map<Int, CsArticle>): Map<Int, CsArticle> {
+        val taken = first.values.flatMapTo(HashSet()) { span(it) }
+        return first + second.filterValues { a -> span(a).none { it in taken } }
+    }
+
     fun parse(text: String): Map<Int, CsArticle> {
         val result = HashMap<Int, CsArticle>()
         var block: MutableMap<String, String>? = null
@@ -79,6 +96,26 @@ object AccessoryList {
             }
         }
         close()
+        return result
+    }
+
+    // The same list from /app/api/mags (part "mags" of a .gbs file): address 9.5 = green output of a one-output article,
+    // names with special characters as #xx; track contacts have no protocol and are no articles.
+    fun fromWeb(mags: Any?): Map<Int, CsArticle> {
+        val result = HashMap<Int, CsArticle>()
+        for (entry in mags as? List<*> ?: return result) {
+            val a = entry as? Map<*, *> ?: continue
+            val csTyp = a["typ"] as? String ?: continue
+            val prot = a["prot"] as? String ?: continue
+            val number = a["address"] as? Double ?: continue
+            val address = number.toInt()
+            if (address <= 0) continue
+            val dcc = prot == "dcc"
+            val name = CsLayout.decodeName(a["internname"] as? String ?: "")
+            result.putIfAbsent(
+                AccessoryStates.locId(address, dcc), CsArticle(address, name, typ(csTyp), dcc, csTyp, number % 1.0 != 0.0),
+            )
+        }
         return result
     }
 

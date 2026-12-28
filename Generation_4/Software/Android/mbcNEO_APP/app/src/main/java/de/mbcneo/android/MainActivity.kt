@@ -83,6 +83,8 @@ class MainActivity : ComponentActivity() {
             ).apply()
         }
         model.ms2Dcc = getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(PREF_MS2_DCC, false)
+        model.ownArticles = decodeOwnArticles(prefs.getString(PREF_OWN_ARTICLES, "") ?: "")
+        model.saveOwnArticles = { prefs.edit().putString(PREF_OWN_ARTICLES, encodeOwnArticles(it)).apply() }
         model.toast = { Toast.makeText(this, it, Toast.LENGTH_SHORT).show() }
         model.sendStopGo = connection::setSystemGo
         // at a CS2 nothing is operated, only the hint (user 23.11.2026); STOP/GO stays for safety

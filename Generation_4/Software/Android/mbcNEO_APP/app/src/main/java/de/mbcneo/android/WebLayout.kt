@@ -97,17 +97,23 @@ object WebLayout {
     fun kind(name: String): String =
         if (name.endsWith(ROCRAIL_EXT, ignoreCase = true)) FILE_ROCRAIL else FILE_CS3
 
-    fun plans(text: String): List<LayoutPlan> = if (RocrailPlan.isRocrail(text)) RocrailPlan.parse(text) else try {
+    // Plans of a file and its article list: that of the CS3, or the elements of the Rocrail plan.
+    class Content(val plans: List<LayoutPlan>, val articles: Map<Int, CsArticle>)
+
+    fun content(text: String): Content = if (RocrailPlan.isRocrail(text)) {
+        val plans = RocrailPlan.parse(text)
+        Content(plans, RocrailPlan.articles(plans))
+    } else try {
         val all = MiniJson.parse(text) as? Map<*, *> ?: throw IOException("kein JSON-Objekt")
-        CsLayout.parse(all["gbs"], all["mags"])
+        Content(CsLayout.parse(all["gbs"], all["mags"]), AccessoryList.fromWeb(all["mags"]))
     } catch (exception: RuntimeException) {
         throw IOException("Datei nicht lesbar: ${exception.message}")
     }
 
-    fun cached(context: Context): List<LayoutPlan> = try {
-        File(context.filesDir, CACHE_FILE).takeIf { it.exists() }?.let { plans(it.readText()) } ?: emptyList()
+    fun cached(context: Context): Content? = try {
+        File(context.filesDir, CACHE_FILE).takeIf { it.exists() }?.let { content(it.readText()) }
     } catch (exception: IOException) {
-        emptyList()
+        null
     }
 
     fun cache(context: Context, text: String?) {
@@ -121,7 +127,14 @@ object WebLayout {
         private val resolver get() = context.contentResolver
         private val root: Uri get() = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
 
-        private fun documents(): Map<String, Pair<Uri, Long>> {
+        // errors of the Android file service (folder gone, permission withdrawn) are no IOException
+        private inline fun <T> io(block: () -> T): T = try {
+            block()
+        } catch (exception: RuntimeException) {
+            throw IOException(exception.message ?: exception.javaClass.simpleName)
+        }
+
+        private fun documents(): Map<String, Pair<Uri, Long>> = io {
             val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
             val result = HashMap<String, Pair<Uri, Long>>()
             resolver.query(
@@ -139,7 +152,7 @@ object WebLayout {
                     if (name.endsWith(EXT) || name.endsWith(ROCRAIL_EXT, ignoreCase = true)) result[name] = DocumentsContract.buildDocumentUriUsingTree(tree, c.getString(0)) to c.getLong(2)
                 }
             } ?: throw IOException("Ordner nicht lesbar")
-            return result
+            result
         }
 
         override suspend fun list(): List<Entry> = withContext(Dispatchers.IO) {
@@ -148,20 +161,20 @@ object WebLayout {
 
         override suspend fun read(name: String): String = withContext(Dispatchers.IO) {
             val uri = documents()[name]?.first ?: throw IOException("$name nicht gefunden")
-            resolver.openInputStream(uri)?.use { String(it.readBytes(), Charsets.UTF_8) } ?: throw IOException("$name nicht lesbar")
+            io { resolver.openInputStream(uri)?.use { String(it.readBytes(), Charsets.UTF_8) } } ?: throw IOException("$name nicht lesbar")
         }
 
         override suspend fun write(name: String, text: String) = withContext(Dispatchers.IO) {
             val uri = documents()[name]?.first
-                ?: DocumentsContract.createDocument(resolver, root, "application/octet-stream", name)
+                ?: io { DocumentsContract.createDocument(resolver, root, "application/octet-stream", name) }
                 ?: throw IOException("$name nicht angelegt")
-            resolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: throw IOException("$name nicht geschrieben")
+            io { resolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } } ?: throw IOException("$name nicht geschrieben")
             Unit
         }
 
         override suspend fun delete(name: String) = withContext(Dispatchers.IO) {
             val uri = documents()[name]?.first ?: return@withContext
-            if (!DocumentsContract.deleteDocument(resolver, uri)) throw IOException("$name nicht gelöscht")
+            if (!io { DocumentsContract.deleteDocument(resolver, uri) }) throw IOException("$name nicht gelöscht")
         }
     }
 }

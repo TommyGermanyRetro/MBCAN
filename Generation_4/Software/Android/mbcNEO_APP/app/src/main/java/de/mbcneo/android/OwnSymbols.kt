@@ -47,7 +47,8 @@ fun DrawScope.drawOwnArticle(typ: String, state: Int, side: Float): Boolean {
             typ == RocrailPlan.SIGNAL_2 || typ == RocrailPlan.SIGNAL_3 -> { rocrailSignal(state, typ == RocrailPlan.SIGNAL_3); true }
             typ == RocrailPlan.CS3_SIGNAL_2 || typ == RocrailPlan.CS3_SIGNAL_3 ->
                 { rocrailSignal(state, typ == RocrailPlan.CS3_SIGNAL_3, lower = true); true }
-            typ == RocrailPlan.CS3_SIGNAL_4 || typ == RocrailPlan.CS3_SIGNAL_4F -> { rasterSignal4(state); true }
+            typ == RocrailPlan.CS3_SIGNAL_4 || typ == RocrailPlan.CS3_SIGNAL_4F -> { rasterSignal4(state, lower = true); true }
+            typ == RocrailPlan.SIGNAL_4 || typ == RocrailPlan.SIGNAL_4F -> { rasterSignal4(state, lower = false); true }
             typ == RocrailPlan.TURNTABLE -> { turntable(0); true }
             typ == RocrailPlan.Y_TURNOUT -> { rasterY(state); true }
             typ == RocrailPlan.THREE_WAY -> { rasterThreeWay(state); true }
@@ -592,10 +593,10 @@ private fun DrawScope.rocrailSignal(state: Int, threeAspects: Boolean, lower: Bo
     if (threeAspects) lamp(Offset(35f, mid), OWN_YELLOW, state == 2, 4f)
 }
 
-// Multi-aspect signal of a CS3 Gleisraster (lower half of the cell like CS3_SIGNAL_2/3): lamps red, green, yellow,
+// Multi-aspect signal of a CS3 Gleisraster (lower half of the cell like CS3_SIGNAL_2/3) or Rocrail plan (upper half): lamps red, green, yellow,
 // white; CS3 positions 0 Hp0 red, 1 Hp1 green, 2 Sh1 red and white, 3 Hp2 green and yellow.
-private fun DrawScope.rasterSignal4(state: Int) {
-    val top = 46f
+private fun DrawScope.rasterSignal4(state: Int, lower: Boolean) {
+    val top = if (lower) 46f else 11f
     val mid = top + 6.5f
     drawRoundRect(OWN_HOUSING, Offset(8f, top), Size(42f, 13f), CornerRadius(5f))
     line(Offset(50f, mid), Offset(58f, mid), OWN_HOUSING, 3f)

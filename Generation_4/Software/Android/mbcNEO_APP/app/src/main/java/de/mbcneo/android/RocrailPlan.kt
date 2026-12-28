@@ -1,5 +1,6 @@
 package de.mbcneo.android
 
+import de.mbcneo.android.core.AccessoryStates
 import java.io.IOException
 import javax.xml.parsers.DocumentBuilderFactory
 import org.w3c.dom.Element
@@ -39,6 +40,9 @@ object RocrailPlan {
     const val CS3_SIGNAL_4 = "rr_signal4_cs3"
     // the form signal Hp0/Hp1/Sh1/Hp2 on three addresses (AccessoryList.FORM_SIGNAL_FOUR), drawn as CS3_SIGNAL_4
     const val CS3_SIGNAL_4F = "rr_signal4f_cs3"
+    // the same for a Rocrail signal (beside the track in its cell), only by the article type chosen in the Stellpult
+    const val SIGNAL_4 = "rr_signal4"
+    const val SIGNAL_4F = "rr_signal4f"
     const val TURNTABLE = "rr_drehscheibe"
     // further symbols of the CS3 Gleisraster (user 23.11.2026: every type of a CS3 Stellpult in the raster)
     const val Y_TURNOUT = "rr_y_weiche"
@@ -58,6 +62,51 @@ object RocrailPlan {
     private const val BUFFER_BAR = 21f
 
     fun isRocrail(text: String): Boolean = text.trimStart().startsWith("<") && text.contains("<plan")
+
+    // Articles of the plans for the Stellpult (concept 5.4.1): name, first address, protocol and the CS3 type nearest to the
+    // Rocrail element; a signal with three aspects only when its second address is free.
+    fun articles(plans: List<LayoutPlan>): Map<Int, CsArticle> {
+        val elements = plans.flatMap { it.articles }.filter { it.address > 0 && !it.typ.startsWith("s88") }
+            .associateBy { AccessoryStates.locId(it.address, it.dcc) }
+        return elements.mapNotNull { (locId, a) ->
+            val csTyp = when (a.typ) {
+                RIGHT -> "rechtsweiche"
+                LEFT -> "linksweiche"
+                DKW_RIGHT, DKW_LEFT -> "dkw_1antrieb"
+                SIGNAL_2 -> "lichtsignal_HP01"
+                SIGNAL_3 -> if (locId + 1 in elements) "lichtsignal_HP01" else "lichtsignal_HP012"
+                else -> return@mapNotNull null
+            }
+            locId to CsArticle(a.address, a.name, AccessoryList.typ(csTyp), a.dcc, csTyp)
+        }.toMap()
+    }
+
+    // The plans with the article types of the Stellpult: number of positions and the raster symbol for it.
+    fun typed(plans: List<LayoutPlan>, list: Map<Int, CsArticle>): List<LayoutPlan> = plans.map { plan ->
+        LayoutPlan(plan.name, plan.width, plan.height, plan.articles.map { typed(it, list) }, plan.routes, plan.raster)
+    }
+
+    private fun typed(a: LayoutArticle, list: Map<Int, CsArticle>): LayoutArticle {
+        if (a.address <= 0) return a
+        val csTyp = list[AccessoryStates.locId(a.address, a.dcc)]?.csTyp ?: return a
+        val states = OwnTypes.TABLE[csTyp]?.states ?: return a
+        val signal = csTyp.contains("signal") && !csTyp.contains("signallampe")
+        val typ = when {
+            (a.typ == SIGNAL_2 || a.typ == SIGNAL_3) && signal -> when {
+                csTyp == AccessoryList.FORM_SIGNAL_FOUR -> SIGNAL_4F
+                states >= 4 -> SIGNAL_4
+                states == 3 -> SIGNAL_3
+                else -> SIGNAL_2
+            }
+            a.typ == DKW_RIGHT && csTyp == AccessoryList.SLIP_TWO_DRIVES -> DKW2_RIGHT
+            a.typ == DKW_LEFT && csTyp == AccessoryList.SLIP_TWO_DRIVES -> DKW2_LEFT
+            else -> a.typ
+        }
+        if (typ == a.typ && states == a.states) return a
+        return LayoutArticle(
+            a.internname, a.name, a.x, a.y, a.rotation, typ, a.icon, states, a.address, a.dcc, a.s88Device, a.s88Contact, a.green, a.link,
+        )
+    }
 
     fun parse(text: String): List<LayoutPlan> {
         val root = try {
@@ -189,7 +238,7 @@ object RocrailPlan {
         val c = ((2 - Math.round(rotation / 90f)) % 4 + 4) % 4
         val (side, distance) = when (typ) {
             RIGHT, LEFT -> (c + 3) % 4 to CELL * 0.32f
-            SIGNAL_2, SIGNAL_3 -> (c + 1) % 4 to CELL * 0.32f
+            SIGNAL_2, SIGNAL_3, SIGNAL_4, SIGNAL_4F -> (c + 1) % 4 to CELL * 0.32f
             CS3_SIGNAL_2, CS3_SIGNAL_3, CS3_SIGNAL_4, CS3_SIGNAL_4F -> (c + 3) % 4 to CELL * 0.32f
             // also the CS3 double slip: above the crossing as the web app (m10, 22.11.2026)
             DKW_RIGHT, DKW_LEFT, DKW2_RIGHT, DKW2_LEFT -> (c + 3) % 4 to CELL * 0.62f

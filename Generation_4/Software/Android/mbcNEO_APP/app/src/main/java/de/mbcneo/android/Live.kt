@@ -60,6 +60,9 @@ private const val LAYOUT_FIRST_FETCH_MS = 3_000L
 private const val LAYOUT_NEXT_FETCH_MS = 5_000L
 private const val LAYOUT_FETCHES = 3
 
+// waiting times before the Gleisplan-Ordner is read again after a failure, the last one repeats
+private val FOLDER_RETRY_MS = longArrayOf(1_000, 2_000, 5_000, 15_000)
+
 // concept §5.7 "Daten neu laden": from the CS the layout, articles and locos; from the master MS2 its loco list.
 // The CS3 layout comes over the network (CsLayout.fetch), not over CAN.
 private val CS_DATA = listOf("mags", "magstat", "loks")
@@ -148,7 +151,7 @@ fun LiveSync(m: DemoModel, vm: ConnectionViewModel) {
     val broadcasts by vm.configBroadcasts.collectAsStateWithLifecycle()
     // Track layout without CS (G3): the copy of the chosen .gbs file at once; the file list of the storage location
     // on a change of location and on "Daten neu laden" without CS; the chosen file read again then.
-    LaunchedEffect(Unit) { m.webPlans = withContext(Dispatchers.IO) { WebLayout.cached(context) } }
+    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { WebLayout.cached(context) }?.let { m.showContent(it) } }
     // Files of the Gleisplan-Ordner with their kind (CS3 state, Rocrail); the file for the current source
     // (DemoModel.chosenFile) is read when another one is due.
     LaunchedEffect(m.layoutTree, m.layoutRefresh) {
@@ -157,17 +160,21 @@ fun LiveSync(m: DemoModel, vm: ConnectionViewModel) {
             m.layoutKinds = emptyMap()
             return@LaunchedEffect
         }
-        try {
-            val files = location.list()
-            m.layoutKinds = files.associate { f ->
-                f.name to WebLayout.kind(f.name)
+        var attempt = 0
+        while (true) {
+            val failedBefore = m.layoutError.isNotEmpty()
+            val read = try {
+                m.layoutFolderRead(location.list())
+            } catch (exception: java.io.IOException) {
+                m.layoutFolderFailed("Gleisplan-Ordner nicht lesbar: ${exception.message}")
+                false
             }
-            m.layoutFiles = files
-            m.layoutError = ""
-        } catch (exception: java.io.IOException) {
-            m.layoutFiles = emptyList()
-            m.layoutKinds = emptyMap()
-            m.layoutError = exception.message ?: "nicht erreichbar"
+            if (read) {
+                if (attempt > 0) MessageLog.add("Gleisplan-Ordner wieder lesbar: ${m.layoutFiles.size} Dateien")
+                break
+            }
+            if (!failedBefore) MessageLog.add(m.layoutError)
+            delay(FOLDER_RETRY_MS[minOf(attempt++, FOLDER_RETRY_MS.lastIndex)])
         }
     }
     LaunchedEffect(m.layoutFiles, m.layoutKinds, m.layoutSource, m.layoutActive) {
@@ -176,7 +183,7 @@ fun LiveSync(m: DemoModel, vm: ConnectionViewModel) {
         if (chosen.name == m.layoutShown && chosen.modified == m.layoutShownModified && m.webPlans.isNotEmpty()) return@LaunchedEffect
         try {
             val text = location.read(chosen.name)
-            m.webPlans = WebLayout.plans(text)
+            m.showContent(WebLayout.content(text))
             m.layoutShown = chosen.name
             m.layoutShownModified = chosen.modified
             context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putString(PREF_LAYOUT_SHOWN, chosen.name).apply()
@@ -561,8 +568,8 @@ private fun LayoutStorageSettings(m: DemoModel) {
                 tree,
                 android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
             )
-            m.layoutTree = tree.toString()
-            prefs.edit().putString(PREF_LAYOUT_TREE, m.layoutTree).apply()
+            m.chooseLayoutFolder(tree.toString())
+            prefs.edit().putString(PREF_LAYOUT_TREE, m.layoutTree).putString(PREF_LAYOUT_SHOWN, m.layoutShown).apply()
         }
     }
     // the folder is read again when the settings open, the number is then current
@@ -617,7 +624,7 @@ suspend fun chooseLayoutFile(context: android.content.Context, m: DemoModel, nam
     val location = layoutLocation(context, m) ?: return
     try {
         val text = location.read(name)
-        m.webPlans = WebLayout.plans(text)
+        m.showContent(WebLayout.content(text))
         withContext(Dispatchers.IO) { WebLayout.cache(context, text) }
         m.layoutShown = name
         // the default of the current source (newest state) is kept as "" = always the newest

@@ -11,6 +11,8 @@ Monitor- und Steuermodul für einen externen analogen Booster. Prozessor ATmega6
 
 Firmware: [Mbc82Lib](../../Software/Module/Mbc82Lib)
 
+Schaltungsprinzip der mfx-Rückmeldung: [persmodelrailroad.net](http://www.persmodelrailroad.net/mfx_boost.html)
+
 ## Modul
 
 ![mbc-82 Modul](img_mbc_82_modul.png)

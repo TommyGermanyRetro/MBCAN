@@ -54,6 +54,7 @@ mit „OTA“ wählen.
 - [Bedienungsanleitung](../../../Dokumente/mbc_beobachten_bd_mbc_82.pdf)
 - [Einstellungen über die CS2/CS3 im Detail](../../../Dokumente/CAN_Konfigurationsuebersicht.md)
 - [Hardware ATmega644P, HW 21.03.01](../../../Hardware/mbc_82_ATMEGA644P_21_03_01)
+- Schaltungsprinzip der mfx-Rückmeldung: [persmodelrailroad.net](http://www.persmodelrailroad.net/mfx_boost.html)
 
 ## Copyright
 

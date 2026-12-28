@@ -88,17 +88,17 @@ Seit 1983 programmiere ich, und die Werkzeuge haben sich dabei immer wieder geä
 | 1983 | Z80-Assembler |
 | 1984 | MSX BASIC auf einem SVI 728 |
 | 1988 | Turbo Pascal auf dem Apple IIe |
-| ab 1996 | Umstieg auf PCs, gestartet mit einem 486 DX4: WATCOM C++ unter Windows 95 |
-| ab 1998 | Visual Basic, später VB.NET |
+| ab 1996 | Umstieg auf PCs, gestartet mit einem 486 DX4/100: WATCOM C++ unter Windows 95 |
+| ab 1998 | Visual Basic, später VB .NET |
 | seit 2007 | ATMEL C |
 | seit 2021 | Arduino IDE |
 | seit 2026 | Konzepte und ToDo-Listen in Markdown, umgesetzt mit Claude Code |
 
-Mit der KI Claude von Anthropic habe ich sozusagen eine neue Programmiersprache entdeckt. Statt Quellcode schreibe ich Konzepte und ToDo-Listen in normalem Deutsch, und daraus entsteht das Programm. Die Zielsprache spielt dabei kaum noch eine Rolle: C++ für die Module, VB.NET für das Parametriercenter oder eine App für Android.
+Mit der KI Claude von Anthropic habe ich sozusagen eine neue Programmiersprache entdeckt. Statt Quellcode schreibe ich Konzepte und ToDo-Listen in normalem Deutsch, und daraus entsteht das Programm. Die Zielsprache spielt dabei kaum noch eine Rolle: C++ für die Module, VB .NET für das Parametriercenter oder eine App für Android.
 
 Programmierkenntnisse und Konzeption ersetzt das nicht. Was ein Modul können soll, wie Hardware und Protokoll zusammenspielen und ob das Ergebnis an der echten Hardware stimmt, muss weiterhin ich wissen und entscheiden. Einfacher und kürzer wird der Weg zum lauffähigen Programm, egal in welcher Sprache und Entwicklungsumgebung.
 
-Außerdem wurde es dadurch einfacher, meine gesamten Werke zu MBCAN aufzuräumen, die sich seit 2007 angesammelt haben.
+Außerdem bin ich dadurch endlich dazu gekommen, meine gesamten Werke zu MBCAN aufzuräumen, die sich seit 2007 angesammelt haben.
 
 Kurz gesagt: Das Know-how kommt von mir, die Programmierdienstleistung von Claude.
 

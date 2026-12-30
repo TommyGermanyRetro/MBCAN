@@ -53,7 +53,7 @@ MBCAN verbindet Schalt-, Melde- und Boostermodule über einen eigenen CAN-Bus mi
 
 ## 2.  Portierungshistorie
 
-In der nachfolgenden Tabelle sind die bereits portierten (Generation_4/Module) Hardwareversionen und Sketches gelistet. Die für die anderen Prozessoren erstellten Sketches sind Vorschläge. Die verlinkten Hardwareversionen führen zu Schaltplan, Platinenlayout (Eagle) und Bildern des Moduls. Bei mbc-88 und mbc-90 steht ac für Wechselstrom und dc für Gleichstrom. Die Spalte Android nennt Module, die als App auf einem Android-Tablet oder -Smartphone nachgebildet sind (Generation_4/Software/Android).
+In der nachfolgenden Tabelle sind die bereits portierten (Generation_4/Module) Hardwareversionen und Sketches gelistet. Die für die anderen Prozessoren erstellten Sketches sind Vorschläge. Die verlinkten Hardwareversionen führen zu Schaltplan, Platinenlayout (Eagle) und Bildern des Moduls. Bei mbc-88 und mbc-90 steht ac für Massekontakt (vor allem Märklin-3-Leiter) und dc für Stromsensor (alle Systeme). Die Spalte Android nennt Module, die als App auf einem Android-Tablet oder -Smartphone nachgebildet sind (Generation_4/Software/Android).
 
 | Modultyp            | ATMEGA644P          | ESP32C3             | RP2040 Zero         | Android             |
 | :-----------------: | :-----------------: | :-----------------: | :-----------------: | :-----------------: |

@@ -1,6 +1,6 @@
 # mbc-90 dc (ATmega644P, HW 23.11.25)
 
-S88-Rückmeldedecoder mit 16 Kontakten und Stellungsanzeige. Prozessor ATmega644P, Hardwareversion 23.11.25, Variante dc (Gleichstrom).
+S88-Rückmeldedecoder mit 16 Kontakten und Stellungsanzeige. Prozessor ATmega644P, Hardwareversion 23.11.25, Variante dc: Rückmeldung über Stromsensor, für alle Systeme.
 
 | Datei | Inhalt |
 | --- | --- |

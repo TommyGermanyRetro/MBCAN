@@ -1,6 +1,6 @@
 # mbc-88 dc (ATmega644P, HW 24.01.06)
 
-S88-Rückmeldedecoder. Prozessor ATmega644P, Hardwareversion 24.01.06, Variante dc (Gleichstrom).
+S88-Rückmeldedecoder. Prozessor ATmega644P, Hardwareversion 24.01.06, Variante dc: Rückmeldung über Stromsensor, für alle Systeme.
 
 | Datei | Inhalt |
 | --- | --- |

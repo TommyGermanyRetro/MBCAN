@@ -1,6 +1,6 @@
 # mbc-90 ac (ATmega644P, HW 23.11.25)
 
-S88-Rückmeldedecoder mit 16 Kontakten und Stellungsanzeige. Prozessor ATmega644P, Hardwareversion 23.11.25, Variante ac (Wechselstrom).
+S88-Rückmeldedecoder mit 16 Kontakten und Stellungsanzeige. Prozessor ATmega644P, Hardwareversion 23.11.25, Variante ac: Rückmeldung über Massekontakt, vor allem für Märklin-3-Leiter.
 
 | Datei | Inhalt |
 | --- | --- |

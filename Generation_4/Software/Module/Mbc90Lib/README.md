@@ -50,8 +50,8 @@ mit „OTA“ wählen.
 
 - [Bedienungsanleitung](../../../Dokumente/mbc_melden_bd_mbc_90.pdf)
 - [Einstellungen über die CS2/CS3 im Detail](../../../Dokumente/CAN_Konfigurationsuebersicht.md)
-- [Hardware ATmega644P, HW 23.11.25, Wechselstrom](../../../Hardware/mbc_90_ATMEGA644P_23_11_25_ac)
-- [Hardware ATmega644P, HW 23.11.25, Gleichstrom](../../../Hardware/mbc_90_ATMEGA644P_23_11_25_dc)
+- [Hardware ATmega644P, HW 23.11.25, ac (Massekontakt)](../../../Hardware/mbc_90_ATMEGA644P_23_11_25_ac)
+- [Hardware ATmega644P, HW 23.11.25, dc (Stromsensor)](../../../Hardware/mbc_90_ATMEGA644P_23_11_25_dc)
 
 ## Copyright
 

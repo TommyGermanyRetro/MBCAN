@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Segoe UI, Arial, sans-serif">
+<title>Oval mit zwei Bahnhofsgleisen</title>
+<rect width="960" height="480" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="600" fill="#111">Oval mit zwei Bahnhofsgleisen</text>
+<path d="M784 320H800A105 105 0 0 0 800 110H490" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="640" y="92" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S3</text>
+<path d="M474 110H160A105 105 0 0 0 160 320" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="310" y="92" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S4</text>
+<path d="M420 150h-60m10 -6l-10 6l10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M176 320H340" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="258.0" y="304" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M1<tspan font-weight="400" fill="#444" font-size="14"> 3 bis 6 Gleise</tspan></text>
+<path d="M340 320H420M356 320L420 380M720 320H784M720 380L776 320" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M420 320H590" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="505.0" y="304" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S1</text>
+<path d="M606 320H720" fill="none" stroke="#c8452f" stroke-width="14"/>
+<text x="663.0" y="304" text-anchor="middle" font-size="17" font-weight="600" fill="#a83722">H1</text>
+<path d="M728 311V290" stroke="#111" stroke-width="3"/><circle cx="728" cy="284" r="7" fill="#c8452f" stroke="#111" stroke-width="2"/>
+<path d="M420 380H590" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="505.0" y="410" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S2</text>
+<path d="M606 380H720" fill="none" stroke="#c8452f" stroke-width="14"/>
+<text x="663.0" y="410" text-anchor="middle" font-size="17" font-weight="600" fill="#a83722">H2</text>
+<path d="M728 389V410" stroke="#111" stroke-width="3"/><circle cx="728" cy="416" r="7" fill="#c8452f" stroke="#111" stroke-width="2"/>
+<text x="505" y="356" text-anchor="middle" font-size="14" font-weight="400" fill="#444">Gleis 1 und 2</text>
+<path d="M30 449h34" stroke="#1f6fd6" stroke-width="12"/>
+<text x="74" y="454" text-anchor="start" font-size="15" font-weight="400" fill="#111">M = Messstelle (s88 und mbc-97)</text>
+<path d="M330 449h34" stroke="#a3a39a" stroke-width="12"/>
+<text x="374" y="454" text-anchor="start" font-size="15" font-weight="400" fill="#111">S = nur s88</text>
+<path d="M480 449h34" stroke="#c8452f" stroke-width="12"/>
+<text x="524" y="454" text-anchor="start" font-size="15" font-weight="400" fill="#111">H = Haltebereich, nur s88</text>
+<path d="M730 449h34" stroke="#444" stroke-width="4"/>
+<text x="774" y="454" text-anchor="start" font-size="15" font-weight="400" fill="#111">ohne s88-Kontakt</text>
+</svg>

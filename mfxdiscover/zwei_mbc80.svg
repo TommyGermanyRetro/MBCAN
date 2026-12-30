@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" font-family="Segoe UI, Arial, sans-serif">
+<title>Grenze zwischen zwei mbc-80</title>
+<rect width="960" height="280" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="600" fill="#111">Grenze zwischen zwei mbc-80</text>
+<rect x="30" y="66" width="446" height="150" rx="10" fill="#f6f6f4"/><rect x="484" y="66" width="446" height="150" rx="10" fill="#eef3fc"/>
+<text x="50" y="94" text-anchor="start" font-size="16" font-weight="600" fill="#111">Bereich des mbc-80 A</text>
+<text x="504" y="94" text-anchor="start" font-size="16" font-weight="600" fill="#111">Bereich des mbc-80 B</text>
+<path d="M50 160H250" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="150.0" y="144" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S1</text>
+<path d="M264 160H472" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="368.0" y="144" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M1<tspan font-weight="400" fill="#444" font-size="14"> 6 Gleise</tspan></text>
+<path d="M488 160H696" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="592.0" y="144" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M2<tspan font-weight="400" fill="#444" font-size="14"> 6 Gleise</tspan></text>
+<path d="M710 160H910" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="810.0" y="144" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S2</text>
+<path d="M225 196h60m-10 -6l10 6l-10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M735 196h-60m10 -6l-10 6l10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M30 249h34" stroke="#1f6fd6" stroke-width="12"/>
+<text x="74" y="254" text-anchor="start" font-size="15" font-weight="400" fill="#111">M = Messstelle (s88 und mbc-97)</text>
+<path d="M330 249h34" stroke="#a3a39a" stroke-width="12"/>
+<text x="374" y="254" text-anchor="start" font-size="15" font-weight="400" fill="#111">S = nur s88</text>
+<path d="M480 249h34" stroke="#c8452f" stroke-width="12"/>
+<text x="524" y="254" text-anchor="start" font-size="15" font-weight="400" fill="#111">H = Haltebereich, nur s88</text>
+<path d="M730 249h34" stroke="#444" stroke-width="4"/>
+<text x="774" y="254" text-anchor="start" font-size="15" font-weight="400" fill="#111">ohne s88-Kontakt</text>
+</svg>

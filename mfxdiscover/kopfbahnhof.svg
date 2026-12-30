@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" font-family="Segoe UI, Arial, sans-serif">
+<title>Kopfbahnhof mit Wendezug</title>
+<rect width="960" height="380" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="600" fill="#111">Kopfbahnhof mit Wendezug</text>
+<path d="M60 200H230" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="145.0" y="184" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M1<tspan font-weight="400" fill="#444" font-size="14"> 3 Gleise</tspan></text>
+<text x="145" y="236" text-anchor="middle" font-size="14" font-weight="400" fill="#444">Einfahrt und Ausfahrt</text>
+<path d="M230 200H400M250 200L330 120H400M250 200L330 280H400" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M400 120H730" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="565.0" y="104" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S1</text>
+<path d="M744 120H890" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="817.0" y="104" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M2<tspan font-weight="400" fill="#444" font-size="14"> 2 bis 3 Gleise</tspan></text>
+<path d="M400 200H540" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="470.0" y="184" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M3<tspan font-weight="400" fill="#444" font-size="14"> 2 bis 3 Gleise</tspan></text>
+<path d="M554 200H730" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="642.0" y="184" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S2</text>
+<path d="M744 200H890" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="817.0" y="184" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M4<tspan font-weight="400" fill="#444" font-size="14"> 2 bis 3 Gleise</tspan></text>
+<path d="M400 280H890" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="645.0" y="264" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S3</text>
+<path d="M896 106V134" stroke="#111" stroke-width="6"/>
+<path d="M896 186V214" stroke="#111" stroke-width="6"/>
+<path d="M896 266V294" stroke="#111" stroke-width="6"/>
+<text x="920" y="125" text-anchor="middle" font-size="16" font-weight="600" fill="#111">1</text>
+<text x="920" y="205" text-anchor="middle" font-size="16" font-weight="600" fill="#111">2</text>
+<text x="920" y="285" text-anchor="middle" font-size="16" font-weight="600" fill="#111">3</text>
+<path d="M30 349h34" stroke="#1f6fd6" stroke-width="12"/>
+<text x="74" y="354" text-anchor="start" font-size="15" font-weight="400" fill="#111">M = Messstelle (s88 und mbc-97)</text>
+<path d="M330 349h34" stroke="#a3a39a" stroke-width="12"/>
+<text x="374" y="354" text-anchor="start" font-size="15" font-weight="400" fill="#111">S = nur s88</text>
+<path d="M480 349h34" stroke="#c8452f" stroke-width="12"/>
+<text x="524" y="354" text-anchor="start" font-size="15" font-weight="400" fill="#111">H = Haltebereich, nur s88</text>
+<path d="M730 349h34" stroke="#444" stroke-width="4"/>
+<text x="774" y="354" text-anchor="start" font-size="15" font-weight="400" fill="#111">ohne s88-Kontakt</text>
+</svg>

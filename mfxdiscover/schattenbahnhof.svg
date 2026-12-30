@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Segoe UI, Arial, sans-serif">
+<title>Schattenbahnhof mit vier Gleisen</title>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="600" fill="#111">Schattenbahnhof mit vier Gleisen</text>
+<path d="M60 150h60m-10 -6l10 6l-10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M60 205H240" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="150.0" y="189" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M1<tspan font-weight="400" fill="#444" font-size="14"> 3 bis 6 Gleise</tspan></text>
+<path d="M240 205H256L350 105H380M720 105H750L850 205H900" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M380 105H600" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="490.0" y="89" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S1</text>
+<path d="M614 105H720" fill="none" stroke="#c8452f" stroke-width="14"/>
+<text x="667.0" y="89" text-anchor="middle" font-size="17" font-weight="600" fill="#a83722">H1</text>
+<path d="M729 96V75" stroke="#111" stroke-width="3"/><circle cx="729" cy="69" r="7" fill="#c8452f" stroke="#111" stroke-width="2"/>
+<path d="M240 205H256L350 175H380M720 175H750L850 205H900" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M380 175H600" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="490.0" y="159" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S2</text>
+<path d="M614 175H720" fill="none" stroke="#c8452f" stroke-width="14"/>
+<text x="667.0" y="159" text-anchor="middle" font-size="17" font-weight="600" fill="#a83722">H2</text>
+<path d="M729 166V145" stroke="#111" stroke-width="3"/><circle cx="729" cy="139" r="7" fill="#c8452f" stroke="#111" stroke-width="2"/>
+<path d="M240 205H256L350 245H380M720 245H750L850 205H900" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M380 245H600" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="490.0" y="229" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S3</text>
+<path d="M614 245H720" fill="none" stroke="#c8452f" stroke-width="14"/>
+<text x="667.0" y="229" text-anchor="middle" font-size="17" font-weight="600" fill="#a83722">H3</text>
+<path d="M729 236V215" stroke="#111" stroke-width="3"/><circle cx="729" cy="209" r="7" fill="#c8452f" stroke="#111" stroke-width="2"/>
+<path d="M240 205H256L350 315H380M720 315H750L850 205H900" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M380 315H600" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="490.0" y="299" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S4</text>
+<path d="M614 315H720" fill="none" stroke="#c8452f" stroke-width="14"/>
+<text x="667.0" y="299" text-anchor="middle" font-size="17" font-weight="600" fill="#a83722">H4</text>
+<path d="M729 306V285" stroke="#111" stroke-width="3"/><circle cx="729" cy="279" r="7" fill="#c8452f" stroke="#111" stroke-width="2"/>
+<path d="M30 389h34" stroke="#1f6fd6" stroke-width="12"/>
+<text x="74" y="394" text-anchor="start" font-size="15" font-weight="400" fill="#111">M = Messstelle (s88 und mbc-97)</text>
+<path d="M330 389h34" stroke="#a3a39a" stroke-width="12"/>
+<text x="374" y="394" text-anchor="start" font-size="15" font-weight="400" fill="#111">S = nur s88</text>
+<path d="M480 389h34" stroke="#c8452f" stroke-width="12"/>
+<text x="524" y="394" text-anchor="start" font-size="15" font-weight="400" fill="#111">H = Haltebereich, nur s88</text>
+<path d="M730 389h34" stroke="#444" stroke-width="4"/>
+<text x="774" y="394" text-anchor="start" font-size="15" font-weight="400" fill="#111">ohne s88-Kontakt</text>
+</svg>

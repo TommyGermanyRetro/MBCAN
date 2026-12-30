@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" font-family="Segoe UI, Arial, sans-serif">
+<title>Abzweig</title>
+<rect width="960" height="260" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="600" fill="#111">Abzweig</text>
+<path d="M60 80h60m-10 -6l10 6l-10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M60 130H420" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="240.0" y="114" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M1<tspan font-weight="400" fill="#444" font-size="14"> 6 Gleise</tspan></text>
+<path d="M420 130H540M450 130L540 190" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M540 130H900" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="720.0" y="114" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S1</text>
+<path d="M540 190H900" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="720.0" y="174" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S2</text>
+<path d="M30 229h34" stroke="#1f6fd6" stroke-width="12"/>
+<text x="74" y="234" text-anchor="start" font-size="15" font-weight="400" fill="#111">M = Messstelle (s88 und mbc-97)</text>
+<path d="M330 229h34" stroke="#a3a39a" stroke-width="12"/>
+<text x="374" y="234" text-anchor="start" font-size="15" font-weight="400" fill="#111">S = nur s88</text>
+<path d="M480 229h34" stroke="#c8452f" stroke-width="12"/>
+<text x="524" y="234" text-anchor="start" font-size="15" font-weight="400" fill="#111">H = Haltebereich, nur s88</text>
+<path d="M730 229h34" stroke="#444" stroke-width="4"/>
+<text x="774" y="234" text-anchor="start" font-size="15" font-weight="400" fill="#111">ohne s88-Kontakt</text>
+</svg>

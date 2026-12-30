@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" font-family="Segoe UI, Arial, sans-serif">
+<title>Strecke mit drei Blöcken</title>
+<rect width="960" height="250" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="600" fill="#111">Strecke mit drei Blöcken</text>
+<path d="M60 80h60m-10 -6l10 6l-10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M60 150H150" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="105.0" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S1</text>
+<path d="M164 150H330" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="247.0" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M1<tspan font-weight="400" fill="#444" font-size="14"> 6 Gleise</tspan></text>
+<path d="M344 150H410" fill="none" stroke="#c8452f" stroke-width="14"/>
+<text x="377.0" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#a83722">H1</text>
+<path d="M418 141V120" stroke="#111" stroke-width="3"/><circle cx="418" cy="114" r="7" fill="#c8452f" stroke="#111" stroke-width="2"/>
+<text x="235.0" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#111">Block 1</text>
+<path d="M410 150H440" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M440 150H570" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="505.0" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S2</text>
+<path d="M584 150H650" fill="none" stroke="#c8452f" stroke-width="14"/>
+<text x="617.0" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#a83722">H2</text>
+<path d="M658 141V120" stroke="#111" stroke-width="3"/><circle cx="658" cy="114" r="7" fill="#c8452f" stroke="#111" stroke-width="2"/>
+<text x="545.0" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#111">Block 2</text>
+<path d="M650 150H680" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 150H820" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="750.0" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S3</text>
+<path d="M834 150H900" fill="none" stroke="#c8452f" stroke-width="14"/>
+<text x="867.0" y="182" text-anchor="middle" font-size="17" font-weight="600" fill="#a83722">H3</text>
+<path d="M908 141V120" stroke="#111" stroke-width="3"/><circle cx="908" cy="114" r="7" fill="#c8452f" stroke="#111" stroke-width="2"/>
+<text x="790.0" y="128" text-anchor="middle" font-size="15" font-weight="400" fill="#111">Block 3</text>
+<path d="M30 219h34" stroke="#1f6fd6" stroke-width="12"/>
+<text x="74" y="224" text-anchor="start" font-size="15" font-weight="400" fill="#111">M = Messstelle (s88 und mbc-97)</text>
+<path d="M330 219h34" stroke="#a3a39a" stroke-width="12"/>
+<text x="374" y="224" text-anchor="start" font-size="15" font-weight="400" fill="#111">S = nur s88</text>
+<path d="M480 219h34" stroke="#c8452f" stroke-width="12"/>
+<text x="524" y="224" text-anchor="start" font-size="15" font-weight="400" fill="#111">H = Haltebereich, nur s88</text>
+<path d="M730 219h34" stroke="#444" stroke-width="4"/>
+<text x="774" y="224" text-anchor="start" font-size="15" font-weight="400" fill="#111">ohne s88-Kontakt</text>
+</svg>

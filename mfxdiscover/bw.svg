@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1030" font-family="Segoe UI, Arial, sans-serif">
+<title>Bahnbetriebswerk mit Drehscheibe</title>
+<rect width="960" height="1030" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="600" fill="#111">Bahnbetriebswerk mit Drehscheibe</text>
+<text x="30" y="80" text-anchor="start" font-size="17" font-weight="600" fill="#111">Variante A: Stände nur mit s88</text>
+<path d="M60 205H230" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="145.0" y="189" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M1<tspan font-weight="400" fill="#444" font-size="14"> 3 Gleise</tspan></text>
+<path d="M244 205H410" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="327.0" y="189" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S1<tspan font-weight="400" fill="#444" font-size="14"> Behandlung</tspan></text>
+<circle cx="510" cy="205" r="86" fill="#f6f6f4" stroke="#8a8a80" stroke-width="2"/>
+<path d="M410 205H424" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M430 205H590" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="510.0" y="189" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S2<tspan font-weight="400" fill="#444" font-size="14"> Bühne</tspan></text>
+<path d="M480 239h60m-10 -6l10 6l-10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M540 255h-60m10 -6l-10 6l10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M582 158L680 110" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 110H850" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="765.0" y="94" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S3</text>
+<path d="M856 96V124" stroke="#111" stroke-width="6"/>
+<text x="884" y="115" text-anchor="middle" font-size="16" font-weight="600" fill="#111">1</text>
+<path d="M596 205L680 205" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 205H850" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="765.0" y="189" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S4</text>
+<path d="M856 191V219" stroke="#111" stroke-width="6"/>
+<text x="884" y="210" text-anchor="middle" font-size="16" font-weight="600" fill="#111">2</text>
+<path d="M582 252L680 300" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 300H850" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="765.0" y="284" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S5</text>
+<path d="M856 286V314" stroke="#111" stroke-width="6"/>
+<text x="884" y="305" text-anchor="middle" font-size="16" font-weight="600" fill="#111">3</text>
+<rect x="664" y="72" width="240" height="256" rx="8" fill="none" stroke="#8a8a80" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="650" y="322" text-anchor="end" font-size="14" font-weight="400" fill="#444">Lokschuppen</text>
+<path d="M30 346H930" stroke="#d9d9d3" stroke-width="2"/>
+<text x="30" y="390" text-anchor="start" font-size="17" font-weight="600" fill="#111">Variante B: Stände als Messstellen</text>
+<path d="M60 515H230" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="145.0" y="499" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M1<tspan font-weight="400" fill="#444" font-size="14"> 3 Gleise</tspan></text>
+<path d="M244 515H410" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="327.0" y="499" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S1<tspan font-weight="400" fill="#444" font-size="14"> Behandlung</tspan></text>
+<circle cx="510" cy="515" r="86" fill="#f6f6f4" stroke="#8a8a80" stroke-width="2"/>
+<path d="M410 515H424" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M430 515H590" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="510.0" y="499" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S2<tspan font-weight="400" fill="#444" font-size="14"> Bühne</tspan></text>
+<path d="M480 549h60m-10 -6l10 6l-10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M540 565h-60m10 -6l-10 6l10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M582 468L680 420" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 420H850" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="765.0" y="404" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M2<tspan font-weight="400" fill="#444" font-size="14"> 1 bis 2 Gleise</tspan></text>
+<path d="M856 406V434" stroke="#111" stroke-width="6"/>
+<text x="884" y="425" text-anchor="middle" font-size="16" font-weight="600" fill="#111">1</text>
+<path d="M596 515L680 515" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 515H850" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="765.0" y="499" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M3<tspan font-weight="400" fill="#444" font-size="14"> 1 bis 2 Gleise</tspan></text>
+<path d="M856 501V529" stroke="#111" stroke-width="6"/>
+<text x="884" y="520" text-anchor="middle" font-size="16" font-weight="600" fill="#111">2</text>
+<path d="M582 562L680 610" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 610H850" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="765.0" y="594" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M4<tspan font-weight="400" fill="#444" font-size="14"> 1 bis 2 Gleise</tspan></text>
+<path d="M856 596V624" stroke="#111" stroke-width="6"/>
+<text x="884" y="615" text-anchor="middle" font-size="16" font-weight="600" fill="#111">3</text>
+<rect x="664" y="382" width="240" height="256" rx="8" fill="none" stroke="#8a8a80" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="650" y="632" text-anchor="end" font-size="14" font-weight="400" fill="#444">Lokschuppen</text>
+<path d="M30 656H930" stroke="#d9d9d3" stroke-width="2"/>
+<text x="30" y="700" text-anchor="start" font-size="17" font-weight="600" fill="#111">Variante C (empfohlen): Messstelle am Gleis im Freien</text>
+<path d="M60 825H230" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="145.0" y="809" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M1<tspan font-weight="400" fill="#444" font-size="14"> 3 Gleise</tspan></text>
+<path d="M244 825H410" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="327.0" y="809" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S1<tspan font-weight="400" fill="#444" font-size="14"> Behandlung</tspan></text>
+<circle cx="510" cy="825" r="86" fill="#f6f6f4" stroke="#8a8a80" stroke-width="2"/>
+<path d="M410 825H424" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M430 825H590" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="510.0" y="809" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S2<tspan font-weight="400" fill="#444" font-size="14"> Bühne</tspan></text>
+<path d="M480 859h60m-10 -6l10 6l-10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M540 875h-60m10 -6l-10 6l10 6" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M582 778L680 730" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 730H850" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="765.0" y="714" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S3</text>
+<path d="M856 716V744" stroke="#111" stroke-width="6"/>
+<text x="884" y="735" text-anchor="middle" font-size="16" font-weight="600" fill="#111">1</text>
+<path d="M596 825L680 825" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 825H850" fill="none" stroke="#a3a39a" stroke-width="14"/>
+<text x="765.0" y="809" text-anchor="middle" font-size="17" font-weight="600" fill="#55554e">S4</text>
+<path d="M856 811V839" stroke="#111" stroke-width="6"/>
+<text x="884" y="830" text-anchor="middle" font-size="16" font-weight="600" fill="#111">2</text>
+<path d="M582 872L680 940" fill="none" stroke="#444" stroke-width="4"/>
+<path d="M680 940H850" fill="none" stroke="#1f6fd6" stroke-width="14"/>
+<text x="765.0" y="924" text-anchor="middle" font-size="17" font-weight="600" fill="#1a5cb3">M2<tspan font-weight="400" fill="#444" font-size="14"> 1 bis 2 Gleise</tspan></text>
+<path d="M856 926V954" stroke="#111" stroke-width="6"/>
+<text x="884" y="945" text-anchor="middle" font-size="16" font-weight="600" fill="#111">3</text>
+<rect x="664" y="692" width="240" height="166" rx="8" fill="none" stroke="#8a8a80" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="784" y="877" text-anchor="middle" font-size="14" font-weight="400" fill="#444">Lokschuppen</text>
+<text x="765" y="969" text-anchor="middle" font-size="14" font-weight="400" fill="#444">Gleis im Freien</text>
+<path d="M30 999h34" stroke="#1f6fd6" stroke-width="12"/>
+<text x="74" y="1004" text-anchor="start" font-size="15" font-weight="400" fill="#111">M = Messstelle (s88 und mbc-97)</text>
+<path d="M330 999h34" stroke="#a3a39a" stroke-width="12"/>
+<text x="374" y="1004" text-anchor="start" font-size="15" font-weight="400" fill="#111">S = nur s88</text>
+<path d="M480 999h34" stroke="#c8452f" stroke-width="12"/>
+<text x="524" y="1004" text-anchor="start" font-size="15" font-weight="400" fill="#111">H = Haltebereich, nur s88</text>
+<path d="M730 999h34" stroke="#444" stroke-width="4"/>
+<text x="774" y="1004" text-anchor="start" font-size="15" font-weight="400" fill="#111">ohne s88-Kontakt</text>
+</svg>

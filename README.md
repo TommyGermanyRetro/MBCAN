@@ -118,6 +118,10 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 
 # Tagebuch
 
+## 30.12.2026
+
+- Vorschau: [mfxdiscover](mfxdiscover) soll zeigen, welche mfx-Lok in welchem Gleisabschnitt steht, ohne Umbau der Loks
+
 ## 28.12.2026
 
 - [mbcNEO-APP 1.0.2](Generation_4/Software/Android/mbcNEO_APP): Stellpult an der MS2 mit Namen und Symbolen aus CS3-Stand oder Rocrail-Plan, Artikeltyp selbst wählbar, Anleitung mit Bildern

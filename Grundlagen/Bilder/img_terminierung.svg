@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Automatische Terminierung am Busende">
+<rect width="1000" height="400" rx="12" fill="#ffffff"/>
+<text x="250" y="30" text-anchor="middle" font-size="17" font-weight="600" fill="#24292f">OUT belegt: Abschluss aus</text>
+<text x="750" y="30" text-anchor="middle" font-size="17" font-weight="600" fill="#24292f">OUT frei: Abschluss ein</text>
+<polyline points="500,15 500,385" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="30" y="60" width="230" height="300" rx="6" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/>
+<path d="M30,90 v-24 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 z" fill="#2f5fa7"/>
+<text x="145.0" y="81" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Modul</text>
+<text x="50" y="118" text-anchor="start" font-size="14" font-weight="400" fill="#24292f">+5 V</text>
+<polyline points="88,113 115,113" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="115" y="104" width="50" height="18" rx="2" fill="#ffffff" stroke="#24292f" stroke-width="2"/>
+<text x="140" y="138" text-anchor="middle" font-size="13" font-weight="400" fill="#24292f">390 Ω</text>
+<polyline points="165,113 260,113" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="190" cy="113" r="4.5" fill="#24292f"/>
+<polyline points="190,113 190,150" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="115" y="150" width="120" height="52" rx="6" fill="#eceff3" stroke="#8c959f" stroke-width="2"/>
+<text x="175" y="172" text-anchor="middle" font-size="14" font-weight="600" fill="#24292f">Optokoppler</text>
+<text x="175" y="191" text-anchor="middle" font-size="14" font-weight="400" fill="#57606a">sperrt</text>
+<polyline points="235,176 247,176 247,222" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="235,222 259,222" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<text x="225" y="227" text-anchor="end" font-size="13" font-weight="400" fill="#24292f">GND</text>
+<polyline points="135,202 135,245" fill="none" stroke="#8c959f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="126" y="245" width="18" height="46" rx="2" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
+<text x="116" y="273" text-anchor="end" font-size="14" font-weight="600" fill="#8c959f">120 Ω</text>
+<polyline points="135,291 135,310" fill="none" stroke="#8c959f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="100,202 100,202" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="155,202 155,335" fill="none" stroke="#8c959f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="40,310 480,310" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="40,335 480,335" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="135" cy="310" r="4.5" fill="#8c959f"/>
+<circle cx="155" cy="335" r="4.5" fill="#8c959f"/>
+<text x="44" y="304" text-anchor="start" font-size="13" font-weight="400" fill="#57606a">CAN-L</text>
+<text x="44" y="353" text-anchor="start" font-size="13" font-weight="400" fill="#24292f">CAN-H</text>
+<rect x="252" y="105" width="16" height="16" rx="2" fill="#ffffff" stroke="#4b7f52" stroke-width="2"/>
+<text x="274" y="100" text-anchor="start" font-size="13" font-weight="600" fill="#4b7f52">Pin 3 OUT</text>
+<rect x="530" y="60" width="230" height="300" rx="6" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/>
+<path d="M530,90 v-24 a6,6 0 0 1 6,-6 h218 a6,6 0 0 1 6,6 v24 z" fill="#2f5fa7"/>
+<text x="645.0" y="81" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Modul</text>
+<text x="550" y="118" text-anchor="start" font-size="14" font-weight="400" fill="#24292f">+5 V</text>
+<polyline points="588,113 615,113" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="615" y="104" width="50" height="18" rx="2" fill="#ffffff" stroke="#24292f" stroke-width="2"/>
+<text x="640" y="138" text-anchor="middle" font-size="13" font-weight="400" fill="#24292f">390 Ω</text>
+<polyline points="665,113 760,113" fill="none" stroke="#4b7f52" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="690" cy="113" r="4.5" fill="#24292f"/>
+<polyline points="690,113 690,150" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="615" y="150" width="120" height="52" rx="6" fill="#fff3c4" stroke="#c77700" stroke-width="2"/>
+<text x="675" y="172" text-anchor="middle" font-size="14" font-weight="600" fill="#24292f">Optokoppler</text>
+<text x="675" y="191" text-anchor="middle" font-size="14" font-weight="400" fill="#c77700">leitet</text>
+<polyline points="735,176 747,176 747,222" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="735,222 759,222" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<text x="725" y="227" text-anchor="end" font-size="13" font-weight="400" fill="#24292f">GND</text>
+<polyline points="635,202 635,245" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round"/>
+<rect x="626" y="245" width="18" height="46" rx="2" fill="#ffffff" stroke="#b3261e" stroke-width="2"/>
+<text x="616" y="273" text-anchor="end" font-size="14" font-weight="600" fill="#b3261e">120 Ω</text>
+<polyline points="635,291 635,310" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="600,202 600,202" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="655,202 655,335" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="540,310 758,310" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="540,335 758,335" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="635" cy="310" r="4.5" fill="#b3261e"/>
+<circle cx="655" cy="335" r="4.5" fill="#b3261e"/>
+<text x="544" y="304" text-anchor="start" font-size="13" font-weight="400" fill="#57606a">CAN-L</text>
+<text x="544" y="353" text-anchor="start" font-size="13" font-weight="400" fill="#24292f">CAN-H</text>
+<rect x="752" y="105" width="16" height="16" rx="2" fill="#ffffff" stroke="#4b7f52" stroke-width="2"/>
+<text x="774" y="100" text-anchor="start" font-size="13" font-weight="600" fill="#4b7f52">Pin 3 OUT</text>
+<polyline points="268,113 340,113" fill="none" stroke="#4b7f52" stroke-width="3" stroke-linejoin="round"/>
+<rect x="340" y="60" width="140" height="300" rx="6" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/>
+<path d="M340,90 v-24 a6,6 0 0 1 6,-6 h128 a6,6 0 0 1 6,6 v24 z" fill="#2f5fa7"/>
+<text x="410.0" y="81" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">nächstes Modul</text>
+<polyline points="340,113 420,113 420,150" fill="none" stroke="#4b7f52" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="404,150 436,150" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<text x="420" y="170" text-anchor="middle" font-size="13" font-weight="400" fill="#24292f">GND</text>
+<text x="352" y="137" text-anchor="start" font-size="13" font-weight="600" fill="#4b7f52">Pin 3 IN</text>
+<polyline points="340,310 480,310" fill="none" stroke="#6b7280" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="340,335 480,335" fill="none" stroke="#24292f" stroke-width="4" stroke-linejoin="round"/>
+<text x="872" y="225" text-anchor="middle" font-size="14" font-weight="400" fill="#57606a">kein Kabel gesteckt</text>
+</svg>

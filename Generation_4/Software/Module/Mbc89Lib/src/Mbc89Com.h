@@ -35,6 +35,7 @@
 //* Aenderungen:                                                                                  *
 //* V1.0.0 - 26.08.2026 - Nullversion                                                             *
 //* V1.0.1 - 29.08.2026 - KeyBx/GroupY-Konfigkanaele, AVR-/ESP32-Kompilierfixes                   *
+//* V1.1.2 - 01.01.2027 - Gleisdecoder: Magnetartikel 317 bis 320 (Decoder 80) korrigiert         *
 //*************************************************************************************************
 
 #pragma once
@@ -42,7 +43,7 @@
 //###### Start Quellcode Mbc89Com.h ###############################################################
 
 #ifndef _MBC89COM_H_
-#define _MBC89COM_H_     "V1.1.0 - 29.08.2026"
+#define _MBC89COM_H_     "V1.1.2 - 01.01.2027"
 
 #if !defined(__AVR__) && !defined(ESP32)
     #error "Mbc89Lib benoetigt entweder rohe AVR-TWI-/Timer1-/Timer2-/INT0-Register "\

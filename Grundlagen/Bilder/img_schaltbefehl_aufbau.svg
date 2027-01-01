@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" width="1000" height="230" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Aufbau eines Schaltbefehls">
+<rect width="1000" height="230" rx="12" fill="#ffffff"/>
+<rect x="50" y="70" width="100" height="54" rx="0" fill="#e6eefb" stroke="#2f5fa7" stroke-width="2"/>
+<text x="100" y="103" text-anchor="middle" font-size="17" font-weight="600" fill="#2f5fa7">A1</text>
+<text x="100" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Trit 1</text>
+<rect x="150" y="70" width="100" height="54" rx="0" fill="#e6eefb" stroke="#2f5fa7" stroke-width="2"/>
+<text x="200" y="103" text-anchor="middle" font-size="17" font-weight="600" fill="#2f5fa7">A2</text>
+<text x="200" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Trit 2</text>
+<rect x="250" y="70" width="100" height="54" rx="0" fill="#e6eefb" stroke="#2f5fa7" stroke-width="2"/>
+<text x="300" y="103" text-anchor="middle" font-size="17" font-weight="600" fill="#2f5fa7">A3</text>
+<text x="300" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Trit 3</text>
+<rect x="350" y="70" width="100" height="54" rx="0" fill="#e6eefb" stroke="#2f5fa7" stroke-width="2"/>
+<text x="400" y="103" text-anchor="middle" font-size="17" font-weight="600" fill="#2f5fa7">A4</text>
+<text x="400" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Trit 4</text>
+<rect x="450" y="70" width="100" height="54" rx="0" fill="#eceff3" stroke="#57606a" stroke-width="2"/>
+<text x="500" y="103" text-anchor="middle" font-size="17" font-weight="600" fill="#57606a">0</text>
+<text x="500" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Trit 5</text>
+<rect x="550" y="70" width="100" height="54" rx="0" fill="#e8f3ea" stroke="#4b7f52" stroke-width="2"/>
+<text x="600" y="103" text-anchor="middle" font-size="17" font-weight="600" fill="#4b7f52">Lage</text>
+<text x="600" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Trit 6</text>
+<rect x="650" y="70" width="100" height="54" rx="0" fill="#e8f3ea" stroke="#4b7f52" stroke-width="2"/>
+<text x="700" y="103" text-anchor="middle" font-size="17" font-weight="600" fill="#4b7f52">Nr.</text>
+<text x="700" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Trit 7</text>
+<rect x="750" y="70" width="100" height="54" rx="0" fill="#e8f3ea" stroke="#4b7f52" stroke-width="2"/>
+<text x="800" y="103" text-anchor="middle" font-size="17" font-weight="600" fill="#4b7f52">Nr.</text>
+<text x="800" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Trit 8</text>
+<rect x="850" y="70" width="100" height="54" rx="0" fill="#fbe9e7" stroke="#b3261e" stroke-width="2"/>
+<text x="900" y="103" text-anchor="middle" font-size="17" font-weight="600" fill="#b3261e">Strom</text>
+<text x="900" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Trit 9</text>
+<polyline points="55,132 55,142 445,142 445,132" fill="none" stroke="#2f5fa7" stroke-width="2" stroke-linejoin="round"/>
+<text x="250.0" y="162" text-anchor="middle" font-size="15" font-weight="600" fill="#2f5fa7">Decoderadresse 1 … 80</text>
+<polyline points="455,132 455,142 545,142 545,132" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round"/>
+<text x="500.0" y="162" text-anchor="middle" font-size="15" font-weight="600" fill="#57606a">immer 0</text>
+<polyline points="555,132 555,142 845,142 845,132" fill="none" stroke="#4b7f52" stroke-width="2" stroke-linejoin="round"/>
+<text x="700.0" y="162" text-anchor="middle" font-size="15" font-weight="600" fill="#4b7f52">Ausgang: rot/grün und Nr. 1 … 4</text>
+<polyline points="855,132 855,142 945,142 945,132" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round"/>
+<text x="900.0" y="162" text-anchor="middle" font-size="15" font-weight="600" fill="#b3261e">Ein/Aus</text>
+<polyline points="500.0,205 50,205" fill="none" stroke="#24292f" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="49.0,205.0 59.0,210.0 59.0,200.0" fill="#24292f"/>
+<polyline points="500.0,205 950,205" fill="none" stroke="#24292f" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="951.0,205.0 941.0,200.0 941.0,210.0" fill="#24292f"/>
+<text x="500.0" y="198" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">9 Trits = 18 Bit = 1,87 ms</text>
+</svg>

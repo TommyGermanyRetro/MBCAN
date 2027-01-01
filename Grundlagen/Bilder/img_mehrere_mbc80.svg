@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Zwei mbc-80 an einer Zentrale">
+<rect width="1120" height="430" rx="12" fill="#ffffff"/>
+<rect x="30" y="150" width="170" height="110" rx="6" fill="#f7f9fc" stroke="#c77700" stroke-width="2"/>
+<path d="M30,180 v-24 a6,6 0 0 1 6,-6 h158 a6,6 0 0 1 6,6 v24 z" fill="#c77700"/>
+<text x="115.0" y="171" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Zentrale</text>
+<text x="115.0" y="202" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">CS2, CS3</text>
+<text x="115.0" y="222" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">oder MS2</text>
+<rect x="270" y="150" width="190" height="110" rx="6" fill="#f7f9fc" stroke="#c77700" stroke-width="2"/>
+<path d="M270,180 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#c77700"/>
+<text x="365.0" y="171" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Terminal oder Hub</text>
+<text x="365.0" y="202" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">CS: 60125 / 60145</text>
+<text x="365.0" y="222" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">MS2: 60122</text>
+<polyline points="200,205 270,205" fill="none" stroke="#c77700" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="365,150 365,95 540,95" fill="none" stroke="#c77700" stroke-width="3" stroke-linejoin="round"/>
+<rect x="540" y="40" width="190" height="110" rx="6" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/>
+<path d="M540,70 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#2f5fa7"/>
+<text x="635.0" y="61" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">mbc-80 Nr. 1</text>
+<text x="635.0" y="92" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">LinkS88-Kennung 1</text>
+<text x="635.0" y="112" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">eigenes Netzteil</text>
+<polyline points="730,95 800,95" fill="none" stroke="#2f5fa7" stroke-width="5" stroke-linejoin="round"/>
+<rect x="800" y="40" width="290" height="110" rx="6" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/>
+<path d="M800,70 v-24 a6,6 0 0 1 6,-6 h278 a6,6 0 0 1 6,6 v24 z" fill="#2f5fa7"/>
+<text x="945.0" y="61" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">MBCAN-Bus 1</text>
+<text x="945.0" y="92" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">bis zu 100 Module</text>
+<text x="945.0" y="112" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">Rückmelder mit Modulnummer 1 … 93</text>
+<polyline points="365,260 365,325 540,325" fill="none" stroke="#c77700" stroke-width="3" stroke-linejoin="round"/>
+<rect x="540" y="270" width="190" height="110" rx="6" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/>
+<path d="M540,300 v-24 a6,6 0 0 1 6,-6 h178 a6,6 0 0 1 6,6 v24 z" fill="#2f5fa7"/>
+<text x="635.0" y="291" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">mbc-80 Nr. 2</text>
+<text x="635.0" y="322" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">LinkS88-Kennung 2</text>
+<text x="635.0" y="342" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">eigenes Netzteil</text>
+<polyline points="730,325 800,325" fill="none" stroke="#2f5fa7" stroke-width="5" stroke-linejoin="round"/>
+<rect x="800" y="270" width="290" height="110" rx="6" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/>
+<path d="M800,300 v-24 a6,6 0 0 1 6,-6 h278 a6,6 0 0 1 6,6 v24 z" fill="#2f5fa7"/>
+<text x="945.0" y="291" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">MBCAN-Bus 2</text>
+<text x="945.0" y="322" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">bis zu 100 Module</text>
+<text x="945.0" y="342" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">Rückmelder mit Modulnummer 1 … 93</text>
+<text x="445" y="86" text-anchor="middle" font-size="14" font-weight="600" fill="#c77700">CAN</text>
+<text x="445" y="345" text-anchor="middle" font-size="14" font-weight="600" fill="#c77700">CAN</text>
+</svg>

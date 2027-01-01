@@ -214,8 +214,8 @@ const char* wifisetup_3 = R"=====(
 	  <i>
 	  Weitere Informationen unter
 	  </i>
-          <a href='https://www.mbcan.net' style='color: #32C5FF'>
-            mbcan.net
+          <a href='https://github.com/TommyGermanyRetro/MBCAN' style='color: #32C5FF'>
+            github.com/TommyGermanyRetro/MBCAN
           </a>
         </p>
       </form>

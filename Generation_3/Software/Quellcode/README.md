@@ -32,7 +32,7 @@ Für eine eigene ISP-Datei werden das HEX der Firmware und das HEX des Bootloade
 
 ## Zuordnung zu den HEX-Dateien
 
-Alle HEX-Dateien unter Generation_3/Software wurden am 23.12.2026 aus den Quellen in diesem Ordner neu übersetzt (Atmel-Toolchain 3.6.2, Konfiguration `Debug`). Ein Build des jeweiligen Projekts ergibt die Firmware Byte für Byte.
+Alle HEX-Dateien unter Generation_3/Software wurden am 23.12.2026 aus den Quellen in diesem Ordner neu übersetzt (Atmel-Toolchain 3.6.2, Konfiguration `Debug`). Die Dateien zum mbc-89 stammen vom 01.01.2027. Ein Build des jeweiligen Projekts ergibt die Firmware Byte für Byte.
 
 | HEX-Datei | Projekt |
 | --- | --- |
@@ -51,7 +51,7 @@ Alle HEX-Dateien unter Generation_3/Software wurden am 23.12.2026 aus den Quelle
 | mbc_87_19_11_17_3_00 | mbc_87_19_11_17_3_00 |
 | mbc_88_18_03_29_2_16 | mbc_88_18_03_29_2_16 |
 | mbc_88_24_01_06_1_00 | mbc_88_24_01_06_1_00 |
-| mbc_89_22_03_01_2_16 | mbc_89_22_03_01_2_16 |
+| mbc_89_22_03_01_2_17 | mbc_89_22_03_01_2_17 |
 | mbc_90_18_03_04_2_16 | mbc_90_18_03_04_2_16 |
 | mbc_90_23_11_25_1_00 | mbc_90_23_11_25_1_00 |
 | mbc_91_24_04_01_1_01 | mbc_91_24_04_01_1_01 |

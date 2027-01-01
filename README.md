@@ -3,15 +3,20 @@
 
 # MBCAN
 
-Herzlich willkommen auf meinen GITHUB-Seiten zum Projekt "MBCAN". Bis Ende 2025 hatte ich noch eine Website mit allen Infos rund um das Projekt. Die Pflege war aber mehr als aufwändig, und so habe ich sie geschlossen. Außerdem war das Projekt zu diesem Zeitpunkt bereits 18 Jahre alt. Also Zeit, es abzuschließen und Neues auszuprobieren.
+Herzlich willkommen auf meinen GitHub-Seiten zum Projekt „MBCAN“. Seit 2007 entwickle ich Module, die eine Märklin-Modelleisenbahn über den CAN-Bus steuern, schalten und überwachen. Bis Ende 2025 gab es dazu eine eigene Website. Die Pflege war mehr als aufwändig, deshalb habe ich sie geschlossen. Eigentlich wollte ich das Projekt damit abschließen.
 
-Damit der letzte Stand der Unterlagen nicht verloren geht, habe ich ein eigenes Git erstellt, auf dem die Downloads der ehemaligen Website und die Quellcodes der Firmware abgelegt sind (<a href="https://github.com/TommyGermanyRetro/MBCAN/tree/main/Generation_3">Generation_3 hier im Git</a>, Quellcodes unter [Generation_3/Software/Quellcode](Generation_3/Software/Quellcode)).
+Es kam anders: Moderne Prozessoren wie ESP32 und RP2040 und die Arbeit mit der KI Claude haben mir neue Motivation gegeben. Heute findet ihr hier alles zu MBCAN an einem Ort:
 
-Durch die Beschäftigung mit moderneren Prozessoren wie ESP32 und RP2040 habe ich neue Motivation für das Projekt gefunden und portiere gerade die 3. Generation Arduino IDE tauglich auf die Prozessoren ATMEGA644P (wie bei der 3. Generation), den ESP32-C3, den Waveshare RP2040 Zero und den RP RP2040 Pi Pico. Diese Versionen bezeichne ich als 4. Generation.
+- **[Anschlusskonzepte](Anschlusskonzepte/README.md) und [Grundlagen](Grundlagen/README.md):** wie die Module angeschlossen werden und wie sie funktionieren, der beste Einstieg
+- **[Generation 4](Generation_4):** elf Module für die Arduino IDE, mit Schaltplänen, Platinenlayouts und Bedienungsanleitungen. Alle laufen auf dem ATmega644P, für das mbc-80 gibt es auch Platinen mit ESP32-C3 und RP2040 Zero.
+- **[Parametriercenter](Generation_4/Software/Tools):** Einstellen der Module und Firmwareupdate über den CAN-Bus
+- **[Android-Apps](Generation_4/Software/Android):** mbc89-APP und mbcNEO-APP zum Fahren und Schalten mit Tablet oder Smartphone
+- **[Generation 3](Generation_3):** der letzte Stand der ehemaligen Website mit Hardware, Firmware, Quellcodes und Anleitungen
+- **[Generation 2](Generation_2/README.md):** vier frühe Module mit ATmega8 aus den Jahren 2010 bis 2012
+- **[mfxdiscover](mfxdiscover):** Vorschau auf ein neues Projekt, das zeigen soll, welche mfx-Lok in welchem Gleisabschnitt steht
+- **[Historie](Historie/README.md):** wie aus einer eigenen Digitalzentrale die heutigen Module wurden, mit den früheren Bedeutungen der Modulnummern
 
-Passend gibt es ein erweitertes Parametriercenter, welches auch das Firmwareupdate der neuen Prozessoren über den CAN-Bus ermöglicht. Dazu wird die OTA-Funktionalität genutzt. Für den mbc80 gibt es neben der ATMEGA644P-Version die Eagle-Daten für den ESP32-C3 und den RP2040 Zero unter [Generation_4/Hardware](Generation_4/Hardware). Nur die Bedienungsanleitungen und Warenkörbe, die ich früher mal geschrieben habe, wird es nicht mehr geben.
-
-Solltet ihr Spaß an der Weiterentwicklung auf Basis dieser Sketche haben seid ihr gerne eingeladen, den Sourcecode fleißig zu nutzen und zu experimentieren.
+Fertige Bausätze und Warenkörbe biete ich nicht an. Ihr seid aber herzlich eingeladen, alles nachzubauen, zu verändern und weiterzuentwickeln. Was dabei erlaubt ist, steht unter [Lizenz](#5--lizenz).
 
 Bleibt gesund,<br>
 Thomas
@@ -50,6 +55,8 @@ MBCAN verbindet Schalt-, Melde- und Boostermodule über einen eigenen CAN-Bus mi
 - Das Buskabel führt neben den Daten auch die 18-V-Versorgung. Die meisten Module haben zusätzlich eine Buchse für ein eigenes Netzteil.
 - Der Booster mbc-93 braucht einen eigenen Trafo.
 - Das Gleissignal (TRACK) der Zentrale wird am Hub mbc-95 eingespeist und über das Buskabel an die Booster mbc-93 weitergegeben. Alternativ wird es direkt am mbc-93 eingespeist.
+
+Wie Zentralen, Booster, Weichen, Signale und Gleise angeschlossen werden, zeigt die Seite [Anschlusskonzepte](Anschlusskonzepte/README.md). Wie Bus, Rückmeldung, Gleissignal und Firmwareupdate funktionieren, erklären die [Grundlagen](Grundlagen/README.md). Einen Überblick über das ganze Projekt gibt der [Flyer](Grundlagen/mbc_verstehen_flyer.pdf) (PDF, 88 Seiten).
 
 ## 2.  Portierungshistorie
 
@@ -116,7 +123,95 @@ Fremdbestandteile (MightyCore-Dateien, die 8x8-Zeichensatztabelle des SSD1306-Tr
 
 **Haftungsausschluss:** Alle Inhalte dieses Repositorys werden ohne Mängelgewähr ("wie besehen") und ohne jede Gewährleistung bereitgestellt. Nachbau, Anschluss und Nutzung der Hardware und Software erfolgen auf eigene Gefahr. Soweit gesetzlich zulässig, übernimmt der Autor keine Haftung für Schäden an Modellbahnanlagen, Zentralen, Decodern, Fahrzeugen, Rechnern, sonstigen Geräten oder Daten sowie für sonstige Verluste, die aus der Nutzung entstehen. Die Haftungsausschlüsse in [LICENSE.txt](LICENSE.txt) und [LICENSE-CERN-OHL-S-2.0.txt](LICENSE-CERN-OHL-S-2.0.txt) gelten uneingeschränkt.
 
+## 6.  Quellen
+
+Auf diesen Unterlagen und Fundstellen baut MBCAN auf. Sie sind nur als Text genannt, mit dem Stand, der bei der Arbeit vorlag.
+
+**Märklin: Protokolle, Anleitungen und Zeitschriften**
+
+- Märklin: „Kommunikationsprotokoll CAN transportierbar über Ethernet“ (CS2-CAN-Protokoll), Version 1.0 und Version 2.0 vom 07.02.2012
+- Märklin: „Einstieg in Märklin Digital“, Märklin-Sachbuch 0308, 1994
+- Märklin: Bedienungsanleitungen zur Central Station 2 und zur Mobile Station 60653
+- Märklin: „Central Station 3 – Kurzanleitung ab Softwareversion 2.5“ und CS3-Hilfe „Erweiterte Funktionalitäten der Ereignisse“, 2018
+- Märklin: Anleitung zu den Lichtsignalen 76471 bis 76494
+- Märklin: Produktangaben zu 60122, 60125 und 60145
+- Märklin Magazin: Beiträge zur Central Station 3 und zu Signalen aus den Jahren 2017 bis 2019, darunter „CS3 praktisch einsetzen“ und „Lust auf Signale“
+
+**Gleissignal (Motorola-Format), Adressen und I²C-Bus**
+
+- Froitzheim: „Digitale Modellbahnsteuerung mit einem PC“, Abschnitt Signalerzeugung, veröffentlicht auf den Internetseiten von M. Grafe
+- Märklin: „Einstieg in Märklin Digital“, siehe oben
+- „Märklin Digital – Einführung“ und „Adressen und Daten“, CMs Digital-Homepage, Stand 1999
+- Walter Fiedler: „Datenübertragung auf dem I2C-Bus“, veröffentlicht auf Dr. Königs Märklin-Digital-Page
+- Viessmann: Gebrauchsanleitung zum Multiplexer 5229 für Lichtsignale
+
+**mfx**
+
+- Stefan Krauß: „Beschreibung des mfx-Schienenformats“, Version 1.0 von 2009 (mit Rainer Müller, Mike F. Schwarzer, Knut Schwichtenberg und Erwin Stegmaier) und Version 2.3 von 2017
+- Stefan Krauß: „Gleisbox als Zentrale“, 2016
+- Rainer Müller: mfx-Rückmeldeempfänger, 2022
+- Daniel Sigg: Beiträge zur mfx-RDS-Rückmeldung, 2026
+- persmodelrailroad.net: Schaltungsprinzip der mfx-Rückmeldung am Booster (mbc-82 und mbc-98)
+- Stummiforum: Themen „Besetzt-Melder anhand mfx“ und „mfx-Rückmeldung, wie wird die erzeugt“
+
+**CAN-Bus, Mikrocontroller und Bauteile**
+
+- Atmel: Datenblatt „ATmega644P – 8-bit AVR“, 2008
+- Microchip: Datenblatt „MCP2515 – Stand-Alone CAN Controller With SPI Interface“, 2003 und spätere Ausgabe DS20001801J
+- Dallas Semiconductor: Datenblatt DS1820
+- Microchip: Datenblätter 24LC1024 und 25LC1024; Winbond: Datenblatt W25Q64
+- kreatives-chaos.com: Artikel zum CAN-Bus
+- mikrocontroller.net: Artikel und Forum
+- Christian Laguigner: Programmieren der MBCAN-Module über den Arduino
+
+**Zentralen, Loklisten und Steuerungsprogramme**
+
+- modellbahn.mahrer.net: Beiträge zum Märklin-CAN
+- GBert: Projekt „railroad“ mit „can2udp“ auf GitHub
+- Mittelleiter-Magazin: „Loklisten oder wie speichern Modellbahnzentralen die Triebfahrzeuginformationen?“
+- stayathome.ch: Seiten zur Central Station 2 und Mobile Station 2
+- Dokumentationen zu Rocrail und RailControl
+
+**Bücher und Programmierung**
+
+- Schmitt: „Mikrocomputertechnik mit Controllern der Atmel AVR-RISC-Familie“, 2008
+- Luis: „C/C++ – Das komplette Programmierwissen für Studium und Job“, 2004
+- Wolff: „HTML5 und CSS3 – Das umfassende Handbuch“, 2016
+- SelfHTML: Anleitung zur Bildergalerie, 2018
+- techtutorialsx.com und arduino.cc: Beispiele zum ESP8266
+
+**Fremde Programmteile, Bibliotheken und Werkzeuge**
+
+- Bootloader der 3. Generation: beruht auf einem Bootloader von mikrocontroller.net
+- Ansteuerung des Sensors AS5600: Christian Laguigner, 2022
+- 8x8-Zeichensatztabelle des SSD1306-Treibers: aus fremder Quelle
+- Arduino-Umgebung mit MightyCore (MCUdude), arduino-pico, arduino-esp32, dem ESP8266-Kern und der Bibliothek ESP32Servo
+- Android-Apps: Kotlin, AndroidX und Jetpack Compose
+- Werkzeuge: Eagle (CadSoft), Atmel Studio, Microsoft Visual Studio, Claude (Anthropic)
+
+**Bilder und Schriften**
+
+- Schrift „Digit“: paldave, veröffentlicht auf dafont.com
+- märklin-Schriftzug: Wikimedia Commons
+- „Lokbilder für die Central Station 2“: stayathome.ch, nur in Bildschirmfotos zu sehen
+- Lokbilder, Gleisbild- und Funktionssymbole einer Märklin Central Station 3, nur in Bildschirmfotos zu sehen
+
+**Hinweis zu fremden Inhalten:** Für die genannten Quellen und für alle Internetseiten, auf die dieses Repository an anderer Stelle verweist, sind allein deren Autoren und Anbieter verantwortlich. Auf Inhalt, Richtigkeit, Verfügbarkeit und spätere Änderungen hat der Autor von MBCAN keinen Einfluss. Er macht sich diese Inhalte nicht zu eigen und übernimmt dafür, soweit gesetzlich zulässig, keine Gewähr und keine Haftung. Quellen und Verweise werden nicht laufend überprüft; Fundstellen können sich geändert haben oder nicht mehr bestehen. Die Rechte an den Quellen liegen bei ihren Urhebern, genannte Marken gehören ihren Inhabern. Die Nennung bedeutet keine Zusammenarbeit mit den Genannten und keine Empfehlung durch sie. Die Liste erhebt keinen Anspruch auf Vollständigkeit; Hinweise auf fehlende Quellen werden gern ergänzt. Im Übrigen gilt der Haftungsausschluss in Abschnitt 5.
+
 # Tagebuch
+
+## 01.01.2027
+
+- Neu: [Anschlusskonzepte](Anschlusskonzepte/README.md) mit Anschlussbildern zu den Modulen, nach Aufgaben geordnet
+- Neu: [Grundlagen](Grundlagen/README.md) zu Stecker und Bus, mehreren mbc-80, Gleissignal, Rocrail und Firmwareupdate
+- Neu: [Historie](Historie/README.md) mit den Generationen 1 und 2 und den Modulnummern im Wandel
+- Neu: [Generation 2](Generation_2/README.md) mit Schaltplänen, Platinen, Quellcodes und HEX-Dateien zu mbc-80, mbc-83, mbc-84 und mbc-88
+- [Flyer](Grundlagen/mbc_verstehen_flyer.pdf) korrigiert: Anschluss mehrerer mbc-80 an CS2/CS3 und MS2, Anzahl der Rückmeldekontakte, Internetadresse
+- [mbc-90 ac](Generation_4/Hardware/mbc_90_ATMEGA644P_23_11_25_ac) und [mbc-90 dc](Generation_4/Hardware/mbc_90_ATMEGA644P_23_11_25_dc): Platine korrigiert, der automatische Busabschluss war nicht mit Masse verbunden
+- [Mbc89Lib](Generation_4/Software/Module/Mbc89Lib) 1.1.2: Magnetartikel 317 bis 320 (Decoder 80) werden vom Gleis richtig übersetzt
+- mbc-89, Generation 3, Firmware 2.17: dieselbe Korrektur im [Quellcode](Generation_3/Software/Quellcode/mbc_89_22_03_01_2_17) und in den HEX-Dateien ([ISP](Generation_3/Software/mbc_89_22_03_01_isp.zip), [Upgrade](Generation_3/Software/mbc_89_22_03_01_upgrade.zip))
+- Neuer Abschnitt: Quellen
+- Bedienungsanleitungen, Flyer und Parametriercenter 3.1.0.0: Nutzungshinweise an die Lizenzen dieses Repositorys angepasst, Installationspaket neu erstellt
 
 ## 30.12.2026
 

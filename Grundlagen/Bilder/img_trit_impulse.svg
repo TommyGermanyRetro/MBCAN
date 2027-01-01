@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Impulsformen der drei Trit-Werte">
+<rect width="1000" height="350" rx="12" fill="#ffffff"/>
+<text x="165" y="65" text-anchor="end" font-size="16" font-weight="600" fill="#24292f">Trit „0“</text>
+<polyline points="200,41 245,41 245,75 560,75 560,41 605,41 605,75 920,75" fill="none" stroke="#2f5fa7" stroke-width="3" stroke-linejoin="round"/>
+<text x="165" y="137" text-anchor="end" font-size="16" font-weight="600" fill="#24292f">Trit „1“</text>
+<polyline points="200,113 515,113 515,147 560,147 560,113 875,113 875,147 920,147" fill="none" stroke="#2f5fa7" stroke-width="3" stroke-linejoin="round"/>
+<text x="165" y="209" text-anchor="end" font-size="16" font-weight="600" fill="#24292f">Trit „offen“</text>
+<polyline points="200,185 515,185 515,219 560,219 560,185 605,185 605,219 920,219" fill="none" stroke="#2f5fa7" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="200,25 200,320" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="560,25 560,275" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="920,25 920,320" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<polyline points="380.0,268 200,268" fill="none" stroke="#24292f" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="199.0,268.0 209.0,273.0 209.0,263.0" fill="#24292f"/>
+<polyline points="380.0,268 560,268" fill="none" stroke="#24292f" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="561.0,268.0 551.0,263.0 551.0,273.0" fill="#24292f"/>
+<text x="380.0" y="261" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">1 Bit = 104 µs</text>
+<polyline points="740.0,268 560,268" fill="none" stroke="#24292f" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="559.0,268.0 569.0,273.0 569.0,263.0" fill="#24292f"/>
+<polyline points="740.0,268 920,268" fill="none" stroke="#24292f" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="921.0,268.0 911.0,263.0 911.0,273.0" fill="#24292f"/>
+<text x="740.0" y="261" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">1 Bit = 104 µs</text>
+<polyline points="560.0,308 200,308" fill="none" stroke="#24292f" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="199.0,308.0 209.0,313.0 209.0,303.0" fill="#24292f"/>
+<polyline points="560.0,308 920,308" fill="none" stroke="#24292f" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="921.0,308.0 911.0,303.0 911.0,313.0" fill="#24292f"/>
+<text x="560.0" y="301" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">1 Trit = 2 Bit = 208 µs</text>
+</svg>

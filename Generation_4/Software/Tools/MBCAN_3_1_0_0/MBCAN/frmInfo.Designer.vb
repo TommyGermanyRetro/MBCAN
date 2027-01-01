@@ -137,7 +137,7 @@ Partial Class frmInfo
         Me.LabelAnwendung.Name = "LabelAnwendung"
         Me.LabelAnwendung.Size = New System.Drawing.Size(260, 50)
         Me.LabelAnwendung.TabIndex = 0
-        Me.LabelAnwendung.Text = "Nur für den privaten Gebrauch"
+        Me.LabelAnwendung.Text = "Freie Nutzung nach MIT-Lizenz, ohne Gewähr"
         Me.LabelAnwendung.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'PictureBox1

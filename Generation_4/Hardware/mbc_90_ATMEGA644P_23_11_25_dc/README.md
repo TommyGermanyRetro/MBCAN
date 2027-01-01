@@ -20,6 +20,8 @@ Firmware: [Mbc90Lib](../../Software/Module/Mbc90Lib)
 
 ![mbc-90 dc Platine](img_mbc_90_dc_platine.jpg)
 
+> **Hinweis für Platinen, die vor dem 01.01.2027 gefertigt wurden:** Pin 2 des Optokopplers OK101 ist dort nicht mit Masse verbunden. Der automatische Busabschluss bleibt deshalb ausgeschaltet, wenn das Modul am Ende des Busses sitzt. Abhilfe schafft eine Drahtbrücke auf der Lötseite von Pin 2 des OK101 zur Masse. Die Eagle-Dateien in diesem Ordner sind bereits korrigiert.
+
 ## Schaltplan
 
 [![mbc-90 dc Schaltplan Blatt 1](img_mbc_90_dc_schaltplan_blatt_1.png)](mbc_90_23_11_25_dc_blatt_1.pdf)

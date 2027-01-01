@@ -11,6 +11,7 @@
 //* Aenderungen:                                                                                  *
 //* V1.0.0 - 26.08.2026 - Nullversion                                                             *
 //* V1.0.1 - 29.08.2026 - KeyBx/GroupY-Konfigkanaele, AVR-/ESP32-Kompilierfixes                   *
+//* V1.1.2 - 01.01.2027 - Gleisdecoder: Magnetartikel 317 bis 320 (Decoder 80) korrigiert         *
 //*************************************************************************************************
 
 //###### Start Quellcode Mbc89Com.cpp #############################################################
@@ -3504,6 +3505,10 @@
         switch (trit1) { case 1: trackAddr += 6;  break; case 3: trackAddr += 3;  break; }
         switch (trit2) { case 1: trackAddr += 18; break; case 3: trackAddr += 9;  break; }
         switch (trit3) { case 1: trackAddr += 54; break; case 3: trackAddr += 27; break; }
+
+        // Decoder 80 wird im Motorola-Format als Adresse 0 uebertragen
+
+        if (trackAddr == 0) trackAddr = 80;
 
         trackAddr = (uint16_t) ((trackAddr - 1) << 2);
         trackAddr += 0x3000;

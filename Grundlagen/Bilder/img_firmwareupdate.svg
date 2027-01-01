@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Ablauf des Firmwareupdates">
+<rect width="1120" height="300" rx="12" fill="#ffffff"/>
+<rect x="30" y="90" width="225" height="90" rx="6" fill="#f7f9fc" stroke="#4b7f52" stroke-width="2"/>
+<path d="M30,120 v-24 a6,6 0 0 1 6,-6 h213 a6,6 0 0 1 6,6 v24 z" fill="#4b7f52"/>
+<text x="142.5" y="111" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Parametriercenter</text>
+<text x="142.5" y="142" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">zerlegt die HEX-Datei</text>
+<text x="142.5" y="162" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">in Seiten zu 256 Byte</text>
+<polyline points="255,135 305,135" fill="none" stroke="#2f5fa7" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="306.0,135.0 296.0,130.0 296.0,140.0" fill="#2f5fa7"/>
+<rect x="305" y="90" width="225" height="90" rx="6" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/>
+<path d="M305,120 v-24 a6,6 0 0 1 6,-6 h213 a6,6 0 0 1 6,6 v24 z" fill="#2f5fa7"/>
+<text x="417.5" y="111" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Modul, Firmware läuft</text>
+<text x="417.5" y="142" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">schreibt jede Seite</text>
+<text x="417.5" y="162" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">ins externe EEPROM</text>
+<polyline points="530,135 580,135" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="581.0,135.0 571.0,130.0 571.0,140.0" fill="#24292f"/>
+<rect x="580" y="90" width="225" height="90" rx="6" fill="#f7f9fc" stroke="#c77700" stroke-width="2"/>
+<path d="M580,120 v-24 a6,6 0 0 1 6,-6 h213 a6,6 0 0 1 6,6 v24 z" fill="#c77700"/>
+<text x="692.5" y="111" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Externes EEPROM</text>
+<text x="692.5" y="142" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">25LC1024</text>
+<text x="692.5" y="162" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">hält neue Firmware</text>
+<polyline points="805,135 855,135" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="856.0,135.0 846.0,130.0 846.0,140.0" fill="#24292f"/>
+<rect x="855" y="90" width="225" height="90" rx="6" fill="#f7f9fc" stroke="#2f5fa7" stroke-width="2"/>
+<path d="M855,120 v-24 a6,6 0 0 1 6,-6 h213 a6,6 0 0 1 6,6 v24 z" fill="#2f5fa7"/>
+<text x="967.5" y="111" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Bootloader</text>
+<text x="967.5" y="142" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">prüft, programmiert</text>
+<text x="967.5" y="162" text-anchor="middle" font-size="14" font-weight="400" fill="#24292f">und startet</text>
+<text x="280" y="80" text-anchor="middle" font-size="14" font-weight="600" fill="#2f5fa7">CAN</text>
+<polyline points="417,180 417,240 967,240 967,180" fill="none" stroke="#24292f" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="967.0,179.0 972.0,189.0 962.0,189.0" fill="#24292f"/>
+<text x="692" y="230" text-anchor="middle" font-size="15" font-weight="400" fill="#24292f">Neustart nach Freigabe im Parametriercenter</text>
+</svg>

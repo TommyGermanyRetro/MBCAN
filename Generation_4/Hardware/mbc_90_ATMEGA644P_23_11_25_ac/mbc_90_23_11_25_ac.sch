@@ -15709,6 +15709,7 @@ Low profile connectors, straight&lt;p&gt;
 <junction x="250.825" y="144.78"/>
 <junction x="245.745" y="116.84"/>
 <junction x="250.825" y="116.84"/>
+<pinref part="OK101" gate="A" pin="AC2"/>
 </segment>
 </net>
 <net name="+5V" class="0">

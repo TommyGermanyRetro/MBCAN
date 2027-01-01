@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Belegung der RJ45-Buchsen IN und OUT">
+<rect width="1000" height="360" rx="12" fill="#ffffff"/>
+<rect x="60" y="235" width="210" height="80" rx="6" fill="#f7f9fc" stroke="#24292f" stroke-width="3"/>
+<text x="165" y="300" text-anchor="middle" font-size="18" font-weight="600" fill="#24292f">IN</text>
+<rect x="74" y="240" width="14" height="28" rx="2" fill="#8b4a13" stroke="#8b4a13" stroke-width="1"/>
+<polyline points="81,240 81,40 295,40" fill="none" stroke="#8b4a13" stroke-width="3" stroke-linejoin="round"/>
+<text x="303" y="45" text-anchor="start" font-size="15" font-weight="600" fill="#8b4a13">1  TRACK BRAUN</text>
+<rect x="98" y="240" width="14" height="28" rx="2" fill="#b3261e" stroke="#b3261e" stroke-width="1"/>
+<polyline points="105,240 105,63 295,63" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round"/>
+<text x="303" y="68" text-anchor="start" font-size="15" font-weight="600" fill="#b3261e">2  TRACK ROT</text>
+<rect x="122" y="240" width="14" height="28" rx="2" fill="#2f5fa7" stroke="#2f5fa7" stroke-width="1"/>
+<polyline points="129,240 129,86 295,86" fill="none" stroke="#2f5fa7" stroke-width="3" stroke-linejoin="round"/>
+<text x="303" y="91" text-anchor="start" font-size="15" font-weight="600" fill="#2f5fa7">3  GND</text>
+<rect x="146" y="240" width="14" height="28" rx="2" fill="#2f5fa7" stroke="#2f5fa7" stroke-width="1"/>
+<polyline points="153,240 153,109 295,109" fill="none" stroke="#2f5fa7" stroke-width="3" stroke-linejoin="round"/>
+<text x="303" y="114" text-anchor="start" font-size="15" font-weight="600" fill="#2f5fa7">4  GND</text>
+<rect x="170" y="240" width="14" height="28" rx="2" fill="#2f5fa7" stroke="#2f5fa7" stroke-width="1"/>
+<polyline points="177,240 177,132 295,132" fill="none" stroke="#2f5fa7" stroke-width="3" stroke-linejoin="round"/>
+<text x="303" y="137" text-anchor="start" font-size="15" font-weight="600" fill="#2f5fa7">5  GND</text>
+<rect x="194" y="240" width="14" height="28" rx="2" fill="#d9a300" stroke="#d9a300" stroke-width="1"/>
+<polyline points="201,240 201,155 295,155" fill="none" stroke="#d9a300" stroke-width="3" stroke-linejoin="round"/>
+<text x="303" y="160" text-anchor="start" font-size="15" font-weight="600" fill="#8a6800">6  18 V DC</text>
+<rect x="218" y="240" width="14" height="28" rx="2" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<polyline points="225,240 225,178 295,178" fill="none" stroke="#6b7280" stroke-width="3" stroke-linejoin="round"/>
+<text x="303" y="183" text-anchor="start" font-size="15" font-weight="600" fill="#6b7280">7  CAN-L</text>
+<rect x="242" y="240" width="14" height="28" rx="2" fill="#24292f" stroke="#24292f" stroke-width="1"/>
+<polyline points="249,240 249,201 295,201" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<text x="303" y="206" text-anchor="start" font-size="15" font-weight="600" fill="#24292f">8  CAN-H</text>
+<rect x="560" y="235" width="210" height="80" rx="6" fill="#f7f9fc" stroke="#24292f" stroke-width="3"/>
+<text x="665" y="300" text-anchor="middle" font-size="18" font-weight="600" fill="#24292f">OUT</text>
+<rect x="574" y="240" width="14" height="28" rx="2" fill="#8b4a13" stroke="#8b4a13" stroke-width="1"/>
+<polyline points="581,240 581,40 795,40" fill="none" stroke="#8b4a13" stroke-width="3" stroke-linejoin="round"/>
+<text x="803" y="45" text-anchor="start" font-size="15" font-weight="600" fill="#8b4a13">1  TRACK BRAUN</text>
+<rect x="598" y="240" width="14" height="28" rx="2" fill="#b3261e" stroke="#b3261e" stroke-width="1"/>
+<polyline points="605,240 605,63 795,63" fill="none" stroke="#b3261e" stroke-width="3" stroke-linejoin="round"/>
+<text x="803" y="68" text-anchor="start" font-size="15" font-weight="600" fill="#b3261e">2  TRACK ROT</text>
+<rect x="622" y="240" width="14" height="28" rx="2" fill="#4b7f52" stroke="#4b7f52" stroke-width="1"/>
+<polyline points="629,240 629,86 795,86" fill="none" stroke="#4b7f52" stroke-width="3" stroke-linejoin="round"/>
+<text x="803" y="91" text-anchor="start" font-size="15" font-weight="600" fill="#4b7f52">3  Terminierung</text>
+<rect x="646" y="240" width="14" height="28" rx="2" fill="#2f5fa7" stroke="#2f5fa7" stroke-width="1"/>
+<polyline points="653,240 653,109 795,109" fill="none" stroke="#2f5fa7" stroke-width="3" stroke-linejoin="round"/>
+<text x="803" y="114" text-anchor="start" font-size="15" font-weight="600" fill="#2f5fa7">4  GND</text>
+<rect x="670" y="240" width="14" height="28" rx="2" fill="#2f5fa7" stroke="#2f5fa7" stroke-width="1"/>
+<polyline points="677,240 677,132 795,132" fill="none" stroke="#2f5fa7" stroke-width="3" stroke-linejoin="round"/>
+<text x="803" y="137" text-anchor="start" font-size="15" font-weight="600" fill="#2f5fa7">5  GND</text>
+<rect x="694" y="240" width="14" height="28" rx="2" fill="#d9a300" stroke="#d9a300" stroke-width="1"/>
+<polyline points="701,240 701,155 795,155" fill="none" stroke="#d9a300" stroke-width="3" stroke-linejoin="round"/>
+<text x="803" y="160" text-anchor="start" font-size="15" font-weight="600" fill="#8a6800">6  18 V DC</text>
+<rect x="718" y="240" width="14" height="28" rx="2" fill="#6b7280" stroke="#6b7280" stroke-width="1"/>
+<polyline points="725,240 725,178 795,178" fill="none" stroke="#6b7280" stroke-width="3" stroke-linejoin="round"/>
+<text x="803" y="183" text-anchor="start" font-size="15" font-weight="600" fill="#6b7280">7  CAN-L</text>
+<rect x="742" y="240" width="14" height="28" rx="2" fill="#24292f" stroke="#24292f" stroke-width="1"/>
+<polyline points="749,240 749,201 795,201" fill="none" stroke="#24292f" stroke-width="3" stroke-linejoin="round"/>
+<text x="803" y="206" text-anchor="start" font-size="15" font-weight="600" fill="#24292f">8  CAN-H</text>
+</svg>

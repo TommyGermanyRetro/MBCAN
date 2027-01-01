@@ -6,7 +6,7 @@
 //* Autor:				Dr.-Ing. Thomas Wiesner									*
 //* Dateiname:			mbc_hw_intern.c											*
 //* Erstelldatum:		04.03.2010												*
-//* Aenderungen:		---														*
+//* Aenderungen:		01.01.2027													*
 //*******************************************************************************
 
 #include "mbc_lib.h"
@@ -398,10 +398,10 @@ unsigned char mbc_adc_init()
 	
 	// Initialisiere ADC
 	// 1-Shot-Wandlung, Teiler 128, Interrupt freigegeben
-	// Input auf PC3, Interne 2,56-V-Referenz
+	// Input auf PC3, Referenz AREF (+5 V)
 
 		ADCSRA = 0x8f;
-		ADMUX  = 0xc3;
+		ADMUX  = 0x03;
 
 	#endif
 
@@ -434,6 +434,10 @@ unsigned char mbc_adc_init()
 
 unsigned int mbc_adc_read_vspg()
 {
+	#ifdef _AVR_IOM8_H_
+		unsigned int vspg;
+	#endif
+
 	// Flag zuruecksetzen
 	
 	f_adc.ready = 0;
@@ -442,7 +446,14 @@ unsigned int mbc_adc_read_vspg()
 
 	#ifdef _AVR_IOM8_H_
 	
-		return ( ( ( adc_wert / 2 ) - 30 ) *2 ); 
+		// Spannungsteiler 9k1/1k1, AREF = 5 V
+		// Skala der CS2: 0 = 10 V, 659 = 27 V
+
+		vspg = (unsigned int) ( ( (unsigned long) adc_wert * 449UL ) / 256UL );
+
+		if (vspg < 387) return (0);
+
+		return ( vspg - 387 ); 
 
 	#endif
 

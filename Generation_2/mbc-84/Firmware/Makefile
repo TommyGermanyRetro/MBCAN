@@ -1,6 +1,6 @@
-# mbc-84, 2. Generation (ATmega168, 16 MHz)
+# mbc-84, 2. Generation (ATmega8, 16 MHz)
 PROJECT = mbc84v0_6
-MCU     = atmega168
+MCU     = atmega8
 CC      = avr-gcc
 OBJCOPY = avr-objcopy
 
